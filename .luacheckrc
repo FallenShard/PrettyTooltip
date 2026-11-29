@@ -111,6 +111,13 @@ read_globals = {
     "UnitPowerType", "UnitSpellHaste", "GetSpellPowerCost",
     -- A class's specializations, whose names retail's player tooltips show
     "C_SpecializationInfo", "GetNumSpecializationsForClassID", "GetSpecializationInfoForClassID",
+    -- MidnightRatings integration
+    "MidnightRatingsDB", "IsAddOnLoaded",
+    "CR_CRIT_MELEE", "CR_HASTE_MELEE",
+    "CR_MASTERY", "CR_VERSATILITY_DAMAGE_DONE",
+    "ITEM_MOD_CRIT_RATING_SHORT", "ITEM_MOD_HASTE_RATING_SHORT",
+    "ITEM_MOD_MASTERY_RATING_SHORT", "ITEM_MOD_VERSATILITY",
+    "GetCombatRating", "GetCombatRatingBonus",
     -- Other addons, used when installed
     "LibStub", "Auctionator", "QuestieLoader",
 }
