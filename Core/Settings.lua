@@ -39,6 +39,8 @@ local DEFAULTS = {
     statColors = true,
     -- Cloth, leather, mail, and plate in their own colors in the item's subtitle.
     armorColors = false,
+    -- The item's rarity, "Epic", last in its subtitle.
+    itemRarity = false,
     qualityTint = true,
     statMarkers = true,
     -- A weapon's damage on the large line, its DPS and speed under it.

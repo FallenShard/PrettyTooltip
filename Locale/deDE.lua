@@ -334,6 +334,9 @@ L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that 
 L["Level Badge"] = "Stufenschild"
 L["The item level on a plate under the icon, for equipment."] =
     "Die Gegenstandsstufe auf einem Schild unter dem Symbol, für Ausrüstung."
+L["Rarity"] = "Seltenheit"
+L["The item's rarity, as Epic, after its type and slot under its name."] =
+    "Die Seltenheit des Gegenstands, etwa Episch, nach Typ und Platz unter seinem Namen."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
     "Ein: Die Stufe auf einem Schild unter dem Porträt.\n\nAus: Die Stufe bleibt in der Infozeile."
 L["Stat Markers"] = "Wertemarker"

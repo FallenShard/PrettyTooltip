@@ -312,6 +312,9 @@ L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that 
     "퀘스트 툴팁, 퀘스트 아이템 및 퀘스트를 시작하는 아이템에 DialogueUI의 갈색 양피지와 읽기 쉬운 짙은 글자를 사용합니다. DialogueUI가 설치되어 있어야 합니다."
 L["Level Badge"] = "레벨 배지"
 L["The item level on a plate under the icon, for equipment."] = "장비 아이콘 아래의 배지에 아이템 레벨을 표시합니다."
+L["Rarity"] = "희귀도"
+L["The item's rarity, as Epic, after its type and slot under its name."] =
+    "아이템의 희귀도(예: 영웅)를 이름 아래 종류와 부위 뒤에 표시합니다."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
     "켜짐: 초상화 아래의 배지에 레벨을 표시합니다.\n\n꺼짐: 정보 행에 레벨이 표시됩니다."
 L["Stat Markers"] = "능력치 표시 기호"

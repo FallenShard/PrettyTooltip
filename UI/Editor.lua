@@ -1851,6 +1851,7 @@ local DETAIL_TOGGLES = {
         .. "and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed.",
         types = { "item", "quest" }, isAvailable = function() return ns.Game.addonInstalled("DialogueUI") end },
     { "Level Badge", "itemLevelBadge", "The item level on a plate under the icon, for equipment.", types = { "item" } },
+    { "Rarity", "itemRarity", "The item's rarity, as Epic, after its type and slot under its name.", types = { "item" } },
     { "Level Badge", "unitLevelBadge",
         "On: The level on a plate under the portrait.\n\nOff: The level stays in the info line.", types = { "unit" } },
     { "Guild Realm", "unitRealm", "A guild from another realm has its realm beside its name, as the game "

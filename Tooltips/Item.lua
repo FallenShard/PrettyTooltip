@@ -198,6 +198,16 @@ local function armorSlot(item)
     local stop = item.slot:find(" \194\183 ", 1, true) or #item.slot + 1
     return "|cff" .. util.hex(color) .. item.slot:sub(1, stop - 1) .. "|r" .. item.slot:sub(stop)
 end
+
+local RARITY = { [0] = ITEM_QUALITY0_DESC, ITEM_QUALITY1_DESC, ITEM_QUALITY2_DESC, ITEM_QUALITY3_DESC,
+    ITEM_QUALITY4_DESC, ITEM_QUALITY5_DESC, ITEM_QUALITY6_DESC, ITEM_QUALITY7_DESC, ITEM_QUALITY8_DESC }
+
+local function slotLine(item)
+    local text = armorSlot(item)
+    local rarity = ns.option("itemRarity") and RARITY[item.quality]
+    if type(rarity) == "string" and rarity ~= "" then text = text .. " \194\183 " .. rarity end
+    return text
+end
 -- A stack's per-item price, beside its total: a muted shade of the footer's gold.
 local PRICE_DETAIL = "9E9485"
 
@@ -1677,7 +1687,7 @@ local function itemView(panel, model)
     local accent = model.quest and colors.quest or quality
     local header = { { id = "title", text = model.name, style = styles.title, color = quality, gap = 4 } }
     if model.slot and model.slot ~= "" then
-        header[#header + 1] = { id = "slot", text = armorSlot(model), style = styles.subtitle,
+        header[#header + 1] = { id = "slot", text = slotLine(model), style = styles.subtitle,
             color = { quality[1] * .5 + .5, quality[2] * .5 + .5, quality[3] * .5 + .5 }, gap = 4 }
     end
     header[#header + 1] = { id = "binding", rows = model.header, style = styles.header, color = { .78, .72, .63 }, gap = 3 }

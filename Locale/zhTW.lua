@@ -313,6 +313,9 @@ L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that 
     "為任務提示、任務物品及觸發任務的物品使用DialogueUI的棕色羊皮紙背景和易讀的深色文字。需要安裝DialogueUI。"
 L["Level Badge"] = "等級徽章"
 L["The item level on a plate under the icon, for equipment."] = "在裝備圖示下方的徽章中顯示物品等級。"
+L["Rarity"] = "稀有度"
+L["The item's rarity, as Epic, after its type and slot under its name."] =
+    "在名稱下方的類型和部位之後顯示物品稀有度，如「史詩」。"
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] = "開啟：在頭像下方的徽章中顯示等級。\n\n關閉：等級仍顯示在資訊列中。"
 L["Stat Markers"] = "屬性標記"
 L["The small diamond before each stat; enchants use a green one."] = "每項屬性前的小菱形，附魔使用綠色標記。"
