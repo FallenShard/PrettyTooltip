@@ -289,6 +289,12 @@ L["Fonts, spacing, colors, and behavior shared by every tooltip type."] =
 L["Which tooltips are restyled, and the keys that change what they show."] =
     "Quelles infobulles sont restylées, et les touches qui changent ce qu'elles affichent."
 L["Follow Cursor in Combat"] = "Suivre le curseur en combat"
+L["Mouse Anchor X"] = "Ancrage de la souris X"
+L["Mouse Anchor Y"] = "Ancrage de la souris Y"
+L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
+    "Déplace les infobulles qui suivent le curseur, en pixels d'écran : vers la droite pour les valeurs positives, vers la gauche pour les négatives."
+L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
+    "Déplace les infobulles qui suivent le curseur, en pixels d'écran : vers le haut pour les valeurs positives, vers le bas pour les négatives."
 L["Draw the PrettyTooltip panel for each kind that is restyled."] =
     "Dessine le cadre PrettyTooltip pour chaque type restylé."
 L["Every setting, with a live sample: which kinds of tooltip are restyled and follow the cursor, the modifier keys, and the look of each kind, down to the font and color of every part. Also /ptip."] =

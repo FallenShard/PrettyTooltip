@@ -272,6 +272,12 @@ L["Reset Page"] = "페이지 초기화"
 L["Fonts, spacing, colors, and behavior shared by every tooltip type."] = "모든 툴팁 종류가 함께 쓰는 글꼴, 간격, 색상, 동작입니다."
 L["Which tooltips are restyled, and the keys that change what they show."] = "어떤 툴팁을 꾸밀지, 그리고 표시 내용을 바꾸는 키입니다."
 L["Follow Cursor in Combat"] = "전투 중 커서 따라가기"
+L["Mouse Anchor X"] = "마우스 기준점 X"
+L["Mouse Anchor Y"] = "마우스 기준점 Y"
+L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
+    "커서를 따라가는 툴팁을 화면 픽셀 단위로 옮깁니다. 양수는 오른쪽, 음수는 왼쪽입니다."
+L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
+    "커서를 따라가는 툴팁을 화면 픽셀 단위로 옮깁니다. 양수는 위쪽, 음수는 아래쪽입니다."
 L["Draw the PrettyTooltip panel for each kind that is restyled."] = "꾸미기가 켜진 각 종류에 PrettyTooltip 패널을 그립니다."
 L["Every setting, with a live sample: which kinds of tooltip are restyled and follow the cursor, the modifier keys, and the look of each kind, down to the font and color of every part. Also /ptip."] =
     "실시간 미리보기와 함께 모든 설정을 바꿉니다: 어떤 툴팁 종류를 꾸미고 커서를 따라가게 할지, 보조 키, 그리고 각 부분의 글꼴과 색상까지 각 종류의 모양. /ptip으로도 열 수 있습니다."

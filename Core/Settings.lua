@@ -36,6 +36,9 @@ local DEFAULTS = {
     iconMacros = true,
     cursorObjects = true,
     cursorDisableInCombat = true,
+    -- Screen pixels added to the gap between the cursor and a tooltip following it; up is positive.
+    cursorOffsetX = 0,
+    cursorOffsetY = 0,
     statColors = true,
     -- Cloth, leather, mail, and plate in their own colors in the item's subtitle.
     armorColors = false,
@@ -146,6 +149,15 @@ function ns.fadeTiming()
         return math.max(0, math.min(5, value))
     end
     return seconds("hideDelay"), seconds("fadeDuration")
+end
+
+function ns.cursorOffset()
+    local function pixels(key)
+        local value = ns.util.number(ns.option(key))
+        if not value or value ~= value then return 0 end
+        return math.max(-100, math.min(100, math.floor(value + .5)))
+    end
+    return pixels("cursorOffsetX"), pixels("cursorOffsetY")
 end
 
 function ns.spacing(key, tooltipType)

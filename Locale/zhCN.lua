@@ -271,6 +271,12 @@ L["Reset Page"] = "重置本页"
 L["Fonts, spacing, colors, and behavior shared by every tooltip type."] = "所有提示类型共用的字体、间距、颜色和行为。"
 L["Which tooltips are restyled, and the keys that change what they show."] = "哪些提示会重绘，以及改变其显示内容的按键。"
 L["Follow Cursor in Combat"] = "战斗中跟随鼠标"
+L["Mouse Anchor X"] = "鼠标锚点 X"
+L["Mouse Anchor Y"] = "鼠标锚点 Y"
+L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
+    "以屏幕像素移动跟随光标的鼠标提示：正值向右，负值向左。"
+L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
+    "以屏幕像素移动跟随光标的鼠标提示：正值向上，负值向下。"
 L["Draw the PrettyTooltip panel for each kind that is restyled."] = "为每种开启重绘的类型绘制 PrettyTooltip 面板。"
 L["Every setting, with a live sample: which kinds of tooltip are restyled and follow the cursor, the modifier keys, and the look of each kind, down to the font and color of every part. Also /ptip."] =
     "所有设置，附实时预览：哪些提示类型会重绘并跟随鼠标、修饰键，以及每种类型的外观，细到每个部分的字体和颜色。也可用 /ptip。"

@@ -13,7 +13,7 @@ local wasClamped
 -- while following, so the game moves both in the same frame. Anchored to,
 -- never parented: GameTooltip keeps its own parent, strata, and visibility.
 local tracker
-local trackedX, trackedY, anchoredPoint, anchoredHeight
+local trackedX, trackedY, anchoredPoint, anchoredHeight, anchoredX, anchoredY
 
 -- Kept on screen, every resize of the larger hidden tooltip near an edge would
 -- shift the panel; the panel keeps itself on screen instead.
@@ -67,8 +67,13 @@ local function place()
     else
         reclamp()
     end
-    if anchoredPoint == point and anchoredHeight and math.abs(height - anchoredHeight) < .01 then return true end
-    local x, y = snap(GameTooltip, OFFSET), snap(GameTooltip, OFFSET + height)
+    local offsetX, offsetY = ns.cursorOffset()
+    local pixel = ns.ui and ns.ui.pixel and ns.ui.pixel(GameTooltip) or 1
+    local x, y = snap(GameTooltip, OFFSET + offsetX * pixel), snap(GameTooltip, OFFSET + offsetY * pixel + height)
+    if anchoredPoint == point and anchoredHeight and math.abs(height - anchoredHeight) < .01
+        and x == anchoredX and y == anchoredY then
+        return true
+    end
     placing = true
     local ok = pcall(function()
         GameTooltip:ClearAllPoints()
@@ -79,7 +84,7 @@ local function place()
         anchoredPoint, anchoredHeight = nil, nil
         return false
     end
-    anchoredPoint, anchoredHeight = point, height
+    anchoredPoint, anchoredHeight, anchoredX, anchoredY = point, height, x, y
     -- Cursor placement replaces the default anchor. Release the old panel
     -- hold's geometry immediately, while Native can still defer its size fit.
     if panel then
@@ -109,7 +114,7 @@ function ns.Cursor.register()
     tracker:Hide()
     local follower = tracker
     local function forgetPlacement()
-        trackedX, trackedY, anchoredPoint, anchoredHeight = nil, nil, nil, nil
+        trackedX, trackedY, anchoredPoint, anchoredHeight, anchoredX, anchoredY = nil, nil, nil, nil, nil, nil
     end
 
     -- Only default-anchored tooltips follow, as with EllesmereUI; bags re-anchor

@@ -273,6 +273,12 @@ L["Fonts, spacing, colors, and behavior shared by every tooltip type."] =
 L["Which tooltips are restyled, and the keys that change what they show."] =
     "Какие подсказки оформляются, и клавиши, которые меняют то, что они показывают."
 L["Follow Cursor in Combat"] = "Следовать за курсором в бою"
+L["Mouse Anchor X"] = "Привязка к мыши X"
+L["Mouse Anchor Y"] = "Привязка к мыши Y"
+L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
+    "Сдвигает подсказки, следующие за курсором, в пикселях экрана: вправо при положительных значениях, влево при отрицательных."
+L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
+    "Сдвигает подсказки, следующие за курсором, в пикселях экрана: вверх при положительных значениях, вниз при отрицательных."
 L["Draw the PrettyTooltip panel for each kind that is restyled."] =
     "Рисовать панель PrettyTooltip для каждого оформляемого типа."
 L["Every setting, with a live sample: which kinds of tooltip are restyled and follow the cursor, the modifier keys, and the look of each kind, down to the font and color of every part. Also /ptip."] =

@@ -202,4 +202,24 @@ return function(test)
     ns.Placement.refresh = refresh
     flush()
     test.check("placement then keeps it there", atCursor(), true)
+
+    -- The cursor offsets count screen pixels: on a screen 1536 pixels high, one is half a unit.
+    GetPhysicalScreenSize = function() return 2048, 1536 end
+    local function placed()
+        local _, target, _, left, bottom = tooltip:GetPoint(1)
+        return { target == follower, left, math.abs(panelTop() - (y + bottom)) < .01 }
+    end
+    show(1)
+    flush()
+    test.check("without offsets the tooltip sits 16 units from the cursor", placed(), { true, 16, true })
+    ns.setOption("cursorOffsetX", 10)
+    ns.setOption("cursorOffsetY", -20)
+    follower:GetScript("OnUpdate")(follower)
+    test.check("a changed offset moves the shown tooltip on the next frame",
+        { placed()[2], math.abs(panelTop() - (y + 16 - 10 + panel:GetHeight())) < .01 }, { 21, true })
+    ns.setOption("cursorOffsetX", 500)
+    test.check("offsets stay within 100 pixels", { ns.cursorOffset() }, { 100, -20 })
+    ns.setOption("cursorOffsetX", nil)
+    ns.setOption("cursorOffsetY", nil)
+    rawset(_G, "GetPhysicalScreenSize", nil)
 end

@@ -1661,6 +1661,16 @@ toggles({
         "On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default "
             .. "position, and follow the cursor again afterward.", inverted = true },
 })
+for _, axis in ipairs({ { "X", "Mouse Anchor X", "Moves tooltips that follow the cursor, in screen "
+    .. "pixels: right for positive values, left for negative." }, { "Y", "Mouse Anchor Y", "Moves tooltips "
+    .. "that follow the cursor, in screen pixels: up for positive values, down for negative." } }) do
+    local key = "cursorOffset" .. axis[1]
+    row(axis[2], slider(FIELD_WIDTH, function()
+        return (select(axis[1] == "X" and 1 or 2, ns.cursorOffset()))
+    end, function(pixels)
+        ns.setOption(key, pixels ~= 0 and pixels or nil)
+    end, -100, 100, " px"), optionSetting(key), nil, axis[3])
+end
 
 -- The kinds without a page of their own: whether each is restyled and follows
 -- the cursor, as on a type's page.
