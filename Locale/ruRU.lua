@@ -336,6 +336,9 @@ L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's
     "Включено: Наковальня вместо слова «Прочность» в нижней части.\n\nВыключено: Текст игры. В обоих случаях числа меняют цвет от красного к зелёному вместе с прочностью."
 L["Sell Price"] = "Цена продажи"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] = "Цена продажи торговцу внизу подсказки; для стопки — цена одной единицы и всей стопки."
+L["Per-Item Price"] = "Цена за штуку"
+L["On: A stack's sell price is followed by the count and one item's price, as 2g (20 × 10s).\n\nOff: Only the stack's total."] =
+    "Включено: После цены продажи стопки указаны количество и цена одного предмета, например 2g (20 × 10s).\n\nВыключено: Только общая цена стопки."
 L["Weapon Damage First"] = "Сначала урон оружия"
 L["A weapon's damage on the large line, with its speed and damage per second on the small one under it."] =
     "Урон оружия — крупной строкой, его скорость и урон в секунду — мелкой строкой под ней."

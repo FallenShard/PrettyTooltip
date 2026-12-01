@@ -363,6 +363,9 @@ L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's
 L["Sell Price"] = "Precio de venta"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] =
     "El precio del vendedor en el pie; para un montón, el precio de una unidad y del montón entero."
+L["Per-Item Price"] = "Precio por unidad"
+L["On: A stack's sell price is followed by the count and one item's price, as 2g (20 × 10s).\n\nOff: Only the stack's total."] =
+    "Activado: El precio de venta de un montón va seguido de la cantidad y el precio de una unidad, como 2g (20 × 10s).\n\nDesactivado: Solo el total del montón."
 L["Weapon Damage First"] = "Daño del arma primero"
 L["A weapon's damage on the large line, with its speed and damage per second on the small one under it."] =
     "El daño de un arma en la línea grande, con su velocidad y su daño por segundo en la pequeña debajo."

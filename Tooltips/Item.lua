@@ -921,7 +921,7 @@ local function addSellPrice(read, itemInfo)
     local price = count > 1 and unitPrice or model.sellPrice or unitPrice
     if price and price > 0 then
         local text = formatMoney(price * count)
-        if count > 1 then
+        if count > 1 and ns.option("sellPriceEach") then
             text = text .. "  |cff" .. PRICE_DETAIL .. "(" .. count .. " \195\151 " .. formatMoney(price) .. ")|r"
         end
         add(model.footerRight, text, "")

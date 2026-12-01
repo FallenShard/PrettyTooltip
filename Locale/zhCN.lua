@@ -340,6 +340,9 @@ L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's
     "开启：在底部以铁砧图标代替“耐久度”字样。\n\n关闭：使用游戏的原文。两种方式下，数字都会随耐久度从红色渐变为绿色。"
 L["Sell Price"] = "出售价格"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] = "在底部显示商店售价。堆叠物品同时显示单件和整组价格。"
+L["Per-Item Price"] = "单价"
+L["On: A stack's sell price is followed by the count and one item's price, as 2g (20 × 10s).\n\nOff: Only the stack's total."] =
+    "开启：堆叠的出售价格后显示数量和单个物品的价格，如 2g (20 × 10s)。\n\n关闭：只显示整堆的总价。"
 L["Weapon Damage First"] = "武器伤害优先"
 L["A weapon's damage on the large line, with its speed and damage per second on the small one under it."] =
     "武器伤害显示在大字行，速度和每秒伤害显示在其下方的小字行。"

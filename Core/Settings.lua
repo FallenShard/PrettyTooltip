@@ -64,6 +64,8 @@ local DEFAULTS = {
     -- What herb and ore nodes and skinnable creatures give, on their panels.
     gatheringLoot = true,
     sellPrice = true,
+    -- A stack's count and one item's price beside its total: 2g  (20 × 10s).
+    sellPriceEach = true,
     spellPower = true,
     -- Damage or healing per second and per mana, under the spell power breakdown.
     spellRates = true,

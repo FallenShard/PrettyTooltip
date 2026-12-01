@@ -1888,6 +1888,8 @@ local DETAIL_TOGGLES = {
         types = { "item" } },
     { "Sell Price", "sellPrice", "The vendor price in the footer; for a stack, the price of one and of the "
         .. "whole stack.", types = { "item" } },
+    { "Per-Item Price", "sellPriceEach", "On: A stack's sell price is followed by the count and one item's price, "
+        .. "as 2g (20 × 10s).\n\nOff: Only the stack's total.", types = { "item" } },
     { "Spell Power (Experimental)", "spellPower", "Under the description, each amount's spell power coefficient "
         .. "and its split into base and spell power. No game API has coefficients: they come from Forever's client "
         .. "data, and ones marked ~ are estimates.", types = { "spell" }, needs = "coefficients",

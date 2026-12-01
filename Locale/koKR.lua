@@ -343,6 +343,9 @@ L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's
 L["Sell Price"] = "판매 가격"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] =
     "바닥글에 상점 판매 가격을 표시합니다. 묶음 아이템은 개당 가격과 전체 가격을 표시합니다."
+L["Per-Item Price"] = "개당 가격"
+L["On: A stack's sell price is followed by the count and one item's price, as 2g (20 × 10s).\n\nOff: Only the stack's total."] =
+    "켜짐: 묶음의 판매 가격 뒤에 개수와 한 개의 가격을 표시합니다(예: 2g (20 × 10s)).\n\n꺼짐: 묶음의 합계만 표시합니다."
 L["Weapon Damage First"] = "무기 공격력 먼저"
 L["A weapon's damage on the large line, with its speed and damage per second on the small one under it."] =
     "무기의 피해량을 큰 줄에, 공격 속도와 초당 피해량을 그 아래 작은 줄에 표시합니다."
