@@ -272,6 +272,9 @@ L["Reset Page"] = "페이지 초기화"
 L["Fonts, spacing, colors, and behavior shared by every tooltip type."] = "모든 툴팁 종류가 함께 쓰는 글꼴, 간격, 색상, 동작입니다."
 L["Which tooltips are restyled, and the keys that change what they show."] = "어떤 툴팁을 꾸밀지, 그리고 표시 내용을 바꾸는 키입니다."
 L["Follow Cursor in Combat"] = "전투 중 커서 따라가기"
+L["Hide in Combat"] = "전투 중 숨기기"
+L["On: No tooltips show while you are in combat: units, objects, items, spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual."] =
+    "켜짐: 전투 중에는 유닛, 물체, 아이템, 주문, 강화 효과를 포함한 어떤 툴팁도 표시하지 않습니다. 전투가 끝나면 다시 표시합니다.\n\n꺼짐: 툴팁을 평소처럼 표시합니다."
 L["Mouse Anchor X"] = "마우스 기준점 X"
 L["Mouse Anchor Y"] = "마우스 기준점 Y"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =

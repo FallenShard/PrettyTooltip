@@ -273,6 +273,9 @@ L["Fonts, spacing, colors, and behavior shared by every tooltip type."] =
 L["Which tooltips are restyled, and the keys that change what they show."] =
     "Какие подсказки оформляются, и клавиши, которые меняют то, что они показывают."
 L["Follow Cursor in Combat"] = "Следовать за курсором в бою"
+L["Hide in Combat"] = "Скрывать в бою"
+L["On: No tooltips show while you are in combat: units, objects, items, spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual."] =
+    "Включено: В бою не показываются никакие подсказки: ни для существ, ни для объектов, предметов, заклинаний и эффектов. После боя они снова появляются.\n\nВыключено: Подсказки показываются как обычно."
 L["Mouse Anchor X"] = "Привязка к мыши X"
 L["Mouse Anchor Y"] = "Привязка к мыши Y"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =

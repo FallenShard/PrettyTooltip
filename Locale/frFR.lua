@@ -289,6 +289,9 @@ L["Fonts, spacing, colors, and behavior shared by every tooltip type."] =
 L["Which tooltips are restyled, and the keys that change what they show."] =
     "Quelles infobulles sont restylées, et les touches qui changent ce qu'elles affichent."
 L["Follow Cursor in Combat"] = "Suivre le curseur en combat"
+L["Hide in Combat"] = "Masquer en combat"
+L["On: No tooltips show while you are in combat: units, objects, items, spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual."] =
+    "Activé : Aucune infobulle ne s'affiche en combat : unités, objets, sorts et améliorations compris. Elles reviennent à la fin du combat.\n\nDésactivé : Les infobulles s'affichent normalement."
 L["Mouse Anchor X"] = "Ancrage de la souris X"
 L["Mouse Anchor Y"] = "Ancrage de la souris Y"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =

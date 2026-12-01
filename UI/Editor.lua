@@ -1660,6 +1660,8 @@ toggles({
     { "Follow Cursor in Combat", "cursorDisableInCombat",
         "On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default "
             .. "position, and follow the cursor again afterward.", inverted = true },
+    { "Hide in Combat", "hideInCombat", "On: No tooltips show while you are in combat: units, objects, items, "
+        .. "spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual." },
 })
 for _, axis in ipairs({ { "X", "Mouse Anchor X", "Moves tooltips that follow the cursor, in screen "
     .. "pixels: right for positive values, left for negative." }, { "Y", "Mouse Anchor Y", "Moves tooltips "

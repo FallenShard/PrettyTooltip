@@ -182,9 +182,23 @@ function ns.Cursor.register()
         end
     end
     follower:SetScript("OnUpdate", probe("cursor follow", function() refresh() end))
+
+    -- Hide in Combat. Kept from the events: InCombatLockdown is still false
+    -- while PLAYER_REGEN_DISABLED runs.
+    local inCombat = InCombatLockdown() and true or false
+    local function hideForCombat()
+        if not (inCombat and ns.option("hideInCombat")) or not util.canModify(GameTooltip) then return end
+        if util.call(GameTooltip.IsShown, GameTooltip) then pcall(GameTooltip.Hide, GameTooltip) end
+    end
+    GameTooltip:HookScript("OnShow", probe("combat OnShow", hideForCombat))
+
     follower:RegisterEvent("PLAYER_REGEN_DISABLED")
     follower:RegisterEvent("PLAYER_REGEN_ENABLED")
-    follower:SetScript("OnEvent", probe("cursor combat", function() refresh() end))
+    follower:SetScript("OnEvent", probe("cursor combat", function(_, event)
+        inCombat = event == "PLAYER_REGEN_DISABLED"
+        hideForCombat()
+        refresh()
+    end))
 
     hooksecurefunc(GameTooltip, "SetOwner", probe("cursor SetOwner", function()
         defaultAnchored = false

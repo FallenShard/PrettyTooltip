@@ -271,6 +271,9 @@ L["Reset Page"] = "重置本页"
 L["Fonts, spacing, colors, and behavior shared by every tooltip type."] = "所有提示类型共用的字体、间距、颜色和行为。"
 L["Which tooltips are restyled, and the keys that change what they show."] = "哪些提示会重绘，以及改变其显示内容的按键。"
 L["Follow Cursor in Combat"] = "战斗中跟随鼠标"
+L["Hide in Combat"] = "战斗中隐藏"
+L["On: No tooltips show while you are in combat: units, objects, items, spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual."] =
+    "开启：战斗中不显示任何鼠标提示，包括单位、物体、物品、法术和增益效果。战斗结束后恢复显示。\n\n关闭：鼠标提示照常显示。"
 L["Mouse Anchor X"] = "鼠标锚点 X"
 L["Mouse Anchor Y"] = "鼠标锚点 Y"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =

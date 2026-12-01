@@ -294,6 +294,9 @@ L["Fonts, spacing, colors, and behavior shared by every tooltip type."] =
 L["Which tooltips are restyled, and the keys that change what they show."] =
     "Qué descripciones se rediseñan y las teclas que cambian lo que muestran."
 L["Follow Cursor in Combat"] = "Seguir el cursor en combate"
+L["Hide in Combat"] = "Ocultar en combate"
+L["On: No tooltips show while you are in combat: units, objects, items, spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual."] =
+    "Activado: No aparece ningún tooltip mientras estás en combate: ni de unidades, objetos, objetos de inventario, hechizos ni beneficios. Vuelven al terminar el combate.\n\nDesactivado: Los tooltips aparecen como siempre."
 L["Mouse Anchor X"] = "Anclaje del ratón X"
 L["Mouse Anchor Y"] = "Anclaje del ratón Y"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =

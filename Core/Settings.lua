@@ -38,6 +38,8 @@ local DEFAULTS = {
     iconMacros = true,
     cursorObjects = true,
     cursorDisableInCombat = true,
+    -- The game's tooltip, and its panel, do not show in combat.
+    hideInCombat = false,
     -- Screen pixels added to the gap between the cursor and a tooltip following it; up is positive.
     cursorOffsetX = 0,
     cursorOffsetY = 0,
