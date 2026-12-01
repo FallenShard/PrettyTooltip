@@ -44,6 +44,8 @@ local DEFAULTS = {
     armorColors = false,
     -- The item's rarity, "Epic", last in its subtitle.
     itemRarity = false,
+    -- An anvil in place of the word Durability in the footer.
+    durabilityAsIcon = false,
     qualityTint = true,
     statMarkers = true,
     -- A weapon's damage on the large line, its DPS and speed under it.

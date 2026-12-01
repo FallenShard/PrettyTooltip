@@ -173,9 +173,7 @@ text at 19,416 w=22 size=13 rgb=0.48,0.88,0.48 "|TInterface\\AddOns\\PrettyToolt
 text at 41,416 w=283 size=13 rgb=0.48,0.88,0.48 "Shift into a slightly different dimension, making it difficult for enemies to detect you.\r\n\r\n... Unless it backfires.\r\n\r\nCannot be used in combat. (|cffFFF6E42|r Min Cooldown)"
 texture at 19,529 305x1 rgb=0.5,0.5,0.54,0.45 WHITE8X8
 text at 19,538 w=305 size=11 rgb=0.6,0.6,0.63 "Item ID: 172328"
-texture at 19,567 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,562 w=90 size=11 rgb=0.82,0.78,0.71 "70 / 70"
+text at 19,562 w=293 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6670 / 70|r"
 
 == comparison 1 model
 armor:
@@ -447,6 +445,4 @@ text at 19,397 w=291 size=11 rgb=0.6,0.6,0.63 "|cffff2020-34|r Versatility"
 text at 19,412 w=291 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+1|r |TInterface\\ItemSocketingFrame\\UI-EmptySocket-Prismatic.blp:12|t  Prismatic Socket"
 text at 19,427 w=291 size=11 rgb=0.6,0.6,0.63 "Item ID: 268216"
 text at 231,451 w=79 size=11 rgb=0.88,0.78,0.6 "30|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 28|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 82|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
-texture at 19,456 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,451 w=90 size=11 rgb=0.82,0.78,0.71 "55 / 55"
+text at 19,451 w=200 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6655 / 55|r"

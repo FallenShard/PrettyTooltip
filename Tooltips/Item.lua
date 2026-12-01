@@ -48,7 +48,6 @@ local CONSUMABLE_CLASS = Enum.ItemClass and Enum.ItemClass.Consumable or 0
 local ARMOR_CLASS = Enum.ItemClass and Enum.ItemClass.Armor or 4
 local ARMOR_KEYS = {}
 for _, armor in ipairs(ns.Palette.ARMOR) do ARMOR_KEYS[armor.subClass] = armor.key end
-local DURABILITY_BAR = 54
 -- Added to a row's own gap of 3: enchants and gems are 8 from the rows around them.
 local APART_SPACE = 5
 local EXTRAS_RULE = { .50, .50, .54 }
@@ -1445,45 +1444,46 @@ local function createdWidth(panel, created, styles)
     return need
 end
 
+-- Broken, half worn, and whole; the color between them follows the ratio.
+local DURABILITY_COLORS = { { 1, .34, .28 }, { .95, .76, .30 }, { .45, .80, .40 } }
+
+local function durabilityColor(current, maximum)
+    local ratio = maximum > 0 and math.max(0, math.min(1, current / maximum)) or 0
+    local from, to = DURABILITY_COLORS[1], DURABILITY_COLORS[2]
+    if ratio >= .5 then from, to, ratio = DURABILITY_COLORS[2], DURABILITY_COLORS[3], ratio - .5 end
+    ratio = ratio * 2
+    return { from[1] + (to[1] - from[1]) * ratio, from[2] + (to[2] - from[2]) * ratio,
+        from[3] + (to[3] - from[3]) * ratio }
+end
+
+-- A steel anvil, as the on-hit sword, in place of the game's "Durability".
+local DURABILITY_MARKER = "|T" .. ART .. "marker-anvil:11:11:0:-1:32:32:0:32:0:32:200:210:225|t"
+
+-- The game's "Durability 34 / 100", or "34 / 100" after the marker; the numbers in the durability's color.
+local function durabilityText(durability)
+    local current, maximum = durability[1], durability[2]
+    local colored = "|cff" .. util.hex(durabilityColor(current, maximum))
+    if ns.option("durabilityAsIcon") then return DURABILITY_MARKER .. " " .. colored .. current .. " / " .. maximum .. "|r" end
+    local text = type(DURABILITY_TEMPLATE) == "string" and util.fill(DURABILITY_TEMPLATE, "\1", "\2") or ""
+    local first, last = text:find("\1", 1, true), text:find("\2", 1, true)
+    if not (first and last and first < last) then return colored .. current .. " / " .. maximum .. "|r" end
+    return text:sub(1, first - 1) .. colored .. current .. text:sub(first + 1, last - 1) .. maximum .. "|r"
+        .. text:sub(last + 1)
+end
+
 local function footerWidth(panel, model, footerRight, style)
     local need = 0
     for index = 1, math.max(#model.footerLeft, #footerRight) do
         local left, right = model.footerLeft[index], footerRight[index]
         local leftWidth = 0
         if left and left.durability then
-            leftWidth = DURABILITY_BAR + 7 + measureStyled(panel, left.durability[1] .. " / " .. left.durability[2], style)
+            leftWidth = measureStyled(panel, durabilityText(left.durability), style)
         elseif left then
             leftWidth = measureStyled(panel, left.left, style)
         end
         need = math.max(need, leftWidth + COLUMN_GAP + (right and measureStyled(panel, footerText(right), style) or 0))
     end
     return need
-end
-
-local function durabilityColor(current, maximum)
-    local ratio = maximum > 0 and current / maximum or 0
-    if current == 0 then return { 1, .34, .28 } end
-    if ratio < .25 then return { 1, .52, .25 } end
-    if ratio < .5 then return { .95, .76, .30 } end
-    return { .45, .80, .40 }
-end
-
-local function drawDurability(panel, durability, y, style)
-    local current, maximum = durability[1], durability[2]
-    local color = durabilityColor(current, maximum)
-    local track = acquireTexture(panel, nil, 0)
-    track:SetPoint("TOPLEFT", panel, "TOPLEFT", pad(panel), -(y + math.floor(style.size / 2)))
-    track:SetSize(DURABILITY_BAR, 4)
-    track:SetVertexColor(.16, .14, .13, 1)
-    local fill = acquireTexture(panel, nil, 1)
-    local width = maximum > 0 and DURABILITY_BAR * current / maximum or 0
-    fill:SetPoint("TOPLEFT", track, "TOPLEFT")
-    fill:SetSize(math.max(width, 1), 4)
-    fill:SetVertexColor(color[1], color[2], color[3], 1)
-    if width < 1 then fill:Hide() end
-    local healthy = maximum > 0 and current / maximum >= .5
-    return styledAt(panel, current .. " / " .. maximum, pad(panel) + DURABILITY_BAR + 7, y,
-        math.max(90, style.size * 8), style, healthy and { .82, .78, .71 } or color)
 end
 
 -- Weapon damage, armor, stats, and effects.
@@ -1651,11 +1651,9 @@ local function drawFooter(panel, model, footerRight, footer, y)
             h2 = styledAt(panel, content, panel.width - pad(panel) - rightWidth, y,
                 rightWidth, footer, color, "RIGHT")
         end
-        if left and left.durability then
-            h1 = drawDurability(panel, left.durability, y, footer)
-        elseif left then
-            h1 = styledAt(panel, left.left, pad(panel), y, inner - rightWidth - COLUMN_GAP,
-                footer, left.color or { .82, .78, .71 })
+        if left then
+            h1 = styledAt(panel, left.durability and durabilityText(left.durability) or left.left, pad(panel), y,
+                inner - rightWidth - COLUMN_GAP, footer, left.color or { .82, .78, .71 })
         end
         y = y + math.max(h1, h2, footer.size + 2) + 4
     end

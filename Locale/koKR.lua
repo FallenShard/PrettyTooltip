@@ -337,6 +337,9 @@ L["Where the game's own item tooltip shows, in the Blizzard layout or with items
 L["Disenchant"] = "마력 추출"
 L["Green, blue, and purple armor and weapons list what they disenchant into, with each result's chance and the Enchanting it needs; with Auctionator, the expected value."] =
     "녹색, 파란색, 보라색 방어구와 무기의 마력 추출 결과, 각 결과의 확률, 필요한 마법부여 숙련도를 표시합니다. Auctionator가 있으면 기대 가격도 표시합니다."
+L["Show Durability as Icon"] = "내구도를 아이콘으로 표시"
+L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's wording. Either way the numbers go from red to green with the durability."] =
+    "켜짐: 하단의 내구도 글자 대신 모루 아이콘을 표시합니다.\n\n꺼짐: 게임의 문구를 사용합니다. 어느 쪽이든 숫자는 내구도에 따라 빨간색에서 초록색으로 바뀝니다."
 L["Sell Price"] = "판매 가격"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] =
     "바닥글에 상점 판매 가격을 표시합니다. 묶음 아이템은 개당 가격과 전체 가격을 표시합니다."

@@ -158,9 +158,7 @@ text at 38,353 w=251 size=12 rgb=0.85,0.7,0 "|cffF2E8D5+4|r |cffA89F8EVersatilit
 text at 19,370 w=270 size=12 rgb=0,0.85,0 "<Shift Right Click to Socket>"
 text at 19,392 w=270 size=13 rgb=0.48,0.88,0.48 "Use: Shift into a slightly different dimension, making it difficult for enemies to detect you.\r\n\r\n... Unless it backfires.\r\n\r\nCannot be used in combat. (2 |4Min:Min; Cooldown)"
 text at 19,515 w=270 size=11 rgb=0.6,0.6,0.63 "Item ID: 172328"
-texture at 19,544 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,539 w=90 size=11 rgb=0.82,0.78,0.71 "70 / 70"
+text at 19,539 w=258 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6670 / 70|r"
 
 == comparison 1 model
 armor:
@@ -418,6 +416,4 @@ text at 19,329 w=270 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+10|r Haste"
 text at 19,344 w=270 size=11 rgb=0.6,0.6,0.63 "|cffff2020-34|r Versatility"
 text at 19,359 w=270 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+1|r |TInterface\\ItemSocketingFrame\\UI-EmptySocket-Prismatic.blp:12|t  Prismatic Socket"
 text at 19,374 w=270 size=11 rgb=0.6,0.6,0.63 "Item ID: 268216"
-texture at 19,403 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,398 w=90 size=11 rgb=0.82,0.78,0.71 "55 / 55"
+text at 19,398 w=258 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6655 / 55|r"

@@ -290,6 +290,4 @@ text at 19,629 w=312 size=11 rgb=0.85,0.7,0 "Inventory"
 text at 343,629 w=46 size=11 rgb=0.85,0.7,0 "|cff66bbffTotal: |cffffffff1|r|r"
 text at 19,644 w=370 size=11 rgb=0.6,0.6,0.63 "Item ID: 271481"
 text at 310,668 w=79 size=11 rgb=0.88,0.78,0.6 "43|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 11|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 37|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
-texture at 19,673 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,668 w=90 size=11 rgb=0.82,0.78,0.71 "100 / 100"
+text at 19,668 w=279 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC66100 / 100|r"

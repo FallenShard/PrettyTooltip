@@ -1,7 +1,7 @@
 """Generate the leading markers for magical effects on items.
 
-marker-sword.tga marks a chance on hit, marker-sparkle.tga an enchant, and
-marker-gear.tga a use effect:
+marker-sword.tga marks a chance on hit, marker-sparkle.tga an enchant,
+marker-gear.tga a use effect, and marker-anvil.tga durability:
 32 x 32 white shapes, lit from the top left, which the addon tints. They are
 drawn at eight times the size and scaled down, for smooth edges at the
 11 px they are shown at.
@@ -84,6 +84,28 @@ def gear() -> Image.Image:
     return mask
 
 
+def fit(mask: Image.Image, margin: int) -> Image.Image:
+    """The shape centered and scaled to fill the canvas but for the margin."""
+    shape = mask.crop(mask.getbbox())
+    width, height = shape.size
+    scale = (CANVAS - 2 * margin) / max(width, height)
+    shape = shape.resize((round(width * scale), round(height * scale)), Image.LANCZOS)
+    out = Image.new("L", (CANVAS, CANVAS))
+    out.paste(shape, ((CANVAS - shape.size[0]) // 2, (CANVAS - shape.size[1]) // 2))
+    return out
+
+
+def anvil() -> Image.Image:
+    """An anvil from the side: horn to the left, flat face, narrow waist, wide foot."""
+    mask = Image.new("L", (CANVAS, CANVAS))
+    draw = ImageDraw.Draw(mask)
+    draw.polygon([(0, 60), (70, 48), (70, 100), (36, 86)], fill=255)
+    draw.polygon([(70, 40), (250, 40), (250, 84), (232, 100), (70, 100)], fill=255)
+    draw.polygon([(112, 100), (214, 100), (196, 150), (130, 150)], fill=255)
+    draw.polygon([(96, 150), (230, 150), (250, 196), (76, 196)], fill=255)
+    return fit(mask, 10)
+
+
 def shade(mask: Image.Image) -> Image.Image:
     """White lit from the top left, down to 70 percent at the bottom right."""
     light = Image.new("L", (CANVAS, CANVAS))
@@ -103,6 +125,7 @@ def main() -> None:
         ("marker-sword.tga", sword()),
         ("marker-sparkle.tga", sparkle()),
         ("marker-gear.tga", gear()),
+        ("marker-anvil.tga", anvil()),
     )
     for name, mask in markers:
         target = args.out_dir / name

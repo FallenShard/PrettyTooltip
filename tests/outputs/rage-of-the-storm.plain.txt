@@ -319,6 +319,4 @@ text at 19,311 w=270 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+6|r Intellect"
 text at 19,326 w=270 size=11 rgb=0.6,0.6,0.63 "|cffff2020-10|r Spirit"
 text at 19,341 w=270 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+10|r Stamina"
 text at 19,356 w=270 size=11 rgb=0.6,0.6,0.63 "Item ID: 6953"
-texture at 19,385 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 53.46x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,380 w=90 size=11 rgb=0.82,0.78,0.71 "99 / 100"
+text at 19,380 w=258 size=11 rgb=0.82,0.78,0.71 "Durability |cff75CC6599 / 100|r"

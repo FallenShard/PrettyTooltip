@@ -1878,6 +1878,9 @@ local DETAIL_TOGGLES = {
         types = { "item" }, needs = "disenchant" },
     { "Socket Hint", "socketHint", "On: The game's Shift Right Click to Socket line, under an item's sockets."
         .. "\n\nOff: The panel leaves it out.", types = { "item" }, part = "gems" },
+    { "Show Durability as Icon", "durabilityAsIcon", "On: An anvil stands for the word Durability in the footer."
+        .. "\n\nOff: The game's wording. Either way the numbers go from red to green with the durability.",
+        types = { "item" } },
     { "Sell Price", "sellPrice", "The vendor price in the footer; for a stack, the price of one and of the "
         .. "whole stack.", types = { "item" } },
     { "Spell Power (Experimental)", "spellPower", "Under the description, each amount's spell power coefficient "

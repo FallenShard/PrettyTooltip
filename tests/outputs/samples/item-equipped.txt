@@ -110,6 +110,4 @@ text at 19,220 w=270 size=11 rgb=0.85,0.13,0.13 "-15 Strength"
 text at 19,235 w=270 size=11 rgb=0.09,0.85,0.09 "+13 Stamina"
 text at 19,250 w=270 size=11 rgb=0.09,0.85,0.09 "+62 Attack Power"
 text at 215.5,274 w=73.5 size=11 rgb=0.88,0.78,0.6 "4|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 12|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 50|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
-texture at 19,279 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,274 w=90 size=11 rgb=0.82,0.78,0.71 "100 / 100"
+text at 19,274 w=184.5 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC66100 / 100|r"

@@ -479,7 +479,5 @@ text at 19,400 w=280 size=11 rgb=0.6,0.6,0.63 "|cffff2020-47|r Critical Strike"
 text at 19,415 w=280 size=11 rgb=0.6,0.6,0.63 "|cffff2020-50|r Haste"
 text at 19,430 w=280 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+3|r Mastery"
 text at 19,445 w=280 size=11 rgb=0.6,0.6,0.63 "Item ID: 237838"
-texture at 19,474 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 54x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,469 w=90 size=11 rgb=0.82,0.78,0.71 "80 / 80"
+text at 19,469 w=268 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6680 / 80|r"
 text at 19,486 w=268 size=11 rgb=0.86,0.74,0.45 "Made by Kaysandra"

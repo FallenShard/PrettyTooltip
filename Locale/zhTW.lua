@@ -337,6 +337,9 @@ L["Where the game's own item tooltip shows, in the Blizzard layout or with items
 L["Disenchant"] = "分解"
 L["Green, blue, and purple armor and weapons list what they disenchant into, with each result's chance and the Enchanting it needs; with Auctionator, the expected value."] =
     "列出綠色、藍色和紫色護甲及武器的分解產物、各產物的機率和所需附魔技能。安裝Auctionator後還會顯示預期價值。"
+L["Show Durability as Icon"] = "以圖示顯示耐久度"
+L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's wording. Either way the numbers go from red to green with the durability."] =
+    "開啟：在底部以鐵砧圖示代替「耐久度」字樣。\n\n關閉：使用遊戲的原文。兩種方式下，數字都會隨耐久度從紅色漸變為綠色。"
 L["Sell Price"] = "出售價格"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] = "在底部顯示商店售價。堆疊物品同時顯示單件和整組價格。"
 L["Weapon Damage First"] = "武器傷害優先"

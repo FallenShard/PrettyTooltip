@@ -363,6 +363,4 @@ text at 19,423 w=292 size=11 rgb=0.6,0.6,0.63 "|cffff2020-10|r Spirit"
 text at 19,438 w=292 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+10|r Stamina"
 text at 19,453 w=292 size=11 rgb=0.6,0.6,0.63 "Item ID: 6953"
 text at 259.5,477 w=51.5 size=11 rgb=0.88,0.78,0.6 "74|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 43|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
-texture at 19,482 54x4 rgb=0.16,0.14,0.13,1 WHITE8X8
-texture TOPLEFT Texture TOPLEFT 0,0 53.46x4 rgb=0.45,0.8,0.4,1 WHITE8X8
-text at 80,477 w=90 size=11 rgb=0.82,0.78,0.71 "99 / 100"
+text at 19,477 w=228.5 size=11 rgb=0.82,0.78,0.71 "Durability |cff75CC6599 / 100|r"

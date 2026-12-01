@@ -360,6 +360,9 @@ L["Where the game's own item tooltip shows, in the Blizzard layout or with items
 L["Disenchant"] = "Entzaubern"
 L["Green, blue, and purple armor and weapons list what they disenchant into, with each result's chance and the Enchanting it needs; with Auctionator, the expected value."] =
     "Grüne, blaue und violette Rüstungen und Waffen zeigen, was sie beim Entzaubern ergeben, mit der Chance jedes Ergebnisses und der nötigen Verzauberkunst; mit Auctionator auch den erwarteten Wert."
+L["Show Durability as Icon"] = "Haltbarkeit als Symbol anzeigen"
+L["On: An anvil stands for the word Durability in the footer.\n\nOff: The game's wording. Either way the numbers go from red to green with the durability."] =
+    "Ein: Ein Amboss ersetzt das Wort Haltbarkeit in der Fußzeile.\n\nAus: Der Wortlaut des Spiels. In beiden Fällen gehen die Zahlen mit der Haltbarkeit von Rot zu Grün."
 L["Sell Price"] = "Verkaufspreis"
 L["The vendor price in the footer; for a stack, the price of one and of the whole stack."] =
     "Der Händlerpreis in der Fußzeile; bei einem Stapel der Preis für einen und für den ganzen Stapel."
