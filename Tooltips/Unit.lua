@@ -479,6 +479,8 @@ end
 local function unitView(panel, model, healthBar)
     local styles = {}
     for _, key in ipairs(PARTS) do styles[key] = ui.styleOf(key, "unit") end
+    styles.unitSpecialization = ui.styleOf("unitSpecialization", "unit")
+    styles.unitItemLevel = ui.styleOf("unitItemLevel", "unit")
     local color = model.color or colors.neutral
     local hasIcon = ns.option("iconUnits") and (model.unit or model.iconPath) and true or false
     local plate = levelBadge(model, hasIcon)
@@ -521,8 +523,28 @@ local function unitView(panel, model, healthBar)
     end
     local extras = ui.withID(panel, model.extras, L["NPC ID: %s"], npcID(model.guid))
     if #extras > 0 then
-        sections[#sections + 1] = { separator = #sections > 0 and { rule = EXTRAS_RULE } or { space = 4 },
-            kind = "rows", rows = extras, style = styles.extras, color = ui.EXTRA_COLOR, gap = 2, wrap = true }
+        -- Forever's specialization and item-level rows are independent style
+        -- parts; ordinary addon rows continue to use the shared Extras style.
+        local groups = {}
+        for _, row in ipairs(extras) do
+            local styleKey = row.styleKey
+            if styleKey ~= "unitSpecialization" and styleKey ~= "unitItemLevel" then
+                styleKey = "extras"
+            end
+            local group = groups[#groups]
+            if not group or group.styleKey ~= styleKey then
+                group = { styleKey = styleKey, rows = {} }
+                groups[#groups + 1] = group
+            end
+            group.rows[#group.rows + 1] = row
+        end
+        for _, group in ipairs(groups) do
+            sections[#sections + 1] = {
+                separator = #sections > 0 and { rule = EXTRAS_RULE } or { space = 4 },
+                kind = "rows", rows = group.rows, style = styles[group.styleKey],
+                color = ui.EXTRA_COLOR, gap = 2, wrap = true,
+            }
+        end
     end
     -- Room at the bottom for the game's health bar, which the panel borrows
     -- once it is drawn.
@@ -677,6 +699,9 @@ end
 
 ui.unitModel = function(fields)
     for _, list in ipairs({ "quests", "extras" }) do fields[list] = fields[list] or {} end
+    -- completeModel invokes the client extension; mark samples before it runs
+    -- so optional Forever rows are generated only when their own options are on.
+    fields.isPreview = true
     return completeModel(fields, nil, ns.Game)
 end
 -- Its target, tapped, and dead rows come from the game, not the tooltip's text.

@@ -213,7 +213,6 @@ local TYPES = {
                     className = LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE.WARRIOR or "Warrior",
                     classFile = "WARRIOR", guild = "Dawnbreakers", guildRealm = "Argent Dawn", faction = "Alliance", pvp = true, healthShare = 1,
                     target = L["Ragnaros"], targetColor = { 1, .27, .22 },
-                    extras = { { left = fill(ITEM_LEVEL, 61), right = "", color = { .60, .60, .63 } } },
                 },
             },
             {

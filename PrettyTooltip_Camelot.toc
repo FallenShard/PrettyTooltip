@@ -43,6 +43,8 @@ Tooltips\Item.lua
 Tooltips\Spell.lua
 Tooltips\Object.lua
 Tooltips\Unit.lua
+Forever\Tooltips\TalentInfo.lua
+Forever\Tooltips\ItemLevel.lua
 Tooltips\Aura.lua
 Tooltips\Imbue.lua
 Tooltips\Quest.lua

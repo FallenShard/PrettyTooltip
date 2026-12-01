@@ -111,6 +111,20 @@ read_globals = {
     "UnitPowerType", "UnitSpellHaste", "GetSpellPowerCost",
     -- A class's specializations, whose names retail's player tooltips show
     "C_SpecializationInfo", "GetNumSpecializationsForClassID", "GetSpecializationInfoForClassID",
+    -- Forever inspect and equipped-item scanning APIs
+    "ClearInspectPlayer",
+    "GetInventoryItemLink",
+    "GetInventoryItemID",
+    "GetItemInfo",
+    -- Forever specialization and talent APIs
+    "Constants",
+    "GetSpecialization",
+    "GetSpecializationInfo",
+    "GetInspectSpecialization",
+    "GetSpecializationInfoByID",
+    "CanInspect",
+    "NotifyInspect",
+    "GetAverageItemLevel",
     -- Other addons, used when installed
     "LibStub", "Auctionator", "QuestieLoader",
 }

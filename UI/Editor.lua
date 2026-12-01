@@ -1880,6 +1880,11 @@ local DETAIL_TOGGLES = {
     { "Health Bar", "unitHealthBar", "The game's own health bar at the bottom of player and NPC panels. The "
         .. "game fills it, so it stays live without the addon reading health, which WoW Forever keeps from "
         .. "addons.", types = { "unit" } },
+    { "Specialization", "unitTalentEnabled", "Show the player's or inspected player's specialization on the unit tooltip. "
+        .. "This uses Forever's talent information and is available only on WoW Forever.",
+        types = { "unit" }, foreverOnly = true },
+    { "Item Level", "unitItemLevelEnabled", "Show the player's equipped item level on the unit tooltip. "
+        .. "Available only on WoW Forever.", types = { "unit" }, foreverOnly = true },
     { "Gathering", "gatheringLoot", "What a herb or ore node holds: its yield over all the times it can be "
         .. "gathered, then the stone, gems, and other herbs it may give and the chance each time. On a dead "
         .. "creature that can be skinned, the Skinning it needs and the leather, hides, and scales it may give. "
@@ -1889,7 +1894,9 @@ local detailList = {}
 for _, detail in ipairs(DETAIL_TOGGLES) do
     local onType = forTypes(unpack(detail.types))
     local shown = onType
-    if detail.needs then
+    if detail.foreverOnly then
+        shown = function() return not ns.IsRetail() and onType() end
+    elseif detail.needs then
         shown = function() return ns.hasData(detail.needs) and onType() end
     elseif detail.part then
         shown = function() return ns.ELEMENT_BY_KEY[detail.part] ~= nil and onType() end
@@ -1960,8 +1967,10 @@ local partPicker = dropdown(CONTROLS_WIDTH - ROW_INDENT - 24, function()
         local tooltipType = element.tooltipType or "item"
         -- A part drawn from data only some clients load (Classic's disenchant and
         -- loot tables) names it, and is offered where it is loaded.
-        if (tooltipType == state.tooltipType or tooltipType == "shared") and (not element.needs or ns.hasData(element.needs)) then
-            items[#items + 1] = { value = element.key, text = element.label }
+        local available = not element.needs or ns.hasData(element.needs)
+        if element.foreverOnly and ns.IsRetail() then available = false end
+        if (tooltipType == state.tooltipType or tooltipType == "shared") and available then
+            items[#items + 1] = { value = element.key, text = L[element.label] or element.label }
         end
     end
     return items

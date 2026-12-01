@@ -58,6 +58,9 @@ local DEFAULTS = {
     spellRates = true,
     -- The game's health bar at the bottom of unit panels.
     unitHealthBar = true,
+    -- Forever-only player details; each is independently opt-in.
+    unitTalentEnabled = false,
+    unitItemLevelEnabled = false,
     -- The item's, spell's, or NPC's ID under the other addons' rows.
     showIDs = true,
     -- "SHIFT" shows disenchant results, the spell power rows, gathering
@@ -315,6 +318,12 @@ ns.ELEMENTS = {
             .. "it may give. Turned off by Gathering contents in the options." },
     { key = "unitDetails", label = "Target and Owner", size = 11, color = colors.detail,
         tooltipType = "unit" },
+    -- Forever-only unit detail rows have their own style parts. They are
+    -- contributed to model.extras, but must remain independently editable.
+    { key = "unitSpecialization", label = "Specialization", size = 11, color = colors.detail,
+        tooltipType = "unit", foreverOnly = true },
+    { key = "unitItemLevel", label = "Item Level", size = 11, color = colors.detail,
+        tooltipType = "unit", foreverOnly = true },
     { key = "unitQuests", label = "Quest Lines", size = 12, color = colors.objective,
         tooltipType = "unit", note = "Quest names yellow, finished objectives green, unless set." },
     { key = "auraName", label = "Name", size = 15, title = true, color = colors.title,
