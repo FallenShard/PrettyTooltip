@@ -459,6 +459,9 @@ L["A guild from another realm has its realm beside its name, as the game writes 
     "У гильдии с другого сервера сервер показан рядом с названием, как игра пишет «Гильдия-Сервер», в отдельном стиле."
 L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
     "Рядом с гильдией, если она с другого сервера. Отключается параметром «Сервер гильдии»."
+L["Name-Only Objects"] = "Объекты только с названием"
+L["On: Signs, path markers, mailboxes, and other objects that are only a name get a panel.\n\nOff: They keep the game's own tooltip. Herbs, ore, chests, and quest objects still get panels."] =
+    "Включено: Указатели, дорожные знаки, почтовые ящики и другие объекты, у которых есть только название, получают панель.\n\nВыключено: У них остаётся подсказка игры. Травы, руда, сундуки и объекты заданий по-прежнему получают панели."
 L["Guild Rank"] = "Звание в гильдии"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "Звание игрока в гильдии перед её названием, например «Участник гильдии <Гильдия>»."

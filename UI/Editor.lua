@@ -1866,6 +1866,9 @@ local DETAIL_TOGGLES = {
         "On: The level on a plate under the portrait.\n\nOff: The level stays in the info line.", types = { "unit" } },
     { "Guild Realm", "unitRealm", "A guild from another realm has its realm beside its name, as the game "
         .. "writes Guild-Realm, styled apart from the guild.", types = { "unit" } },
+    { "Name-Only Objects", "plainObjects", "On: Signs, path markers, mailboxes, and other objects that are only a "
+        .. "name get a panel.\n\nOff: They keep the game's own tooltip. Herbs, ore, chests, and quest objects still "
+        .. "get panels.", types = { "object" } },
     { "Guild Rank", "unitGuildRank", "A player's rank in their guild before the guild's name, as Member of <Guild>.",
         types = { "unit" } },
     { "Stat Markers", "statMarkers", "The small diamond before each stat; enchants use a green one.", types = { "item" } },

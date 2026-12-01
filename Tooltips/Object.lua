@@ -188,7 +188,13 @@ local function readObject(tooltip, data, game)
     local appended = tooltipData.appendedRows(tooltip, model.lineIndices)
     if not appended then return end
     tooltipData.addExtras(model.extras, appended)
-    return completeModel(model, game)
+    model = completeModel(model, game)
+    -- Turned off, an object that is only its name keeps the game's tooltip.
+    if not ns.option("plainObjects") and not (model.icon or model.look or model.loot or #model.details > 0
+        or #model.quests > 0 or #model.extras > 0 or #model.prices > 0) then
+        return
+    end
+    return model
 end
 
 local function skillText(skill)

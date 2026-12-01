@@ -471,6 +471,9 @@ L["A guild from another realm has its realm beside its name, as the game writes 
     "來自其他伺服器的公會會在名稱旁顯示伺服器，如遊戲所寫的「公會-伺服器」，並單獨設定樣式。"
 L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
     "公會來自其他伺服器時顯示在公會旁。可在選項中透過「公會伺服器」關閉。"
+L["Name-Only Objects"] = "僅有名稱的物件"
+L["On: Signs, path markers, mailboxes, and other objects that are only a name get a panel.\n\nOff: They keep the game's own tooltip. Herbs, ore, chests, and quest objects still get panels."] =
+    "開啟：路牌、路標、郵箱等僅有名稱的物件也顯示面板。\n\n關閉：它們保留遊戲內建的滑鼠提示。草藥、礦石、寶箱和任務物件仍顯示面板。"
 L["Guild Rank"] = "公會階級"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "在公會名稱旁顯示玩家的公會階級，如「<公會>的成員」。"

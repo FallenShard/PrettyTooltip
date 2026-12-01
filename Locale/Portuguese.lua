@@ -506,6 +506,9 @@ L["A guild from another realm has its realm beside its name, as the game writes 
     "Uma guilda de outro reino mostra o reino ao lado do nome, como o jogo escreve Guilda-Reino, com estilo próprio."
 L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
     "Ao lado da guilda, para uma guilda de outro reino. Desativado por Reino da guilda nas opções."
+L["Name-Only Objects"] = "Objetos só com nome"
+L["On: Signs, path markers, mailboxes, and other objects that are only a name get a panel.\n\nOff: They keep the game's own tooltip. Herbs, ore, chests, and quest objects still get panels."] =
+    "Ligado: Placas, marcos de caminho, caixas de correio e outros objetos que são só um nome ganham um painel.\n\nDesligado: Eles mantêm a dica do próprio jogo. Ervas, minérios, baús e objetos de missão continuam com painéis."
 L["Guild Rank"] = "Patente na guilda"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "A patente do jogador na guilda antes do nome dela, como Membro de <Guilda>."

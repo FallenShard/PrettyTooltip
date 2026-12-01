@@ -503,6 +503,9 @@ L["A guild from another realm has its realm beside its name, as the game writes 
     "Eine Gilde von einem anderen Realm zeigt ihren Realm neben dem Namen, wie das Spiel Gilde-Realm schreibt, eigens gestaltet."
 L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
     "Neben der Gilde, bei einer Gilde von einem anderen Realm. Abschaltbar mit Realm der Gilde in den Optionen."
+L["Name-Only Objects"] = "Objekte nur mit Namen"
+L["On: Signs, path markers, mailboxes, and other objects that are only a name get a panel.\n\nOff: They keep the game's own tooltip. Herbs, ore, chests, and quest objects still get panels."] =
+    "Ein: Schilder, Wegweiser, Briefkästen und andere Objekte, die nur einen Namen haben, erhalten ein Panel.\n\nAus: Sie behalten den Tooltip des Spiels. Kräuter, Erz, Truhen und Questobjekte erhalten weiterhin Panels."
 L["Guild Rank"] = "Gildenrang"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "Der Rang eines Spielers vor dem Namen seiner Gilde, etwa Mitglied von <Gilde>."

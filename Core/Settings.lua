@@ -16,6 +16,8 @@ local DEFAULTS = {
     -- The game's own item tooltip shortens Equip effects, in its colors but for magic.
     liteWording = true,
     objectPanels = true,
+    -- Signs, mailboxes, and other objects that are only a name; off, they keep the game's tooltip.
+    plainObjects = true,
     unitPanels = true,
     auraPanels = true,
     -- A weapon imbue's buff button shows the imbue's panel, not its weapon's tooltip.

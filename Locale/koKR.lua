@@ -472,6 +472,9 @@ L["A guild from another realm has its realm beside its name, as the game writes 
     "다른 서버의 길드는 게임이 길드-서버로 쓰는 것처럼 이름 옆에 서버를 따로 꾸며 표시합니다."
 L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
     "다른 서버의 길드일 때 길드 옆에 표시됩니다. 옵션의 길드 서버로 끌 수 있습니다."
+L["Name-Only Objects"] = "이름만 있는 물체"
+L["On: Signs, path markers, mailboxes, and other objects that are only a name get a panel.\n\nOff: They keep the game's own tooltip. Herbs, ore, chests, and quest objects still get panels."] =
+    "켜짐: 표지판, 길 표시, 우체통처럼 이름만 있는 물체에도 패널을 표시합니다.\n\n꺼짐: 게임의 기본 툴팁을 유지합니다. 약초, 광석, 상자, 퀘스트 물체는 계속 패널로 표시합니다."
 L["Guild Rank"] = "길드 등급"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "길드 이름과 함께 플레이어의 길드 등급을 표시합니다(예: <길드>의 회원)."
