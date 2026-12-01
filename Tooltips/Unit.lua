@@ -396,9 +396,16 @@ local function badges(model)
     return list
 end
 
--- A player's guild; a bracketed line names it when the game does not.
+-- A player's guild, after their rank in it where that is chosen; a bracketed
+-- line names it when the game does not.
 local function guildText(model)
-    if model.guild then return "<" .. model.guild .. ">" end
+    if model.guild then
+        local guild, rank = "<" .. model.guild .. ">", model.guildRank
+        if ns.option("unitGuildRank") and not isSecret(rank) and type(rank) == "string" and rank ~= "" then
+            return util.fill(L["%s of %s"], rank, guild)
+        end
+        return guild
+    end
     if model.isPlayer then return model.tag end
 end
 

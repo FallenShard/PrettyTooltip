@@ -495,6 +495,16 @@ L["Name"] = "Nombre"
 L["Class color for players, reaction color for NPCs, unless set."] =
     "Color de clase para los jugadores, color de reacción para los PNJ, salvo que se elija otro."
 L["Guild or Role"] = "Hermandad o función"
+L["%s of %s"] = "%s de %s"
+L["Officer"] = "Oficial"
+L["Guild Realm"] = "Reino de la hermandad"
+L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
+    "Una hermandad de otro reino muestra su reino junto al nombre, como el juego escribe Hermandad-Reino, con estilo propio."
+L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
+    "Junto a la hermandad, si es de otro reino. Se desactiva con Reino de la hermandad en las opciones."
+L["Guild Rank"] = "Rango de hermandad"
+L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
+    "El rango del jugador en su hermandad antes del nombre de esta, como Miembro de <Hermandad>."
 L["Level, Race, and Class"] = "Nivel, raza y clase"
 L["The level in its difficulty color, unless set."] = "El nivel en su color de dificultad, salvo que se elija otro."
 L["Badges"] = "Placas"

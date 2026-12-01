@@ -54,6 +54,8 @@ local DEFAULTS = {
     unitLevelBadge = true,
     -- A guild's realm beside its name, when it is another realm's.
     unitRealm = true,
+    -- A player's guild rank before the guild: "Member of <Guild>".
+    unitGuildRank = false,
     separators = true,
     spellPanels = true,
     disenchant = true,

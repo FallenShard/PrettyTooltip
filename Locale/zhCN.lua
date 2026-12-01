@@ -462,6 +462,16 @@ L["The yielded item's sell price, and its auction price with Auctionator."] = "�
 L["Name"] = "名称"
 L["Class color for players, reaction color for NPCs, unless set."] = "未指定颜色时，玩家使用职业颜色，NPC使用关系颜色。"
 L["Guild or Role"] = "公会或身份"
+L["%s of %s"] = "%2$s的%1$s"
+L["Officer"] = "官员"
+L["Guild Realm"] = "公会服务器"
+L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
+    "来自其他服务器的公会会在名称旁显示服务器，如游戏所写的“公会-服务器”，并单独设置样式。"
+L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
+    "公会来自其他服务器时显示在公会旁。可在选项中通过“公会服务器”关闭。"
+L["Guild Rank"] = "公会会阶"
+L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
+    "在公会名称旁显示玩家的公会会阶，如“<公会>的成员”。"
 L["Level, Race, and Class"] = "等级、种族和职业"
 L["The level in its difficulty color, unless set."] = "未指定颜色时，等级使用难度颜色。"
 L["Badges"] = "徽标"

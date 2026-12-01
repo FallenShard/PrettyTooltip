@@ -1866,6 +1866,8 @@ local DETAIL_TOGGLES = {
         "On: The level on a plate under the portrait.\n\nOff: The level stays in the info line.", types = { "unit" } },
     { "Guild Realm", "unitRealm", "A guild from another realm has its realm beside its name, as the game "
         .. "writes Guild-Realm, styled apart from the guild.", types = { "unit" } },
+    { "Guild Rank", "unitGuildRank", "A player's rank in their guild before the guild's name, as Member of <Guild>.",
+        types = { "unit" } },
     { "Stat Markers", "statMarkers", "The small diamond before each stat; enchants use a green one.", types = { "item" } },
     { "Abbreviated Equip Effects", "liteWording", "Where the game's own item tooltip shows, in the Blizzard layout or with "
         .. "items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's "

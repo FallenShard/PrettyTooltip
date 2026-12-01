@@ -465,6 +465,16 @@ L["The yielded item's sell price, and its auction price with Auctionator."] = "�
 L["Name"] = "이름"
 L["Class color for players, reaction color for NPCs, unless set."] = "색상을 지정하지 않으면 플레이어는 직업 색상, NPC는 관계 색상으로 표시합니다."
 L["Guild or Role"] = "길드 또는 역할"
+L["%s of %s"] = "%2$s의 %1$s"
+L["Officer"] = "관리자"
+L["Guild Realm"] = "길드 서버"
+L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
+    "다른 서버의 길드는 게임이 길드-서버로 쓰는 것처럼 이름 옆에 서버를 따로 꾸며 표시합니다."
+L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
+    "다른 서버의 길드일 때 길드 옆에 표시됩니다. 옵션의 길드 서버로 끌 수 있습니다."
+L["Guild Rank"] = "길드 등급"
+L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
+    "길드 이름과 함께 플레이어의 길드 등급을 표시합니다(예: <길드>의 회원)."
 L["Level, Race, and Class"] = "레벨, 종족 및 직업"
 L["The level in its difficulty color, unless set."] = "색상을 지정하지 않으면 레벨에 난이도 색상을 사용합니다."
 L["Badges"] = "배지"

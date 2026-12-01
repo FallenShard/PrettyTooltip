@@ -15,6 +15,7 @@ extras:
     right: ""
 faction: "Alliance"
 guild: "Dawnbreakers"
+guildRank: "Officer"
 guildRealm: "Argent Dawn"
 healthShare: 1
 iconPath: "Interface\\Icons\\INV_Misc_Head_Human_02"

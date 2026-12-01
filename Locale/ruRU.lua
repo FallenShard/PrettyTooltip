@@ -452,6 +452,16 @@ L["The yielded item's sell price, and its auction price with Auctionator."] = "�
 L["Name"] = "Имя"
 L["Class color for players, reaction color for NPCs, unless set."] = "Цвет класса для игроков, цвет отношения для NPC, если не заданы другие."
 L["Guild or Role"] = "Гильдия или роль"
+L["%s of %s"] = "%s гильдии %s"
+L["Officer"] = "Офицер"
+L["Guild Realm"] = "Сервер гильдии"
+L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
+    "У гильдии с другого сервера сервер показан рядом с названием, как игра пишет «Гильдия-Сервер», в отдельном стиле."
+L["Beside the guild, for a guild from another realm. Turned off by Guild realm in the options."] =
+    "Рядом с гильдией, если она с другого сервера. Отключается параметром «Сервер гильдии»."
+L["Guild Rank"] = "Звание в гильдии"
+L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
+    "Звание игрока в гильдии перед её названием, например «Участник гильдии <Гильдия>»."
 L["Level, Race, and Class"] = "Уровень, раса и класс"
 L["The level in its difficulty color, unless set."] = "Уровень в цвете сложности, если не задан другой."
 L["Badges"] = "Метки"
