@@ -1,3 +1,25 @@
+# PrettyTooltip 1.5.1
+
+## Tooltips
+
+- New option **Tooltips > Behavior > Hide in Combat** keeps every tooltip hidden while you are in combat, and hides one already open when combat begins. Tooltips show again once combat ends. Off by default. ([#74](https://github.com/FallenShard/PrettyTooltip/issues/74))
+- New options **Tooltips > Behavior > Mouse Anchor X** and **Mouse Anchor Y** move tooltips that follow the cursor by up to 100 pixels in each direction. ([#67](https://github.com/FallenShard/PrettyTooltip/issues/67))
+- Much faster item tooltips with addons that read items through hidden tooltips of their own, such as Pawn: a bag item's tooltip no longer draws a panel for each of those reads. `/ptip scanners` lists the tooltips skipped. ([#63](https://github.com/FallenShard/PrettyTooltip/pull/63) by [@developer-felipe](https://github.com/developer-felipe))
+
+## Items
+
+- Durability is now the game's own wording with its numbers colored from red to green, instead of a bar. New option **Tooltips > Items > Item Details > Show Durability as Icon** shows an anvil in place of the word.
+- New option **Tooltips > Items > Item Details > Rarity** adds the item's rarity after its type and slot under its name, as "Mail Belt · Epic". Off by default.
+- New option **Tooltips > Items > Item Details > Per-Item Price** can be turned off to show only a stack's total sell price. ([#20](https://github.com/FallenShard/PrettyTooltip/issues/20), [#68](https://github.com/FallenShard/PrettyTooltip/issues/68))
+
+## Units
+
+- New option **Tooltips > Units > Unit Details > Guild Rank** shows a player's rank before their guild, as "Officer of Night Watch". Off by default. ([#53](https://github.com/FallenShard/PrettyTooltip/issues/53))
+
+## World objects
+
+- New option **Tooltips > Objects > Object Details > Name-Only Objects** can be turned off to leave signs, path markers, mailboxes, and other objects that are only a name with the game's own tooltip. Herbs, ore, chests, and quest objects still get panels.
+
 # PrettyTooltip 1.5.0
 
 ## Style editor
