@@ -385,14 +385,16 @@ local TYPES = {
             },
         },
     },
-    { key = "mail", label = "Mail", dataType = "mail", model = "mailModel", first = "mailTitle", noun = "mail",
+    { key = "mail", label = "Mail messages", dataType = "mail", model = "mailModel", first = "mailTitle", noun = "mail",
         noLookup = true, samples = { { label = "Attachments", fields = {
             attachments = {
-                { link = "|cffffffffCooked Crab Claw|r", count = 9, icon = { item = 2682 },
-                    prices = { { left = "Vendor", right = { money = 25 } }, { left = "Auction", right = { money = 97 } } } },
-                { link = "|cff1eff00Pyrite|r", count = 5, icon = { item = 249391 },
-                    prices = { { left = "Vendor", right = { money = 100 } }, { left = "Auction", right = { money = 109 } } } },
-            }, totals = { { left = "Total: 14 items", right = { money = 1418 } } },
+                { link = { localized = "Cooked Crab Claw", color = "ffffffff" }, count = 9, icon = { item = 2682 },
+                    prices = { { left = { localized = "Vendor" }, right = { money = 25 } },
+                        { left = { localized = "Auction" }, right = { money = 97 } } } },
+                { link = { localized = "Pyrite", color = "ff1eff00" }, count = 5, icon = { item = 249391 },
+                    prices = { { left = { localized = "Vendor" }, right = { money = 100 } },
+                        { left = { localized = "Auction" }, right = { money = 109 } } } },
+            }, totals = { { left = { localized = "Total: 14 items" }, right = { money = 1418 } } },
         } } } },
 }
 -- A client's own parts in the samples (retail's Retail/UI/Samples.lua), each a
@@ -403,10 +405,20 @@ end
 
 -- Markers ----------------------------------------------------------------------
 
-local function icon(getter, id)
+local SAMPLE_SPELL_ICONS = {
+    [72] = "Interface\\Icons\\Ability_Warrior_ShieldBash",
+    [635] = "Interface\\Icons\\Spell_Holy_HolyBolt",
+    [1245] = "Interface\\Icons\\Spell_Holy_WordFortitude",
+    [133] = "Interface\\Icons\\Spell_Fire_FlameBolt",
+    [980] = "Interface\\Icons\\Spell_Shadow_CurseOfSargeras",
+    [2818] = "Interface\\Icons\\Ability_Rogue_DualWeild",
+}
+
+local function icon(getter, id, isSpell)
+    if isSpell and SAMPLE_SPELL_ICONS[id] then return SAMPLE_SPELL_ICONS[id] end
     if getter then
         local ok, found = pcall(getter, id)
-        if ok and found then return found end
+        if ok and found and found ~= QUESTION_MARK then return found end
     end
     return QUESTION_MARK
 end
@@ -420,15 +432,36 @@ end
 -- A copy with each marker filled in.
 local function resolve(value)
     if type(value) ~= "table" then return value end
+    if value.localized then
+        local translated = L[value.localized] or value.localized
+        if value.color then return "|c" .. value.color .. translated .. "|r" end
+        return translated
+    end
     if value.item and next(value, next(value)) == nil then
-        return icon(C_Item and C_Item.GetItemIconByID, value.item)
+        return icon(C_Item and C_Item.GetItemIconByID, value.item, false)
     end
     if value.spell and next(value, next(value)) == nil then
-        return icon(C_Spell and C_Spell.GetSpellTexture or GetSpellTexture, value.spell)
+        if C_Spell and C_Spell.RequestLoadSpellData then pcall(C_Spell.RequestLoadSpellData, value.spell) end
+        return icon(C_Spell and C_Spell.GetSpellTexture or GetSpellTexture, value.spell, true)
     end
-    if value.itemName then return ns.Game.itemName(value.itemName) or value[1] end
-    if value.spellName then return ns.Game.spellName(value.spellName) or value[1] end
-    if value.questName then return ns.Game.questName(value.questName) or L[value[1]] end
+    if value.itemName then
+        local name = ns.Game.itemName(value.itemName)
+        local translated = L[value[1]]
+        if translated and translated ~= value[1] then return translated end
+        return name or translated or value[1]
+    end
+    if value.spellName then
+        local name = ns.Game.spellName(value.spellName)
+        local translated = L[value[1]]
+        if translated and translated ~= value[1] then return translated end
+        return name or translated or value[1]
+    end
+    if value.questName then
+        local name = ns.Game.questName(value.questName)
+        local translated = L[value[1]]
+        if translated and translated ~= value[1] then return translated end
+        return name or translated or value[1]
+    end
     if value.money then return money(value) end
     local copy = {}
     for key, item in pairs(value) do copy[key] = resolve(item) end
