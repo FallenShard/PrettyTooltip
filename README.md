@@ -60,7 +60,9 @@ Each stat value takes a color and its name a lighter shade of the same hue. The 
 | Mana regeneration | Periwinkle |
 | Spell schools and resistances | Arcane, Fire, Frost, Holy, Nature, and Shadow each in their own color |
 
-Set **School Colors** under **All Tooltips > Appearance** in the style editor. The same choices color spell panels, school badges, highlighted numbers, item spell-power and resistance stats, school weapon damage, and macro accents. Holyfire and Frostfire have their own swatches; their panel gradients follow their two component schools. Click a swatch to choose its color, right-click it for the default, or use the row's reset to restore every school. With no overrides, the original colors are kept.
+Strength, Agility, Stamina, Intellect, and Spirit share the Primary color until one is given its own under **Primary Stat Colors** in the style editor.
+
+Set **School Colors** under **All Tooltips > Appearance** in the style editor. The same choices color spell panels, school badges, highlighted numbers, item spell-power and resistance stats, school weapon damage, and macro accents. Holyfire and Frostfire have their own swatches; their panel gradients follow their two component schools. Physical and Bleed have swatches too but no default color: physical class attacks (Ambush, Sinister Strike) and bleeds (Garrote, Rip, Rupture) stay untinted until you choose one, then take it with a badge. Click a swatch to choose its color, right-click it for the default, or use the row's reset to restore every school. With no overrides, the original colors are kept.
 
 Turn on **Armor Colors** under **Item Details** to tell armor types apart at a glance: the type that leads the subtitle, as *Plate* in *Plate · Chest*, takes its own color (cloth pink, leather light brown, mail blue-green, plate blue-gray), and the rest of the line keeps the quality color. A type the game shows in red, because you cannot wear it, stays red. Cloaks are left alone, since every class wears them. Each type has a swatch beside the switch; the switch is off by default.
 

@@ -165,7 +165,8 @@ local colorNumbers = util.colorNumbers
 
 local function badges(model, school)
     local list = {}
-    if school then list[#list + 1] = { ns.Palette.schoolName(school), ns.Palette.school(school) } end
+    local color = ns.Palette.school(school)
+    if color then list[#list + 1] = { ns.Palette.schoolName(school), color } end
     if model.rank ~= "" then list[#list + 1] = { model.rank, RANK_BADGE } end
     if model.passive then list[#list + 1] = { model.passive, RANK_BADGE } end
     if model.talent then

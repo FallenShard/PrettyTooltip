@@ -176,7 +176,8 @@ function ns.spellPowerRows(part, bonusCode, game)
     end
     -- The table holds every class spell; another class spell, as Dampen
     -- Magic, gains nothing, however its text reads.
-    if not entry and ns.spellSchool and ns.spellSchool(part.name, part.spellID) then return end
+    local listed = ns.spellSchool and ns.spellSchool(part.name, part.spellID)
+    if not entry and listed and not ns.Palette.PHYSICAL[listed] then return end
     local school = ns.Palette.schoolIn(text, words.damageSchool or { words.school[1] }, SCHOOLS)
     -- Some translations name the school only in the spell's name (Chinese
     -- Arcane Missiles). A class spell has a school in our data.

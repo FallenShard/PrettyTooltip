@@ -65,6 +65,23 @@ return function(test)
     test.check("reset restores the exact item shades", stat("+20 Fire Spell Damage Power"),
         "|cffFF6D1B+20|r |cffEE9F72Fire Spell Damage Power|r")
 
+    test.check("a primary stat keeps Primary's color", stat("+12 Stamina"), "|cffE9DDC4+12|r |cffEEE7DAStamina|r")
+    ns.setOption("statColorPrimary", { 1, 0, 0 })
+    test.check("and follows a changed Primary", stat("+12 Stamina"), "|cffFF0000+12|r |cffFF7373Stamina|r")
+    ns.setOption("statColorStamina", { 0, 1, 0 })
+    test.check("a primary stat's own color wins", stat("+12 Stamina"), "|cff00FF00+12|r |cff73FF73Stamina|r")
+    test.check("the others keep Primary's", stat("+12 Strength"), "|cffFF0000+12|r |cffFF7373Strength|r")
+    test.check("a negative value stays red over its own color", stat("-5 Stamina"), "|cffF66D67-5|r |cff73FF73Stamina|r")
+    ns.setOption("statColorPrimary", nil)
+
+    local strike = ns.ui.spellModel({ name = "Sinister Strike", description = { "An instant strike that causes 3 damage." } })
+    ns.TooltipTypes[1].render({}, nil, strike)
+    test.check("a physical attack has no badge until it has a color", #view.header[2].badges, 0)
+    ns.setOption("schoolColorPhysical", { 1, 0, 0 })
+    ns.TooltipTypes[1].render({}, nil, strike)
+    test.check("its chosen color tints it and names it", { view.tint, view.header[2].badges[1] },
+        { { 1, 0, 0 }, { "Physical", { 1, 0, 0 } } })
+
     ns.setOption("statColorMagic", { 1, 0, 0 })
     ns.setOption("schoolColorFire", { 1, 0, 0 })
     ns.setOption("statColors", false)
@@ -72,7 +89,8 @@ return function(test)
     ns.resetStyles()
     test.check("reset fonts and colors clears stat and school overrides", {
         stat = ns.savedOption("statColorMagic"), school = ns.savedOption("schoolColorFire"),
-        dual = ns.savedOption("schoolColorHolyfire"),
+        dual = ns.savedOption("schoolColorHolyfire"), primary = ns.savedOption("statColorStamina"),
+        physical = ns.savedOption("schoolColorPhysical"),
     }, {})
     test.check("reset fonts and colors preserves behavior switches", PrettyTooltipDB,
         { statColors = false, sellPrice = false })

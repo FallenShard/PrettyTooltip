@@ -25,10 +25,22 @@ local CATEGORIES = {
 }
 local CATEGORY = {}
 for _, category in ipairs(CATEGORIES) do CATEGORY[category.key] = category end
+
+local function mod(name) return _G["ITEM_MOD_" .. name] end
+local function itemStat(name) return _G["TOOLTIP_ITEM_STAT_" .. name] end
+
+-- Each primary stat may have a color of its own; until it does, it keeps Primary's.
+local PRIMARY_STATS = {}
+for _, stat in ipairs({ "Strength", "Agility", "Stamina", "Intellect", "Spirit" }) do
+    local category = { key = stat, label = mod(stat:upper() .. "_SHORT"), follows = "Primary" }
+    PRIMARY_STATS[#PRIMARY_STATS + 1] = category
+    CATEGORY[stat] = category
+end
+
 -- A client's own stats and colors (retail's Retail/Data/Stats.lua): its
 -- categories, which the editor lists apart under the label given, and stats.
 local contributions = ns.contributions("stats")
-local CATEGORY_GROUPS = {}
+local CATEGORY_GROUPS = { { label = "Primary Stat Colors", categories = PRIMARY_STATS } }
 for _, extra in ipairs(contributions) do
     for _, category in ipairs(extra.categories or {}) do CATEGORY[category.key] = category end
     if extra.categories then CATEGORY_GROUPS[#CATEGORY_GROUPS + 1] = { label = extra.label, categories = extra.categories } end
@@ -46,9 +58,6 @@ function stats.tintedMarker(marker, color)
     local function byte(value) return math.floor(value * 255 + .5) end
     return string.format("%s:32:32:0:32:0:32:%d:%d:%d|t", opening, byte(color[1]), byte(color[2]), byte(color[3]))
 end
-
-local function mod(name) return _G["ITEM_MOD_" .. name] end
-local function itemStat(name) return _G["TOOLTIP_ITEM_STAT_" .. name] end
 
 -- The schools, by the client's names for them.
 local SCHOOL_NAMES = { Holy = DAMAGE_SCHOOL2, Fire = DAMAGE_SCHOOL3, Nature = DAMAGE_SCHOOL4,
@@ -69,11 +78,11 @@ local CREATURE_KEYS = { "BEAST", "DEMON", "DRAGONKIN", "ELEMENTAL", "GIANT", "HU
 -- is a percent; and its name, the game's or the addon's own. A stat of each
 -- school or creature type fills its name's %s with it.
 local STATS = {
-    STRENGTH = { category = "Primary", name = mod("STRENGTH_SHORT"), line = mod("STRENGTH") },
-    AGILITY = { category = "Primary", name = mod("AGILITY_SHORT"), line = mod("AGILITY") },
-    STAMINA = { category = "Primary", name = mod("STAMINA_SHORT"), line = mod("STAMINA") },
-    INTELLECT = { category = "Primary", name = mod("INTELLECT_SHORT"), line = mod("INTELLECT") },
-    SPIRIT = { category = "Primary", name = mod("SPIRIT_SHORT"), line = mod("SPIRIT") },
+    STRENGTH = { category = "Strength", name = mod("STRENGTH_SHORT"), line = mod("STRENGTH") },
+    AGILITY = { category = "Agility", name = mod("AGILITY_SHORT"), line = mod("AGILITY") },
+    STAMINA = { category = "Stamina", name = mod("STAMINA_SHORT"), line = mod("STAMINA") },
+    INTELLECT = { category = "Intellect", name = mod("INTELLECT_SHORT"), line = mod("INTELLECT") },
+    SPIRIT = { category = "Spirit", name = mod("SPIRIT_SHORT"), line = mod("SPIRIT") },
     ALL_STATS = { category = "Primary", name = L["All Stats"] },
 
     ATTACK_POWER = { category = "Attack", name = mod("ATTACK_POWER_SHORT") },
@@ -226,6 +235,7 @@ local function categoryColors(key)
         for index = 1, 3 do shade[index] = custom[index] + (1 - custom[index]) * .45 end
         return util.hex(custom), util.hex(shade)
     end
+    if category.follows then return categoryColors(category.follows) end
     return category.value, category.name or category.value
 end
 stats.categoryColors = categoryColors
