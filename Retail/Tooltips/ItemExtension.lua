@@ -338,6 +338,7 @@ end
 
 -- Retail's upgrade level, a socket, gem, socket bonus, or essence slot, its
 -- crafted quality, transmogrification, and a reagent's or profession tool's lines.
+-- Shared by line classification and text normalization below.
 local normalizeProfessionQualityAtlas
 
 local function readRetailLine(item, line, context)
@@ -370,7 +371,8 @@ local function readRetailLine(item, line, context)
         addSocket(item, original or left, "").color = colorOf(line.leftColor)
     elseif (LINE.ProfessionCraftingQuality and lineType == LINE.ProfessionCraftingQuality)
         or (right == "" and unformat(plain, PROFESSIONS_CRAFTING_QUALITY)) then
-        item.retail.craftingQuality = normalizeProfessionQualityAtlas(trimmed)
+        item.retail.craftingQuality = normalizeProfessionQualityAtlas
+            and normalizeProfessionQualityAtlas(trimmed) or trimmed
     elseif right == "" and transmogOf(trimmed) then
         -- Without the appearance, the next line names it.
         local appearance = transmogOf(trimmed)
@@ -679,6 +681,26 @@ descriptor.extension = {
         left, right = repairedColors(left), repairedColors(right)
         local state = stateOf(context)
         state.enchantQualityIcon, state.bareQualityAtlas = nil, nil
+        state.craftingQualityLine = nil
+
+        -- Crafted-item quality is a dedicated Retail field and its Atlas belongs
+        -- to that field's own style part. Do not strip it as if it were an
+        -- enchant-quality suffix before readRetailLine receives the text.
+        local lineType = line and line.type
+        local isCraftingQuality = LINE.ProfessionCraftingQuality
+            and lineType == LINE.ProfessionCraftingQuality
+        if not isCraftingQuality and right == "" then
+            local plain = util.trim(util.plainText(left))
+            isCraftingQuality = unformat(plain, PROFESSIONS_CRAFTING_QUALITY) ~= nil
+        end
+        if isCraftingQuality then
+            -- Keep this line out of the enchant-quality extraction path. Pass
+            -- its normalized text to the dedicated Retail model field in
+            -- readLine, rather than relying on the shared text parser to
+            -- classify a localized/Atlas-bearing quality line again.
+            state.craftingQualityLine = normalizeProfessionQualityAtlas(left)
+            return left, right
+        end
 
         local cleanLeft, leftIcon = extractProfessionQualityAtlas(left)
         local cleanRight, rightIcon = extractProfessionQualityAtlas(right)
@@ -693,7 +715,7 @@ descriptor.extension = {
             return "", ""
         end
 
-        local lineType = line and line.type
+        lineType = line and line.type
         if qualityIcon then state.enchantQualityIcon = qualityIcon end
         if lineType == LINE.ItemEnchantmentPermanent or qualityIcon then
             cleanLeft = localizeEnchantConjunction(cleanLeft)
@@ -736,6 +758,11 @@ descriptor.extension = {
 
     readLine = function(item, line, context)
         local state = stateOf(context)
+        if state.craftingQualityLine then
+            item.retail.craftingQuality = state.craftingQualityLine
+            state.craftingQualityLine = nil
+            return true
+        end
         if state.bareQualityAtlas then
             add(item.extras, state.bareQualityAtlas, "")
             state.bareQualityAtlas = nil

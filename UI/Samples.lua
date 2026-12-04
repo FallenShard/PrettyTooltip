@@ -459,7 +459,6 @@ local function resolve(value)
     if value.questName then
         local name = ns.Game.questName(value.questName)
         local translated = L[value[1]]
-        if translated and translated ~= value[1] then return translated end
         return name or translated or value[1]
     end
     if value.money then return money(value) end
