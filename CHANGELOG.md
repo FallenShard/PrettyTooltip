@@ -1,3 +1,14 @@
+# PrettyTooltip 1.5.2
+
+## Items
+
+- New option **Tooltips > Items > Item Details > Primary Stat Colors** gives Strength, Agility, Stamina, Intellect, and Spirit each a color of their own. Until you choose one, a stat keeps the Primary color.
+- Enchants that add healing and spell damage, such as "Healing and Spell Damage +8", now show as **Spell Power**, the same as the item's own stats. Enchants that separate their bonuses with slashes, such as "Healing and Spell Damage +13/Intellect +15", now show one row per stat.
+
+## Spells
+
+- **Tooltips > Appearance > School Colors** now has Physical and Bleed swatches. Physical class attacks, such as Ambush and Sinister Strike, and bleeds, such as Garrote, Rip, and Rupture, stay untinted until you choose a color for them. Once you do, they take that color and a school badge. A school named in the spell's description still takes priority.
+
 # PrettyTooltip 1.5.1
 
 ## Tooltips
