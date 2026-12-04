@@ -140,6 +140,8 @@ local function nameOf(stat)
     return name and filler and fill(name, filler) or name
 end
 
+function stats.name(key) return nameOf({ key = key }) end
+
 -- Its value as printed: "+12", "+1%".
 local function valueOf(stat)
     return stat.sign .. stat.amount .. (stat.percent and "%" or "")

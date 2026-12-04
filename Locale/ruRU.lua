@@ -23,6 +23,7 @@ formats.rareElite = "Элита (редкое)"
 -- names a single bonus and must stay whole.
 locale.listSeparators = { { ", и ", "+" }, { " и ", "+" }, { "; ", "+" }, { ", ", "+" },
     " / ", " /", "/ ", "/" }
+locale.enchantStats = { { "к урону от заклинаний и исцелению", "SPELL_POWER" } }
 locale.descriptions.school = { "урона от %s", "урона %s", "заклинаний %s", "заклинания %s" }
 locale.schoolWords = { Arcane = "тайной магии", Fire = "огня", Frost = { "магии льда", "льда" }, Holy = "светлой магии",
     Nature = { "сил природы", "природной магии" }, Shadow = { "темной магии", "тьмы" },

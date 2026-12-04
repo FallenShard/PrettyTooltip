@@ -77,10 +77,10 @@ return function(test)
     model = read(UNIT, { "희귀 몬스터", "레벨 30 (희귀 정예)" })
     test.check("koKR: a rare elite", model.classification, "rareelite")
 
-    -- Named enchants containing 및 stay whole; slashes split distinct bonuses.
+    -- Healing and spell damage, joined by 및, is spell power; slashes split distinct bonuses.
     local rows = ns.ui.enchantRows("치유 및 주문 공격력 +13 / 지능 +15")
     for index, row in ipairs(rows) do rows[index] = ns.util.plainText(row) end
-    test.check("koKR: enchant names and bonus separators", rows, { "치유 및 주문 공격력 +13", "지능 +15" })
+    test.check("koKR: enchant names and bonus separators", rows, { "주문력 +13", "지능 +15" })
 
     -- A previously saved Latin font must not survive switching the client to
     -- Korean, and EllesmereUI must not replace Hangul titles with Expressway.

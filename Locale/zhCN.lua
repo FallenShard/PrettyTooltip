@@ -23,6 +23,7 @@ formats.rareElite = "稀有精英"
 -- SpellItemEnchantment joins bonuses with full-width commas or slashes.
 -- Do not split 和, which belongs in names such as 治疗和法术伤害.
 locale.listSeparators = { " / ", "/", "，", "、", ", " }
+locale.enchantStats = { { "治疗和法术伤害", "SPELL_POWER" } }
 locale.schoolBoundaries = false
 locale.descriptions.school = { "%s伤害", "%s法术" }
 locale.schoolWords = { Arcane = "奥术", Fire = "火焰", Frost = "冰霜", Holy = "神圣", Nature = "自然",

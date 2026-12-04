@@ -130,11 +130,11 @@ return function(test)
         { "+16 к выносливости", "+100 к броне" })
     test.check("ruRU: slash-separated bonuses", enchants("+1 к ловкости / +1 к духу"),
         { "+1 к ловкости", "+1 к духу" })
-    test.check("ruRU: a conjunction inside one bonus stays", enchants("+8 к урону от заклинаний и исцелению"),
-        { "+8 к урону от заклинаний и исцелению" })
+    test.check("ruRU: spell damage and healing is spell power", enchants("+8 к урону от заклинаний и исцелению"),
+        { "+8 к силе заклинаний" })
     test.check("ruRU: semicolon between compound and simple bonuses",
         enchants("+13 к урону от заклинаний и исцелению; +15 к интеллекту"),
-        { "+13 к урону от заклинаний и исцелению", "+15 к интеллекту" })
+        { "+13 к силе заклинаний", "+15 к интеллекту" })
     test.check("ruRU: commas separate bonuses without consuming their signs",
         enchants("+1 к силе, +2 к ловкости, и +3 к выносливости"),
         { "+1 к силе", "+2 к ловкости", "+3 к выносливости" })

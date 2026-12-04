@@ -120,6 +120,10 @@ local ENCHANT_VALUE, ENCHANT_LABEL = "4CE64C", "A6EBA6"
 -- each printed as the game prints a stat.
 local function enchantRows(text)
     local list = text
+    for _, renamed in ipairs(ns.Locale.enchantStats) do
+        local name = ns.Stats.name(renamed[2])
+        if name then list = list:gsub((renamed[1]:gsub("%p", "%%%0")), (name:gsub("%%", "%%%%"))) end
+    end
     for _, separator in ipairs(ns.Locale.listSeparators) do
         local following = type(separator) == "table" and separator[2] or ""
         separator = type(separator) == "table" and separator[1] or separator

@@ -56,7 +56,9 @@ locale.schoolWords = { Arcane = "Arcane", Fire = "Fire", Frost = "Frost", Holy =
 
 -- What joins the parts of a list, as an enchant's name lists its stats:
 -- "Stamina +2 and Armor +16". The longer first.
-locale.listSeparators = { ", and ", " and ", ", " }
+locale.listSeparators = { ", and ", " and ", ", ", " / ", "/" }
+locale.enchantStats = { { "Healing and Spell Damage", "SPELL_POWER" }, { "Spell Damage and Healing", "SPELL_POWER" },
+    { "Damage and Healing Spells", "SPELL_POWER" } }
 
 -- Older items' equip wordings. A wording with no stat takes it from its word.
 locale.statWordings = {

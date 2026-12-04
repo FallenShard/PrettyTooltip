@@ -86,8 +86,8 @@ return function(test)
     test.check("zhCN: full-width commas split enchant bonuses", enchants("耐力 +16，护甲 +100"),
         { "+16 耐力", "+100 护甲" })
     test.check("zhCN: slashes split enchant bonuses", enchants("+1 敏捷/+1 智力"), { "+1 敏捷", "+1 智力" })
-    test.check("zhCN: conjunctions within a stat name stay intact", enchants("治疗和法术伤害 +13"),
-        { "+13 治疗和法术伤害" })
+    test.check("zhCN: healing and spell damage is spell power", enchants("治疗和法术伤害 +13"),
+        { "+13 法术强度" })
     test.check("zhCN: sentences split without spaces", ns.util.splitSentences("造成16点伤害。持续4秒。"),
         { "造成16点伤害。", "持续4秒。" })
 

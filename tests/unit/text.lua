@@ -31,7 +31,7 @@ return function(test)
 
     -- An enchant's name lists its stats; each takes its own row.
     ns = test.load({ "Core/Util.lua", "Core/Palette.lua", "Core/Settings.lua", "Locale/Locale.lua",
-        "Locale/English.lua", "Game/Game.lua", "Panel/Layout.lua" }, { enums = { TooltipDataType = { Item = 0 } } })
+        "Locale/English.lua", "Game/Game.lua", "Data/Stats.lua", "Panel/Layout.lua" }, { enums = { TooltipDataType = { Item = 0 } } })
     local function plain(rows)
         local out = {}
         for index, row in ipairs(rows) do out[index] = ns.util.plainText(row) end
@@ -41,4 +41,10 @@ return function(test)
     test.check("a list of three", plain(ns.ui.enchantRows("Strength +1, Agility +1, and Stamina +1")),
         { "+1 Strength", "+1 Agility", "+1 Stamina" })
     test.check("a name without stats stays whole", plain(ns.ui.enchantRows("Crusader")), { "Crusader" })
+    test.check("healing and spell damage is spell power", plain(ns.ui.enchantRows("Healing and Spell Damage +8")),
+        { "+8 Spell Power" })
+    test.check("spell power among slashed bonuses", plain(ns.ui.enchantRows("Healing and Spell Damage +13/Intellect +15")),
+        { "+13 Spell Power", "+15 Intellect" })
+    test.check("damage and healing spells is spell power", plain(ns.ui.enchantRows("+12 Damage and Healing Spells")),
+        { "+12 Spell Power" })
 end

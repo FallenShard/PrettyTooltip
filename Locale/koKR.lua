@@ -22,6 +22,7 @@ formats.rareElite = "희귀 정예"
 -- SpellItemEnchantment separates bonuses with slashes. "및" belongs inside
 -- names such as "치유 및 주문 공격력" and must not split them.
 locale.listSeparators = { " / ", "/", ", " }
+locale.enchantStats = { { "치유 및 주문 공격력", "SPELL_POWER" } }
 -- Korean attaches particles to 피해 and 주문; include those in the phrase
 -- so the school reader can still require a complete word at each edge.
 locale.descriptions.school = { "%s 피해를", "%s 피해가", "%s 피해", "%s 주문의", "%s 주문이",

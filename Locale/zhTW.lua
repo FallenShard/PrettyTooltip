@@ -25,6 +25,7 @@ formats.enchantBonus = { "%s+%s點", "%s+%s" }
 
 -- Do not split 和, which belongs inside names such as 治療和法術傷害.
 locale.listSeparators = { " / ", "/", "，", "、", ", " }
+locale.enchantStats = { { "治療和法術傷害", "SPELL_POWER" } }
 locale.schoolBoundaries = false
 locale.descriptions.school = { "%s傷害", "%s法術" }
 locale.schoolWords = { Arcane = "秘法", Fire = "火焰", Frost = "冰霜", Holy = "神聖", Nature = "自然",
