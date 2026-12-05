@@ -131,7 +131,7 @@ function ns.Cursor.register()
     -- there, shown, after its fade; moving or clamping it would bring it back
     -- into view. Native restores its saved anchors when it is reused.
     local function parked()
-        return ns.Native ~= nil and ns.Native.isParked(GameTooltip)
+        return ns.Native ~= nil and (ns.Native.isParked(GameTooltip) or ns.Native.isStowed(GameTooltip))
     end
     local function restoreAnchor(keepPanel)
         follower:Hide()
@@ -183,26 +183,65 @@ function ns.Cursor.register()
     end
     follower:SetScript("OnUpdate", probe("cursor follow", function() refresh() end))
 
-    -- Hide in Combat. Kept from the events: InCombatLockdown is still false
-    -- while PLAYER_REGEN_DISABLED runs.
+    -- Hide in Combat parks the game's tooltip and its comparisons off the
+    -- screen, again on every anchor, show, and fill (Integration/Native.lua).
+    -- Kept from the events: InCombatLockdown is still false while
+    -- PLAYER_REGEN_DISABLED runs.
+    local native = ns.Native
     local inCombat = InCombatLockdown() and true or false
-    local function hideForCombat()
-        if not (inCombat and ns.option("hideInCombat")) or not util.canModify(GameTooltip) then return end
-        if util.call(GameTooltip.IsShown, GameTooltip) then pcall(GameTooltip.Hide, GameTooltip) end
+    local stowing, managerHooked = false, false
+    -- A tooltip that faded out stays shown; brought back, it would show stale.
+    local fadedWhileStowed = false
+    local function stowAll()
+        if stowing then return end
+        stowing = true
+        native.stow(GameTooltip)
+        for _, comparison in ipairs(native.comparisonsOf(GameTooltip)) do native.stow(comparison) end
+        stowing = false
     end
-    GameTooltip:HookScript("OnShow", probe("combat OnShow", hideForCombat))
+    -- Combat's end draws a tooltip still shown; any other release comes before
+    -- the game fills it anew.
+    local function release(redraw)
+        if not native.isStowed(GameTooltip) then return end
+        if fadedWhileStowed and util.call(GameTooltip.IsShown, GameTooltip) then return end
+        fadedWhileStowed = false
+        local tooltips = { GameTooltip }
+        for _, comparison in ipairs(native.comparisonsOf(GameTooltip)) do tooltips[#tooltips + 1] = comparison end
+        for _, tooltip in ipairs(tooltips) do native.unstow(tooltip) end
+        if redraw and ns.Hooks then
+            for _, tooltip in ipairs(tooltips) do ns.Hooks.handOver(tooltip) end
+        end
+    end
+    local function hideForCombat(redraw)
+        if not native or stowing then return end
+        native.hidingInCombat = inCombat and ns.option("hideInCombat") and true or false
+        if not native.hidingInCombat then return release(redraw) end
+        -- Saved for combat's end, the tracker's anchor would be stale.
+        if follower:IsShown() then restoreAnchor() end
+        local manager = util.readable(_G.TooltipComparisonManager)
+        if not managerHooked and type(manager) == "table" and type(manager.AnchorShoppingTooltips) == "function" then
+            managerHooked = true
+            hooksecurefunc(manager, "AnchorShoppingTooltips", probe("combat comparisons", function(self)
+                if native.hidingInCombat and self.tooltip == GameTooltip then stowAll() end
+            end))
+        end
+        stowAll()
+    end
+    GameTooltip:HookScript("OnShow", probe("combat OnShow", function() hideForCombat() end))
 
     follower:RegisterEvent("PLAYER_REGEN_DISABLED")
     follower:RegisterEvent("PLAYER_REGEN_ENABLED")
     follower:SetScript("OnEvent", probe("cursor combat", function(_, event)
         inCombat = event == "PLAYER_REGEN_DISABLED"
-        hideForCombat()
+        hideForCombat(true)
         refresh()
     end))
 
     hooksecurefunc(GameTooltip, "SetOwner", probe("cursor SetOwner", function()
         defaultAnchored = false
         stop()
+        fadedWhileStowed = false
+        hideForCombat()
     end))
     hooksecurefunc("GameTooltip_SetDefaultAnchor", probe("cursor SetDefaultAnchor", function(tooltip)
         if tooltip == GameTooltip then defaultAnchored = true end
@@ -210,6 +249,7 @@ function ns.Cursor.register()
 
     -- The game re-places a default tooltip when it refreshes; undone at once.
     hooksecurefunc(GameTooltip, "SetPoint", probe("cursor SetPoint", function()
+        if native and native.hidingInCombat then hideForCombat() end
         if follower:IsShown() and not placing then
             anchoredHeight = nil
             refresh()
@@ -220,6 +260,7 @@ function ns.Cursor.register()
     -- our tracker instead would lose the default position on the next hover.
     if GameTooltip.FadeOut then
         hooksecurefunc(GameTooltip, "FadeOut", probe("cursor FadeOut", function(self)
+            if native and native.isStowed(self) then fadedWhileStowed = true end
             if util.canModify(self) and follower:IsShown() then restoreAnchor(true) end
         end))
     end
@@ -234,7 +275,11 @@ function ns.Cursor.register()
         restoreAnchor(true)
         stop()
     end))
-    GameTooltip:HookScript("OnHide", probe("cursor OnHide", stop))
+    GameTooltip:HookScript("OnHide", probe("cursor OnHide", function()
+        stop()
+        fadedWhileStowed = false
+        hideForCombat()
+    end))
 
     for _, tooltipType in ipairs(ns.TOOLTIP_TYPES) do
         for _, typeName in ipairs(tooltipType.types) do
@@ -242,6 +287,7 @@ function ns.Cursor.register()
             if dataType then
                 ns.Processor.onData("cursor", dataType, function(tooltip)
                     if tooltip == GameTooltip then
+                        hideForCombat()
                         cursorKey = tooltipType.cursor
                         refresh(true)
                     end

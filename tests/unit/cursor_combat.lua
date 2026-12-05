@@ -190,7 +190,7 @@ return function(test)
     -- A change of combat must not follow it to the cursor, or give it its
     -- anchor back: either would bring it into view.
     local parkedNow = false
-    ns.Native = { isParked = function() return parkedNow end }
+    ns.Native = { isParked = function() return parkedNow end, isStowed = function() return false end }
     ns.setOption("cursorDisableInCombat", true)
     GameTooltip:Show()
     GameTooltip_SetDefaultAnchor(GameTooltip)

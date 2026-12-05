@@ -74,7 +74,7 @@ local function claimantOf(dataType, tooltip, data)
 end
 
 local function update(tooltip, data, model)
-    if not util.canModify(tooltip) or native.isParked(tooltip) then return end
+    if not util.canModify(tooltip) or native.isParked(tooltip) or native.isStowed(tooltip) then return end
     local panel = getPanel(tooltip)
     local tooltipType = TooltipTypes[panel.dataType]
     if showsOriginal(panel) or not tooltipType then restoreNative(tooltip); return end
@@ -326,7 +326,8 @@ function onTooltipData(dataType, tooltip, data)
     dataType = claimantOf(dataType, tooltip, data)
     -- A native presentation needs no panel, geometry hooks, or restore work.
     -- Existing hooks stay installed across settings changes but become idle.
-    if not ns.restyles(TooltipTypes[dataType].option) then
+    -- Hidden in combat, it shows nothing either.
+    if native.stows(tooltip) or not ns.restyles(TooltipTypes[dataType].option) then
         local panel = panels[tooltip]
         if panel then
             if not panel.nativeOnly then
@@ -607,6 +608,16 @@ function hooks.renderLines(tooltip, dataType, id)
     onTooltipData(dataType, tooltip, { type = dataType, id = id, lines = {}, fromLines = true })
 end
 
+-- Draws a shown tooltip from its current data again.
+function hooks.handOver(tooltip)
+    if not (util.canModify(tooltip) and util.call(tooltip.IsShown, tooltip)) then return end
+    local data = util.call(tooltip.GetTooltipData, tooltip)
+    local dataType = type(data) == "table" and util.readable(data.type)
+    if dataType ~= nil and TooltipTypes[dataType] and not TooltipTypes[dataType].linesOnly then
+        onTooltipData(dataType, tooltip, data)
+    end
+end
+
 -- /ptip perf ab and /ptip bench measure the game's own tooltips with every
 -- stage idle; the hooks stay installed, as after a settings change. Resuming
 -- hands each shown tooltip its current data again.
@@ -622,12 +633,8 @@ function hooks.setSuspended(suspended)
                     native.unpark(tooltip)
                     restoreNative(tooltip)
                 end
-            elseif util.call(tooltip.IsShown, tooltip) then
-                local data = util.call(tooltip.GetTooltipData, tooltip)
-                local dataType = type(data) == "table" and util.readable(data.type)
-                if dataType ~= nil and TooltipTypes[dataType] and not TooltipTypes[dataType].linesOnly then
-                    onTooltipData(dataType, tooltip, data)
-                end
+            else
+                hooks.handOver(tooltip)
             end
         end
     end
