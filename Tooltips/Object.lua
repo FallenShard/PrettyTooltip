@@ -222,6 +222,7 @@ local function objectView(panel, model)
 
     local skill = model.skillRow
     local details = {}
+    local lockColor
     if skill then
         details[1] = {
             left = skillText(skill),
@@ -235,7 +236,10 @@ local function objectView(panel, model)
     end
     for _, row in ipairs(model.details) do
         -- The skill row already says what this requirement says.
-        if not (skill and row.requirement and row.left:find(skill.name, 1, true)) then
+        if look and look.label == LOCKED and trim(row.left) == LOCKED then
+            -- The subtitle already says it; it keeps the game's lockpicking color.
+            lockColor = row.color
+        elseif not (skill and row.requirement and row.left:find(skill.name, 1, true)) then
             local rowColor = row.color or DETAIL_COLOR
             if row.requirement then rowColor = row.met and { 1, 1, 1 } or UNMET_COLOR end
             details[#details + 1] = { left = row.left, right = row.right, color = rowColor }
@@ -270,7 +274,7 @@ local function objectView(panel, model)
     local header = { { text = model.name, style = styles.objectTitle, color = colors.title, gap = 4 } }
     if look then
         header[2] = { text = look.label, style = styles.objectKind,
-            color = { color[1] * .5 + .5, color[2] * .5 + .5, color[3] * .5 + .5 }, gap = 4 }
+            color = lockColor or { color[1] * .5 + .5, color[2] * .5 + .5, color[3] * .5 + .5 }, gap = 4 }
     end
     local icon = ns.option("iconObjects") and (model.icon or (look and look.icon)) or nil
     return {

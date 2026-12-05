@@ -657,7 +657,7 @@ local function readContent(read, line, context, left, right, trimmed, original)
     elseif isType(lineType, "ItemEnchantmentPermanent") and right == "" then
         -- The enchant follows its label, "Enchanted:".
         local text = util.trim(plainText(left))
-        for _, row in ipairs(enchantRows(text:match("^[^:]-:%s*(.+)$") or text)) do add(item.enchants, row, "") end
+        for _, row in ipairs(enchantRows(unformat(text, ENCHANTED_TOOLTIP_LINE) or text)) do add(item.enchants, row, "") end
     elseif readCopyLine(item, left, right) then
         -- Crafter or enchant, taken into their own rows.
     elseif trimmed:match("^<.+>$") then

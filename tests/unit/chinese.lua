@@ -2,7 +2,7 @@
 -- also cover captured items, a spell, and an NPC.
 return function(test)
     local ITEM, SPELL, UNIT, OBJECT = 0, 1, 2, 33
-    local LINE = { None = 0, ItemName = 1, SpellName = 13 }
+    local LINE = { None = 0, ItemName = 1, SpellName = 13, ItemEnchantmentPermanent = 15 }
     local FILES = { "Core/Util.lua", "Core/Palette.lua", "Core/Settings.lua", "Locale/Locale.lua",
         "Locale/English.lua", "Locale/zhCN.lua", "Game/Game.lua", "Game/TooltipData.lua", "Data/Schools.lua",
         "Data/Stats.lua", "Panel/Layout.lua", "Panel/Render.lua", "Data/Disenchant.lua", "Data/Nodes.lua",
@@ -14,9 +14,9 @@ return function(test)
             enums = { TooltipDataType = { Item = ITEM, Spell = SPELL, Unit = UNIT, Object = OBJECT },
                 TooltipDataLineType = LINE }, data = { type = kind, id = 2000, lines = {} }, lines = {} }
         for index, line in ipairs(lines) do
-            local left, right = line, nil
-            if type(line) == "table" then left, right = line[1], line[2] end
-            capture.data.lines[index] = { type = index == 1 and nameType or 0, lineIndex = index,
+            local left, right, lineType = line, nil, nil
+            if type(line) == "table" then left, right, lineType = line[1], line[2], line.type end
+            capture.data.lines[index] = { type = lineType or index == 1 and nameType or 0, lineIndex = index,
                 leftText = left, rightText = right }
             capture.lines[index] = { left = { text = left }, right = right and { text = right } }
         end
@@ -43,6 +43,21 @@ return function(test)
     test.check("zhCN: combined equip bonuses use Chinese labels", ns.Stats.rewrite(
         "装备：使所有法术和魔法效果造成的治疗效果提高最多20点，伤害提高最多10点。"),
         { "+20 治疗强度", "+10 法术伤害" })
+
+    local function enchantsOf(model)
+        local rows = {}
+        for index, row in ipairs(model.enchants) do rows[index] = ns.util.plainText(row.left) end
+        return rows
+    end
+    model = read(ITEM, { "维里甘之拳", "装备后绑定",
+        { "附魔：附魔武器 - 雷多雷之锐 |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a",
+            type = LINE.ItemEnchantmentPermanent },
+    }, LINE.ItemName)
+    test.check("zhCN: the enchant label ends in a full-width colon",
+        enchantsOf(model), { "附魔武器 - 雷多雷之锐 |A:Professions-ChatIcon-Quality-12-Tier2:20:20|a" })
+    model = read(ITEM, { "维里甘之拳", "装备后绑定", { "附魔：耐力 +16", type = LINE.ItemEnchantmentPermanent } },
+        LINE.ItemName)
+    test.check("zhCN: an enchant without an icon drops its label", enchantsOf(model), { "+16 耐力" })
 
     model = read(ITEM, { "设计图：铜质链甲外衣", "需要锻造（35）", "使用：教你学会制作铜质链甲背心。" }, LINE.ItemName)
     test.check("zhCN: a recipe without spaces", { model.skill and model.skill.name, model.effects[1] ~= nil },
