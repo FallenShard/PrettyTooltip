@@ -347,6 +347,11 @@ L["Level Badge"] = "Placa de nível"
 L["The item level on a plate under the icon, for equipment."] =
     "O nível do item em uma placa abaixo do ícone, para equipamentos."
 L["Rarity"] = "Raridade"
+L["Appearance Collection"] = "Coleção de aparências"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "Ligado: O equipamento indica no rodapé se você coletou a aparência dele, deste item ou de outro.\n\nDesligado: Só a linha do próprio jogo para uma aparência que você não coletou."
+L["You've collected this appearance"] = "Você coletou esta aparência"
+L["You've collected this appearance, but not from this item"] = "Você coletou esta aparência, mas não deste item"
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "A raridade do item, como Épico, depois do tipo e do espaço sob o nome."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =

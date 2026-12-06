@@ -324,6 +324,11 @@ L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that 
 L["Level Badge"] = "等级徽标"
 L["The item level on a plate under the icon, for equipment."] = "在装备图标下方的徽标中显示物品等级。"
 L["Rarity"] = "稀有度"
+L["Appearance Collection"] = "外观收藏"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "开启：装备的底部显示你是否已收藏其外观，来自此物品或其他物品。\n\n关闭：只显示游戏自己对未收藏外观的提示。"
+L["You've collected this appearance"] = "你已收藏过此外观"
+L["You've collected this appearance, but not from this item"] = "你已收藏过此外观，但不是来自此物品"
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "在名称下方的类型和部位之后显示物品稀有度，如“史诗”。"
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] = "开启：在头像下方的徽标中显示等级。\n\n关闭：等级仍显示在信息行中。"

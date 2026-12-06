@@ -103,6 +103,22 @@ function game.isEquipped(link)
 end
 
 -- Auctionator's last seen price, in copper.
+-- Whether the player has an item's appearance: "collected", "otherSource" (the
+-- appearance, from another item), "missing", or nil for an item without one.
+function game.appearanceStatus(item)
+    local collection = C_TransmogCollection
+    if not (item and collection and collection.GetItemInfo and collection.GetAppearanceInfoBySource) then return end
+    local _, source = call(collection.GetItemInfo, item)
+    source = number(source)
+    if not source then return end
+    local info = readable(call(collection.GetAppearanceInfoBySource, source))
+    if type(info) ~= "table" then return end
+    local sourceCollected = readable(info.sourceIsCollected)
+    if sourceCollected == true then return "collected" end
+    if readable(info.appearanceIsCollected) == true then return "otherSource" end
+    if sourceCollected == false then return "missing" end
+end
+
 function game.auctionPrice(itemID)
     if isSecret(itemID) then return end
     local api = Auctionator and Auctionator.API and Auctionator.API.v1

@@ -346,6 +346,11 @@ L["Level Badge"] = "Stufenschild"
 L["The item level on a plate under the icon, for equipment."] =
     "Die Gegenstandsstufe auf einem Schild unter dem Symbol, für Ausrüstung."
 L["Rarity"] = "Seltenheit"
+L["Appearance Collection"] = "Vorlagensammlung"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "Ein: Ausrüstung zeigt in ihrer Fußzeile, ob Ihr ihre Vorlage gesammelt habt, von diesem Gegenstand oder einem anderen.\n\nAus: Nur die eigene Zeile des Spiels für eine Vorlage, die Ihr noch nicht gesammelt habt."
+L["You've collected this appearance"] = "Ihr habt diese Vorlage gesammelt."
+L["You've collected this appearance, but not from this item"] = "Ihr habt diese Vorlage gesammelt, aber nicht von diesem Gegenstand."
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "Die Seltenheit des Gegenstands, etwa Episch, nach Typ und Platz unter seinem Namen."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =

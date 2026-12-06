@@ -48,6 +48,9 @@ local DEFAULTS = {
     armorColors = false,
     -- The item's rarity, "Epic", last in its subtitle.
     itemRarity = false,
+    -- Whether the item's appearance is collected, in the footer. Off, only the
+    -- game's own "You haven't collected this appearance" shows.
+    appearanceStatus = false,
     -- An anvil in place of the word Durability in the footer.
     durabilityAsIcon = false,
     qualityTint = true,

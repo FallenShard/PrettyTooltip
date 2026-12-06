@@ -590,15 +590,17 @@ local function readContent(read, line, context, left, right, trimmed, original)
         local current, maximum = unformat(trimmed, DURABILITY_TEMPLATE)
         item.footerLeft[#item.footerLeft].durability =
             { tonumber(current), tonumber(maximum) }
-    elseif unformat(trimmed, ITEM_CLASSES_ALLOWED) or unformat(trimmed, ITEM_RACES_ALLOWED)
-        or unformat(trimmed, TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN)
+    elseif unformat(trimmed, TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN)
         or unformat(trimmed, TRANSMOGRIFY_STYLE_UNCOLLECTED) or unformat(trimmed, formats.appearance) then
+        add(item.footerLeft, left, right)
+        item.footerLeft[#item.footerLeft].color = rgb(line.leftColor)
+        item.appearanceShown = true
+    elseif unformat(trimmed, ITEM_CLASSES_ALLOWED) or unformat(trimmed, ITEM_RACES_ALLOWED) then
         add(item.footerLeft, left, right)
         if isRed(line.leftColor) then
             item.footerLeft[#item.footerLeft].color = UNUSABLE_COLOR
         elseif item ~= model then
-            -- The item a recipe crafts keeps it under its stats, in the
-            -- game's color: "You haven't collected this appearance".
+            -- The item a recipe crafts keeps it under its stats, in the game's color.
             item.footerLeft[#item.footerLeft].color = rgb(line.leftColor)
         end
     -- A bonus not yet active has its count, "(3) Set: ..."; the game drops it once active.
@@ -891,6 +893,23 @@ local function placeMadeBy(model)
     })
 end
 
+-- Whether the player has the item's appearance, where the game says nothing:
+-- it names only an appearance not yet collected, and not on every item.
+local APPEARANCE_BLUE = { .53, .67, 1 }
+local APPEARANCE_TEXT = {
+    collected = L["You've collected this appearance"],
+    otherSource = L["You've collected this appearance, but not from this item"],
+    missing = TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN,
+}
+local function addAppearance(model, itemInfo, game)
+    if model.appearanceShown or not ns.option("appearanceStatus") then return end
+    local status = game.appearanceStatus(itemInfo)
+    local text = status and APPEARANCE_TEXT[status]
+    if not text then return end
+    add(model.footerLeft, text, "")
+    model.footerLeft[#model.footerLeft].color = status == "collected" and colors.caption or APPEARANCE_BLUE
+end
+
 -- The item's kinds after its slot: what the game never says, that it is a
 -- consumable and what kind, and the kinds it named on their own lines.
 local function addKinds(model, itemType)
@@ -986,6 +1005,7 @@ local function readModel(tooltip, data, game)
     end
     placeLevelRequirement(model)
     placeMadeBy(model)
+    if not recipe then addAppearance(model, itemInfo, game) end
     addKinds(model, itemType)
     withBagSlots(model)
     if model.created then withBagSlots(model.created) end

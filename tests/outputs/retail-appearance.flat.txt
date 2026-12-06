@@ -2,6 +2,7 @@
 armor: {}
 comparison: false
 created:
+  appearanceShown: true
   armor: {}
   binding: "Binds when picked up · Unique-Equipped: Embellished (2)"
   effects: {}

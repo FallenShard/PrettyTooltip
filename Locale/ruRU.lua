@@ -323,6 +323,11 @@ L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that 
 L["Level Badge"] = "Метка уровня"
 L["The item level on a plate under the icon, for equipment."] = "Уровень предмета на плашке под значком экипировки."
 L["Rarity"] = "Редкость"
+L["Appearance Collection"] = "Коллекция моделей"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "Включено: В нижней части экипировки указано, есть ли у вас её модель, с этого предмета или с другого.\n\nВыключено: Только собственная строка игры о модели, которой у вас еще нет."
+L["You've collected this appearance"] = "У вас есть эта модель."
+L["You've collected this appearance, but not from this item"] = "У вас есть эта модель, но не с этого предмета."
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "Редкость предмета, например «Эпический», после его типа и ячейки под названием."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] = "Включено: Уровень на плашке под портретом.\n\nВыключено: Уровень остается в строке сведений."

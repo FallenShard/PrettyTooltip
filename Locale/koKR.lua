@@ -325,6 +325,11 @@ L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that 
 L["Level Badge"] = "레벨 배지"
 L["The item level on a plate under the icon, for equipment."] = "장비 아이콘 아래의 배지에 아이템 레벨을 표시합니다."
 L["Rarity"] = "희귀도"
+L["Appearance Collection"] = "형상 수집"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "켜짐: 장비의 하단에 이 아이템 또는 다른 아이템으로 형상을 수집했는지 표시합니다.\n\n꺼짐: 수집하지 않은 형상에 대한 게임의 문구만 표시합니다."
+L["You've collected this appearance"] = "수집한 형상입니다."
+L["You've collected this appearance, but not from this item"] = "수집한 형상이지만, 이 아이템으로 수집하지는 않았습니다."
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "아이템의 희귀도(예: 영웅)를 이름 아래 종류와 부위 뒤에 표시합니다."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
