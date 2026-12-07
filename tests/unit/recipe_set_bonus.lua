@@ -8,12 +8,13 @@ return function(test)
     local WHITE, GOLD, GREY = { r = 1, g = 1, b = 1, a = 1 }, { r = 1, g = .82, b = 0, a = 1 }, { r = .5, g = .5, b = .5, a = 1 }
     local GREEN, RED, APPEARANCE = { r = .12, g = 1, b = 0, a = 1 }, { r = 1, g = .13, b = .13, a = 1 },
         { r = .53, g = .67, b = 1, a = 1 }
+    -- Each { count, as the game words it, as the panel words it when it differs }.
     local BONUSES = {
         { 2, "+10 Shadow Resistance." },
         { 3, "+20 Strength." },
         { 4, "All party members within 30 yds are blessed, restoring 20 health every 5 sec." },
-        { 5, "Improves your chance to hit by 2.0%." },
-        { 6, "Increases damage done by Holy spells and effects by up to 29." },
+        { 5, "Improves your chance to hit by 2.0%.", "+2.0% Hit Chance" },
+        { 6, "Increases damage done by Holy spells and effects by up to 29.", "+29 Holy Spell Damage Power" },
     }
     local lines = {
         { type = LINE.ItemName, leftText = "Plans: Blessed Plate Bracers", leftColor = GREEN },
@@ -72,7 +73,7 @@ return function(test)
         bonuses[index] = { bonus.pieces or false, ns.util.plainText(bonus.text or ""), bonus.active }
     end
     local expected = {}
-    for index, bonus in ipairs(BONUSES) do expected[index] = { bonus[1], bonus[2], false } end
+    for index, bonus in ipairs(BONUSES) do expected[index] = { bonus[1], bonus[3] or bonus[2], false } end
     test.check("every set bonus stays with the crafted item's set", bonuses, expected)
 
     local reagents = {}

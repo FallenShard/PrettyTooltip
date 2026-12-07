@@ -963,6 +963,27 @@ local function countActiveBonuses(item)
     for index, bonus in ipairs(uncounted) do bonus.pieces = index + 1 end
 end
 
+-- A bonus in stat wording, a row per stat with the bonus's count. After
+-- counting, which needs a combined bonus as one.
+local function rewordBonuses(item)
+    if not item then return end
+    local rows = {}
+    for _, bonus in ipairs(item.setBonuses) do
+        local list = ns.Stats.rewriteEffect(bonus.text)
+        for index, stat in ipairs(list or { false }) do
+            local row = bonus
+            if stat then
+                row = {}
+                for field, value in pairs(bonus) do row[field] = value end
+                row.left, row.text = stat, stat
+                if index > 1 then row.right = "" end
+            end
+            rows[#rows + 1] = row
+        end
+    end
+    item.setBonuses = rows
+end
+
 local function readModel(tooltip, data, game)
     if isSecret(data) or not data or isSecret(data.lines) or not data.lines then return end
     local itemInfo = getItemInfo(tooltip, data)
@@ -981,6 +1002,8 @@ local function readModel(tooltip, data, game)
     findPair(read)
     countActiveBonuses(model)
     countActiveBonuses(model.created)
+    rewordBonuses(model)
+    rewordBonuses(model.created)
     -- Crafted gear can need a profession too; only a recipe teaches.
     local recipe = (model.created and not model.created.paired) or (model.skill and model.teaches)
     if recipe then

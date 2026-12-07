@@ -61,10 +61,10 @@ return function(test)
     local model, ns = read(gauntlets(2, { "+8 All Resistances." }, INACTIVE))
     test.check("an active bonus stays with the set, its count known from the pieces worn", bonuses(ns, model), {
         { 2, "+8 All Resistances.", true },
-        { 3, INACTIVE[1][2], false },
+        { 3, "+18 Spell Power", false },
         { 4, INACTIVE[2][2], false },
         { 5, INACTIVE[3][2], false },
-        { 6, INACTIVE[4][2], false },
+        { 6, "+8 Mana per 5 sec", false },
     })
     test.check("nothing of the set spills into other addons' rows", #model.extras, 0)
 
@@ -76,4 +76,14 @@ return function(test)
     model, ns = read(gauntlets(5, { "+8 All Resistances.", "Restores 8 mana per 5 sec." }, { { 6, "Something more." } }))
     test.check("an active bonus whose count is in doubt keeps none",
         { bonuses(ns, model)[1][1], bonuses(ns, model)[2][1], bonuses(ns, model)[3][1] }, { false, false, 6 })
+
+    -- A combined bonus counts as one, then takes a row per stat with its count.
+    model, ns = read(gauntlets(3, { "Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects.",
+        "Reduces the cooldown of your Hammer of Justice by 10 sec." }, { { 6, "+20 Stamina." } }))
+    test.check("a set bonus in stat wording, a row per stat", bonuses(ns, model), {
+        { 2, "+44 Healing Power", true },
+        { 2, "+15 Spell Damage Power", true },
+        { 3, "Reduces the cooldown of your Hammer of Justice by 10 sec.", true },
+        { 6, "+20 Stamina.", false },
+    })
 end

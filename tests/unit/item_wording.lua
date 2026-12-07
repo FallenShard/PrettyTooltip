@@ -95,7 +95,7 @@ return function(test)
         flavor = { '"Forged in the depths."' },
         extras = { "If you replace this item, the following stat changes will occur:", "+5 Stamina" },
         set = { "Defias Leather", "2/5", { "Defias Leather Vest", "Defias Leather Gloves" },
-            { "(3) Set: +10 Attack Power." } },
+            { "+10 Attack Power" } },
     })
 
     model, ns = read("enUS", { "Heavy Brown Bag", "Quest Item", "16 Slot Bag", "Crafting Reagent" })

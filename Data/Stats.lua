@@ -433,6 +433,14 @@ function stats.rewrite(text)
     end
 end
 
+-- An equip sentence's stats when it comes without "Equip:", as a set bonus
+-- does. Chinese puts no space after the label, so try both.
+function stats.rewriteEffect(text)
+    local label = ITEM_SPELL_TRIGGER_ONEQUIP
+    if type(text) ~= "string" or type(label) ~= "string" then return end
+    return stats.rewrite(label .. " " .. text) or stats.rewrite(label .. text)
+end
+
 -- An item line's two wordings, each stat on its own line: display for the
 -- panel, styled by colors and markers; lite for the game's own tooltip, in its
 -- colors but for magic, spell power and what a proc deals. proc marks a
