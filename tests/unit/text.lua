@@ -47,4 +47,6 @@ return function(test)
         { "+13 Spell Power", "+15 Intellect" })
     test.check("damage and healing spells is spell power", plain(ns.ui.enchantRows("+12 Damage and Healing Spells")),
         { "+12 Spell Power" })
+    test.check("healing and damage spells apart", plain(ns.ui.enchantRows("Healing Spells +11, Damage Spells +4")),
+        { "+11 Healing Power", "+4 Spell Damage Power" })
 end
