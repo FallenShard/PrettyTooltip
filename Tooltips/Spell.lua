@@ -138,9 +138,25 @@ local function readStat(model, text)
     -- A client's own strip lines, as retail's "Max 2 Charges".
     local extension = descriptor.extension
     if extension and extension.readStat and extension.readStat(model, text) == true then return true end
-    local range = unformat(text, SPELL_RANGE)
+    -- Holy Shock words a range for each side, a line each: "Enemy: 20 yd range",
+    -- then "Friendly: 40 yd range". One cell holds both, named by the game's words.
+    local side, range
+    if SPELL_RANGE_DUAL then side, range = unformat(text, SPELL_RANGE_DUAL) end
+    if not range then
+        range = unformat(text, SPELL_RANGE)
+        local named, amount = (range or ""):match("^(.-):%s*(%S+)$")
+        if named and named ~= "" then side, range = named, amount end
+    end
     if range then
-        model.range = { util.fill(L["%s yd"], range), L["Range"] }
+        if side then
+            model.ranges = model.ranges or {}
+            model.ranges[#model.ranges + 1] = { range, side }
+            local amounts, sides = {}, {}
+            for index, each in ipairs(model.ranges) do amounts[index], sides[index] = each[1], each[2] end
+            model.range = { util.fill(L["%s yd"], table.concat(amounts, " / ")), table.concat(sides, " / ") }
+        else
+            model.range = { util.fill(L["%s yd"], range), L["Range"] }
+        end
         return true
     end
     if unformat(text, MELEE_RANGE) then
@@ -270,7 +286,10 @@ local function readLine(model, line, left, right, game)
         model.passive = text
         return
     end
-    if rightText ~= "" and readStat(model, rightText) then rightText = "" end
+    if rightText ~= "" and readStat(model, rightText) then
+        rightText = ""
+        if text == "" then return end
+    end
     -- A cost in two resources is one line with a break: "30 Energy" over "1 to
     -- 5 Combo Points". The first is the strip's cost, the rest are details.
     local first, rest = (text:gsub("|n", "\n")):match("^([^\n]*)\n(.+)$")

@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "Prochaine attaque en mêlée",
     ["SPELL_PASSIVE"] = "Passive",
     ["SPELL_RANGE"] = "portée de %s m.",
+    ["SPELL_RANGE_DUAL"] = "%1$s : %2$s m. de portée",
     ["SPELL_REAGENTS"] = "Composants : |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "%.2g |4jour:jours; de recharge",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "%.2g |4heure:heures; de recharge",

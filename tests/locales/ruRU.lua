@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "Следующая атака",
     ["SPELL_PASSIVE"] = "Пассивная",
     ["SPELL_RANGE"] = "Радиус действия: %s м.",
+    ["SPELL_RANGE_DUAL"] = "Дальность действия (%1$s): %2$s м",
     ["SPELL_REAGENTS"] = "Материалы: |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "Время восстановления %.2g д.",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "Время восстановления %.2g ч.",

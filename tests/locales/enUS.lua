@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "Next melee",
     ["SPELL_PASSIVE"] = "Passive",
     ["SPELL_RANGE"] = "%s yd range",
+    ["SPELL_RANGE_DUAL"] = "%1$s: %2$s yd range",
     ["SPELL_REAGENTS"] = "Reagents: |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "%.2g day recharge",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "%.2g hour recharge",

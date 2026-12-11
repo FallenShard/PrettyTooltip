@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "Nächster Nahkampf",
     ["SPELL_PASSIVE"] = "Passiv",
     ["SPELL_RANGE"] = "%s m Reichweite",
+    ["SPELL_RANGE_DUAL"] = "%1$s: %2$s Meter Reichweite",
     ["SPELL_REAGENTS"] = "Reagenzien: |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "%.2g Tage Wiederaufladezeit",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "%.2g Std. Wiederaufladezeit",
