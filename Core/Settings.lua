@@ -86,6 +86,8 @@ local DEFAULTS = {
     dialogueBackdrop = true,
     -- DialogueUI's brown paper for quests and quest items, when installed.
     questParchment = false,
+    -- Dark paper in its place; unset, it follows DialogueUI's Theme (FOLLOWED).
+    questParchmentDark = nil,
     -- nil chooses: DialogueUI's art when installed, flat with EllesmereUI, else
     -- the game's own tooltip border. "native", "flat", or "dialogue" to pick one.
     backdropStyle = nil,
@@ -112,6 +114,11 @@ local DEFAULTS = {
     backdropAlpha = .9,
     glowAlpha = 1,
     restyle = true,
+}
+
+-- Defaults another addon's setting decides until the player chooses.
+local FOLLOWED = {
+    questParchmentDark = function() return ns.Game ~= nil and ns.Game.dialogueDarkTheme() end,
 }
 
 -- Existing per-type keys remain readable. New overrides are kept together;
@@ -141,6 +148,7 @@ function ns.option(key, tooltipType)
         if oldKey and DEFAULTS[oldKey] ~= nil then return DEFAULTS[oldKey] end
         if key == "followCursor" then return false end
     end
+    if FOLLOWED[key] then return FOLLOWED[key]() end
     return DEFAULTS[key]
 end
 
@@ -152,6 +160,7 @@ function ns.optionChanged(key)
     local db = PrettyTooltipDB
     if type(db) ~= "table" or db[key] == nil then return false end
     -- A switch with no default listed is off.
+    if FOLLOWED[key] then return true end
     if db[key] == false and DEFAULTS[key] == nil then return false end
     return db[key] ~= DEFAULTS[key]
 end

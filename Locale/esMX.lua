@@ -340,8 +340,11 @@ L["Unit Details"] = "Detalles de unidades"
 L["Object Details"] = "Detalles de objetos del mundo"
 L["Quest Details"] = "Detalles de misiones"
 L["Quest Parchment"] = "Pergamino de misión"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "El pergamino marrón de DialogueUI para las descripciones de misiones, los objetos de misión y los objetos que inician una misión, con tinta más oscura para leer mejor. Requiere DialogueUI."
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "El pergamino de DialogueUI para las descripciones de misiones, los objetos de misión y los objetos que inician una misión. Requiere DialogueUI."
+L["Dark Parchment"] = "Pergamino oscuro"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "Activado: El papel oscuro de DialogueUI, con texto claro.\n\nDesactivado: Su papel marrón, con tinta más oscura para leer mejor.\n\nHasta que elijas, sigue el ajuste Tema de DialogueUI."
 L["Level Badge"] = "Placa de nivel"
 L["The item level on a plate under the icon, for equipment."] =
     "El nivel de objeto en una placa bajo el icono, para el equipo."

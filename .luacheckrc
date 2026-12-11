@@ -114,5 +114,5 @@ read_globals = {
     -- A class's specializations, whose names retail's player tooltips show
     "C_SpecializationInfo", "GetNumSpecializationsForClassID", "GetSpecializationInfoForClassID",
     -- Other addons, used when installed
-    "LibStub", "Auctionator", "QuestieLoader",
+    "LibStub", "Auctionator", "QuestieLoader", "DialogueUI_DB",
 }

@@ -62,6 +62,43 @@ return function(test)
     test.check("inline links retain their link payload", font:GetText():find(link, 1, true) ~= nil, true)
     test.check("inline green is darkened for paper", font:GetText():find("|cff00ff00", 1, true), nil)
     test.check("automatic text uses dark ink", { font:GetTextColor() }, { .11, .085, .055, 1 })
+    local gear = "|TInterface\\AddOns\\PrettyTooltip\\art\\marker-gear:11:11:-1:-2:32:32:0:32:0:32:240:200:90|t"
+    local coin = "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t"
+    ns.ui.styledAt(panel, gear .. " Use: Place it. 1" .. coin, 10, 10, 250, style, { 1, 1, 1 })
+    local marked = panel.pool[panel.used]:GetText()
+    test.check("a marker takes dark blue ink on paper",
+        marked:find(":0:32:0:32:28:52:120|t", 1, true) ~= nil, true)
+    local inactive = gear:gsub("240:200:90", "255:32:32")
+    ns.ui.styledAt(panel, inactive .. " Use: Place it.", 10, 10, 250, style, { 1, 1, 1 })
+    test.check("an inactive effect's red marker stays red",
+        panel.pool[panel.used]:GetText():find(":0:32:0:32:155:32:32|t", 1, true) ~= nil, true)
+    test.check("a texture without a tint is left alone", marked:find(coin, 1, true) ~= nil, true)
+
+    -- Dark paper follows DialogueUI's Theme until the player chooses.
+    test.check("brown while DialogueUI has no saved Theme", ns.option("questParchmentDark"), false)
+    DialogueUI_DB = { Theme = 2 }
+    panel = ns.ui.renderPreview(anchor, quest, QUEST)
+    test.check("DialogueUI's Dark theme gives dark paper", panel.backdropMode, "darkParchment")
+    test.check("dark paper uses DialogueUI's dark art", panel.background:GetTexture(),
+        "Interface\\AddOns\\DialogueUI\\Art\\Theme_Dark\\GenericFrame-Tiled-Large.png")
+    test.check("dark paper keeps the usual light text", { panel.pool[1]:GetTextColor() }, { .96, .92, .84, 1 })
+    test.check("dark paper suppresses the bands and halo too",
+        { panel.header:IsShown(), panel.halo:IsShown() }, { false, false })
+    test.check("following DialogueUI is not an override", ns.optionChanged("questParchmentDark"), false)
+    ns.setOption("questParchmentDark", false)
+    test.check("a chosen brown is an override", ns.optionChanged("questParchmentDark"), true)
+    panel = ns.ui.renderPreview(anchor, quest, QUEST)
+    test.check("the player's choice outranks DialogueUI's Theme", panel.backdropMode, "parchment")
+    test.check("brown paper returns to dark ink", { panel.pool[1]:GetTextColor() }, { .11, .085, .055, 1 })
+    ns.setOption("questParchmentDark", nil)
+    DialogueUI_DB = { Theme = 1 }
+    panel = ns.ui.renderPreview(anchor, quest, QUEST)
+    test.check("DialogueUI's Brown theme gives brown paper", panel.backdropMode, "parchment")
+    ns.setOption("questParchmentDark", true)
+    panel = ns.ui.renderPreview(anchor, quest, QUEST)
+    test.check("dark paper can be chosen over DialogueUI's Brown", panel.backdropMode, "darkParchment")
+    ns.setOption("questParchmentDark", nil)
+    DialogueUI_DB = nil
 
     installed = false
     panel = ns.ui.renderPreview(anchor, quest, QUEST)

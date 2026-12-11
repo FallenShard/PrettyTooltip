@@ -341,8 +341,11 @@ L["Unit Details"] = "Détails des unités"
 L["Object Details"] = "Détails des objets du monde"
 L["Quest Details"] = "Détails des quêtes"
 L["Quest Parchment"] = "Parchemin de quête"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "Le parchemin brun de DialogueUI pour les infobulles de quête, les objets de quête et les objets qui commencent une quête, avec une encre plus sombre pour la lisibilité. Nécessite DialogueUI."
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "Le parchemin de DialogueUI pour les infobulles de quête, les objets de quête et les objets qui commencent une quête. Nécessite DialogueUI."
+L["Dark Parchment"] = "Parchemin sombre"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "Activé : Le papier sombre de DialogueUI, avec un texte clair.\n\nDésactivé : Son papier brun, avec une encre plus sombre pour la lisibilité.\n\nTant que vous n'avez pas choisi, il suit le réglage Thème de DialogueUI."
 L["Level Badge"] = "Plaque de niveau"
 L["The item level on a plate under the icon, for equipment."] =
     "Le niveau d'objet sur une plaque sous l'icône, pour l'équipement."

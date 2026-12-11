@@ -1872,9 +1872,14 @@ local function coefficients() return ns.Locale.features.coefficients == true end
 -- not), part a style part a client adds (retail's gems); the toggle is offered
 -- where it is.
 local DETAIL_TOGGLES = {
-    { "Quest Parchment", "questParchment", "DialogueUI's brown parchment for quest tooltips, Quest Items, "
-        .. "and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed.",
+    { "Quest Parchment", "questParchment", "DialogueUI's parchment for quest tooltips, Quest Items, and items "
+        .. "that begin a quest. Requires DialogueUI to be installed.",
         types = { "item", "quest" }, isAvailable = function() return ns.Game.addonInstalled("DialogueUI") end },
+    { "Dark Parchment", "questParchmentDark", "On: DialogueUI's dark paper, with light text.\n\nOff: Its brown "
+        .. "paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting.",
+        types = { "item", "quest" }, isAvailable = function()
+            return ns.Game.addonInstalled("DialogueUI") and ns.option("questParchment")
+        end },
     { "Level Badge", "itemLevelBadge", "The item level on a plate under the icon, for equipment.", types = { "item" } },
     { "Rarity", "itemRarity", "The item's rarity, as Epic, after its type and slot under its name.", types = { "item" } },
     { "Appearance Collection", "appearanceStatus", "On: Equipment says in its footer whether you have collected its "

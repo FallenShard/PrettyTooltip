@@ -322,8 +322,11 @@ L["Unit Details"] = "单位详情"
 L["Object Details"] = "物体详情"
 L["Quest Details"] = "任务详情"
 L["Quest Parchment"] = "任务羊皮纸"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "为任务提示、任务物品及触发任务的物品使用DialogueUI的棕色羊皮纸背景和易读的深色文字。需要安装DialogueUI。"
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "为任务提示、任务物品及触发任务的物品使用DialogueUI的羊皮纸背景。需要安装DialogueUI。"
+L["Dark Parchment"] = "深色羊皮纸"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "开启：使用DialogueUI的深色纸张和浅色文字。\n\n关闭：使用其棕色纸张和易读的深色文字。\n\n在你做出选择前，跟随DialogueUI的“主题”设置。"
 L["Level Badge"] = "等级徽标"
 L["The item level on a plate under the icon, for equipment."] = "在装备图标下方的徽标中显示物品等级。"
 L["Rarity"] = "稀有度"

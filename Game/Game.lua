@@ -522,6 +522,15 @@ function game.addonInstalled(addon)
     return ok and not isSecret(name) and not isSecret(reason) and name ~= nil and reason ~= "MISSING"
 end
 
+-- Whether DialogueUI's Theme is Dark (2). Its theme code is private to it,
+-- but its saved settings are a global.
+function game.dialogueDarkTheme()
+    local db = DialogueUI_DB
+    if isSecret(db) or type(db) ~= "table" then return false end
+    local theme = db.Theme
+    return not isSecret(theme) and theme == 2
+end
+
 -- One of Questie's phrases as its tooltips print it, in the language Questie
 -- is set to, which need not be the client's; the English phrase without it.
 -- Its modules are read directly, since ImportModule creates a missing one.

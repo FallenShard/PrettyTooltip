@@ -323,8 +323,11 @@ L["Unit Details"] = "대상 세부 정보"
 L["Object Details"] = "사물 세부 정보"
 L["Quest Details"] = "퀘스트 세부 정보"
 L["Quest Parchment"] = "퀘스트 양피지"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "퀘스트 툴팁, 퀘스트 아이템 및 퀘스트를 시작하는 아이템에 DialogueUI의 갈색 양피지와 읽기 쉬운 짙은 글자를 사용합니다. DialogueUI가 설치되어 있어야 합니다."
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "퀘스트 툴팁, 퀘스트 아이템 및 퀘스트를 시작하는 아이템에 DialogueUI의 양피지를 사용합니다. DialogueUI가 설치되어 있어야 합니다."
+L["Dark Parchment"] = "어두운 양피지"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "켜짐: DialogueUI의 어두운 종이와 밝은 글자를 사용합니다.\n\n꺼짐: 갈색 종이와 읽기 쉬운 짙은 글자를 사용합니다.\n\n직접 선택하기 전까지는 DialogueUI의 테마 설정을 따릅니다."
 L["Level Badge"] = "레벨 배지"
 L["The item level on a plate under the icon, for equipment."] = "장비 아이콘 아래의 배지에 아이템 레벨을 표시합니다."
 L["Rarity"] = "희귀도"
