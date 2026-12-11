@@ -1,3 +1,33 @@
+# PrettyTooltip 1.5.3
+
+## Tooltips
+
+- **Hide in Combat** now moves the game's tooltip off the screen in combat instead of hiding it, so it no longer runs the game's own tooltip code under PrettyTooltip's taint. A tooltip still open when combat ends comes back.
+
+## Mounts, toys, and pets
+
+- Mounts, toys, and companion pets now get panels. Mounts and pets show as the spell that summons them, labeled **Mount** or **Pet**; a pet in the Pet Journal shows its own icon. Toys show as their item, with **Toy** under the name. Turn this off under **Tooltips > Other Tooltips > Mounts, Toys, and Pets > Restyle**.
+
+## Items
+
+- New option **Tooltips > Items > Item Details > Appearance Collection** says in an item's footer whether you have collected its appearance, from this item or another. Off by default: only the game's own line for an appearance you have not collected shows.
+- Set bonuses now use the same stat wording as the item's own stats, as **+18 Spell Power**; a bonus with two stats gets a row for each.
+- Enchants that list healing and damage spells separately, such as "Healing Spells +11, Damage Spells +4", now show a row for each stat, worded as the item's own stats.
+- Recipe tooltips for set items no longer list the set's bonuses among the reagents.
+- Recipes at a trainer now show whether the item they create binds when picked up or when equipped, as recipes at a vendor already did.
+
+## Spells
+
+- Spells with a range for each kind of target, such as Holy Shock's "Enemy: 20 yd range" and "Friendly: 40 yd range", show both in one range cell, as **20 / 40 yd** under **Enemy / Friendly**.
+
+## Units
+
+- New option **Tooltips > Units > Behavior > Default Position on Unit Frames** keeps tooltips from raid, party, player, and target frames at their default position, so they do not cover the frames around them, while units in the world still follow the cursor. It shows while **Follow Cursor** is on for units; off by default.
+
+## World objects
+
+- A locked chest no longer says **Locked** twice; the word under its name takes the game's lockpicking color.
+
 # PrettyTooltip 1.5.2
 
 ## Items
