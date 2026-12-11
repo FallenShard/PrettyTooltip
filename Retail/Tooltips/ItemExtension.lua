@@ -11,6 +11,114 @@ local ITEM = Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item
 local descriptor = ns.TooltipTypes and ns.TooltipTypes[ITEM]
 if not descriptor then return end
 local util = ns.util
+-- MidnightRatings bridge (inlined)
+do
+-- Read the text MidnightRatings has already produced on Blizzard tooltip lines.
+-- MidnightRatings exposes no public Convert API; do not duplicate its formulas.
+local bridge = {}
+ns.MidnightRatingsBridge = bridge
+
+local function safeString(value)
+    return type(value) == "string" and not ns.util.isSecret(value)
+end
+
+local function nativeText(tooltip, index, right)
+    if not tooltip or type(index) ~= "number" or index < 1 then return end
+    local ok, font = pcall(function()
+        if right then
+            if tooltip.GetRightLine then return tooltip:GetRightLine(index) end
+            local name = tooltip:GetName()
+            return name and _G[name .. "TextRight" .. index]
+        end
+        if tooltip.GetLeftLine then return tooltip:GetLeftLine(index) end
+        local name = tooltip:GetName()
+        return name and _G[name .. "TextLeft" .. index]
+    end)
+    if not ok or not font or not font.GetText then return end
+    local good, text = pcall(font.GetText, font)
+    if good and safeString(text) then return text end
+end
+
+local function stripped(text)
+    return text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+end
+
+-- Only take an already converted line when it is recognizably the same stat.
+-- Avoid borrowing text from a different tooltip line or replacing set bonuses.
+-- Use the addon's saved, character-level-specific conversion rates only as a
+-- fallback when its native tooltip callback has not populated a converted line.
+-- Do not use static level-90 constants on low-level characters.
+local function savedRateFallback(text)
+    local db = MidnightRatingsDB
+    if type(db) ~= "table" then return end
+    if text:find("%%") then return end
+    if db.enableItems == false then return end
+
+    -- Match only the four secondary ratings supported by MidnightRatings.
+    -- Build the list explicitly so an unavailable game constant cannot leave
+    -- a nil first entry and stop ipairs() before the remaining stats.
+    local specs = {}
+    local function addSpec(id, stat)
+        if type(id) == "number" and type(stat) == "string" and stat ~= "" then
+            specs[#specs + 1] = { id = id, stat = stat }
+        end
+    end
+    addSpec(CR_CRIT_MELEE, ITEM_MOD_CRIT_RATING_SHORT)
+    addSpec(CR_HASTE_MELEE, ITEM_MOD_HASTE_RATING_SHORT)
+    addSpec(CR_MASTERY, ITEM_MOD_MASTERY_RATING_SHORT)
+    addSpec(CR_VERSATILITY_DAMAGE_DONE, ITEM_MOD_VERSATILITY)
+
+    local plain = stripped(text)
+    local amount, tail = plain:match("^%s*%+([%d,%.]+)%s*(.-)%s*$")
+    if not amount then return end
+    local value = tonumber((amount:gsub(",", "")))
+    if not value then return end
+
+    for _, spec in ipairs(specs) do
+        if tail == spec.stat then
+            -- Use only MidnightRatings' saved character-level-specific rate.
+            -- If the addon has not saved one yet, leave the original line intact.
+            local rates = db.savedRates
+            local rate = type(rates) == "table" and rates[spec.id]
+            if type(rate) ~= "number" or rate <= 0 then return end
+
+            local percent = value / rate
+            local pct = (spec.id == CR_VERSATILITY_DAMAGE_DONE and db.splitVersatility)
+                and string.format("%.2f%%/%.2f%%", percent, percent / 2)
+                or string.format("%.2f%%", percent)
+            if db.displayMode == "REPLACE" then
+                return "+" .. pct .. " " .. spec.stat .. (db.showRating and (" (" .. amount .. ")") or "")
+            end
+            return text .. " (" .. pct .. ")"
+        end
+    end
+end
+
+function bridge.Convert(text, _, _, _, index, tooltip, right)
+    if not safeString(text) then return text end
+    if not IsAddOnLoaded and not C_AddOns then return text end
+    local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("MidnightRatings"))
+        or (IsAddOnLoaded and IsAddOnLoaded("MidnightRatings"))
+    if not loaded then return text end
+    local rendered = nativeText(tooltip, index, right)
+    -- MidnightRatings stores its post-processed line text on the tooltip.
+    -- It can be newer than the font string when the tooltip is being rebuilt.
+    local cache = tooltip and tooltip.MR_Cache
+    if cache and type(index) == "number" then
+        local saved = right and cache.textR and cache.textR[index] or cache.textL and cache.textL[index]
+        if safeString(saved) and saved:find("%", 1, true) then rendered = saved end
+    end
+    if not rendered or rendered == text then return savedRateFallback(text) or text end
+    local original = stripped(text)
+    local candidate = stripped(rendered)
+    if not original:find("%d") or not candidate:find("%%") then return savedRateFallback(text) or text end
+    -- MidnightRatings APPEND/REPLACE both retain the stat name.
+    local stat = original:gsub("[%d%.,%+%-%s%%]", "")
+    if #stat < 2 or not candidate:find(stat, 1, true) then return savedRateFallback(text) or text end
+    return rendered
+end
+
+end
 local isSecret, safeText, plainText, unformat = util.isSecret, util.safeText, util.plainText, util.unformat
 local tooltipData = ns.TooltipData
 local add, colorOf = tooltipData.add, tooltipData.colorOf
@@ -230,6 +338,9 @@ end
 
 -- Retail's upgrade level, a socket, gem, socket bonus, or essence slot, its
 -- crafted quality, transmogrification, and a reagent's or profession tool's lines.
+-- Shared by line classification and text normalization below.
+local normalizeProfessionQualityAtlas
+
 local function readRetailLine(item, line, context)
     local left, right, trimmed, original = context.leftText, context.rightText, context.text, context.originalText
     local lineType = line.type
@@ -260,7 +371,8 @@ local function readRetailLine(item, line, context)
         addSocket(item, original or left, "").color = colorOf(line.leftColor)
     elseif (LINE.ProfessionCraftingQuality and lineType == LINE.ProfessionCraftingQuality)
         or (right == "" and unformat(plain, PROFESSIONS_CRAFTING_QUALITY)) then
-        item.retail.craftingQuality = trimmed
+        item.retail.craftingQuality = normalizeProfessionQualityAtlas
+            and normalizeProfessionQualityAtlas(trimmed) or trimmed
     elseif right == "" and transmogOf(trimmed) then
         -- Without the appearance, the next line names it.
         local appearance = transmogOf(trimmed)
@@ -508,10 +620,51 @@ end
 -- whether retail took the line; model, the item its notes on effects are for;
 -- last, the list the last effect went into; pending, a note waiting for the
 -- effect it comes before; named, whether the name line has been read.
+-- Keep the native tooltip line associated with each secondary-stat row.
+local midnightRatingSources = setmetatable({}, { __mode = "k" })
+
 local function stateOf(context)
     local state = context.state
     if state.model == nil then state.model = context.rootModel end
     return state
+end
+
+-- Retail-only profession-quality atlas handling. The shared 1.5.1 item reader
+-- remains untouched; this extension normalizes and removes atlas payloads
+-- before the shared reader parses the enchant text.
+normalizeProfessionQualityAtlas = function(text)
+    if type(text) ~= "string" or text:find("|A:Professions%-ChatIcon%-Quality%-") then return text end
+    local full = text:match("(Professions%-ChatIcon%-Quality%-[%w%-]+:%d+:%d+:%-?%d+:%-?%d+)")
+    if full then
+        return (text:gsub("Professions%-ChatIcon%-Quality%-[%w%-]+:%d+:%d+:%-?%d+:%-?%d+",
+            function(payload) return "|A:" .. payload .. "|a" end))
+    end
+    local short = text:match("(Professions%-ChatIcon%-Quality%-[%w%-]+:%d+:%d+)")
+    if short then
+        local normalized = short .. ":0:0"
+        local result = text:gsub("Professions%-ChatIcon%-Quality%-[%w%-]+:%d+:%d+",
+            function() return "|A:" .. normalized .. "|a" end)
+        return (result:gsub("!%s*$", ""))
+    end
+    return text
+end
+
+local function extractProfessionQualityAtlas(text)
+    if type(text) ~= "string" then return text, nil end
+    text = normalizeProfessionQualityAtlas(text)
+    local icon = text:match("(|A:Professions%-ChatIcon%-Quality%-[^|]+|a)")
+    if icon then
+        text = text:gsub("%s*|A:Professions%-ChatIcon%-Quality%-[^|]+|a", "")
+    end
+    return text, icon
+end
+
+local function localizeEnchantConjunction(text)
+    local locale = GetLocale and GetLocale()
+    if (locale == "zhCN" or locale == "zhTW") and type(text) == "string" then
+        return (text:gsub("%s*&%s*", "和"))
+    end
+    return text
 end
 
 descriptor.extension = {
@@ -522,8 +675,53 @@ descriptor.extension = {
     end,
 
     -- Retail writes some colors with spaces for zeros: read as the color meant.
-    readText = function(left, right)
-        return repairedColors(left), repairedColors(right)
+    -- Extract profession-quality atlas icons before the shared parser sees the
+    -- enchant line, then attach the icon to the row it creates.
+    readText = function(left, right, line, context)
+        left, right = repairedColors(left), repairedColors(right)
+        local state = stateOf(context)
+        state.enchantQualityIcon, state.bareQualityAtlas = nil, nil
+        state.craftingQualityLine = nil
+
+        -- Crafted-item quality is a dedicated Retail field and its Atlas belongs
+        -- to that field's own style part. Do not strip it as if it were an
+        -- enchant-quality suffix before readRetailLine receives the text.
+        local lineType = line and line.type
+        local isCraftingQuality = LINE.ProfessionCraftingQuality
+            and lineType == LINE.ProfessionCraftingQuality
+        if not isCraftingQuality and right == "" then
+            local plain = util.trim(util.plainText(left))
+            isCraftingQuality = unformat(plain, PROFESSIONS_CRAFTING_QUALITY) ~= nil
+        end
+        if isCraftingQuality then
+            -- Keep this line out of the enchant-quality extraction path. Pass
+            -- its normalized text to the dedicated Retail model field in
+            -- readLine, rather than relying on the shared text parser to
+            -- classify a localized/Atlas-bearing quality line again.
+            state.craftingQualityLine = normalizeProfessionQualityAtlas(left)
+            return left, right
+        end
+
+        local cleanLeft, leftIcon = extractProfessionQualityAtlas(left)
+        local cleanRight, rightIcon = extractProfessionQualityAtlas(right)
+        local qualityIcon = leftIcon or rightIcon
+        local leftPlain = util.trim(util.plainText(cleanLeft))
+        local rightPlain = util.trim(util.plainText(cleanRight))
+
+        -- A standalone atlas payload is not enchant wording; the extension
+        -- draws it as an extra row so it cannot leak into plain tooltip text.
+        if qualityIcon and leftPlain == "" and rightPlain == "" then
+            state.bareQualityAtlas = qualityIcon
+            return "", ""
+        end
+
+        lineType = line and line.type
+        if qualityIcon then state.enchantQualityIcon = qualityIcon end
+        if lineType == LINE.ItemEnchantmentPermanent or qualityIcon then
+            cleanLeft = localizeEnchantConjunction(cleanLeft)
+            cleanRight = localizeEnchantConjunction(cleanRight)
+        end
+        return cleanLeft, cleanRight
     end,
 
     -- An expansion's reagents, "Zandalari Crafting Reagent": the longest kind
@@ -560,6 +758,16 @@ descriptor.extension = {
 
     readLine = function(item, line, context)
         local state = stateOf(context)
+        if state.craftingQualityLine then
+            item.retail.craftingQuality = state.craftingQualityLine
+            state.craftingQualityLine = nil
+            return true
+        end
+        if state.bareQualityAtlas then
+            add(item.extras, state.bareQualityAtlas, "")
+            state.bareQualityAtlas = nil
+            return true
+        end
         state.claimed = readKeystone(item, line, context)
             -- "Legacy Item: Effects are inactive", "You are in the wrong zone.":
             -- beside the effects they speak of.
@@ -571,6 +779,30 @@ descriptor.extension = {
 
     afterReadLine = function(item, line, context)
         local state = stateOf(context)
+        local qualityIcon = state.enchantQualityIcon
+        if qualityIcon and type(context.added) == "table" then
+            for _, entry in ipairs(context.added) do
+                if entry.list == "enchants" and type(entry.row) == "table" then
+                    local current = entry.row.left
+                    if type(current) == "string" and not current:find("|A:Professions%-ChatIcon%-Quality%-") then
+                        entry.row.left = localizeEnchantConjunction(current) .. " " .. qualityIcon
+                    end
+                end
+            end
+        end
+        state.enchantQualityIcon = nil
+
+        if type(context.added) == "table" and not isSecret(line.lineIndex) then
+            for _, entry in ipairs(context.added) do
+                if entry.list == "secondary" and type(entry.row) == "table" then
+                    midnightRatingSources[entry.row] = {
+                        tooltip = context.nativeTooltip,
+                        lineIndex = line.lineIndex,
+                    }
+                end
+            end
+        end
+
         local model = context.rootModel
         local read = not state.claimed
         state.claimed = nil
@@ -621,6 +853,75 @@ descriptor.extension = {
         -- placement cost, it joins the kinds under its name.
         if context.itemType and not context.recipe then readClassLine(model, context.itemType) end
         addDecorKinds(model)
+
+        -- MidnightRatings integration.
+        -- APPEND keeps PrettyTooltip's original stat row and adds only the
+        -- percentage suffix. REPLACE uses MidnightRatings' complete converted
+        -- wording/value while preserving PrettyTooltip's leading stat marker.
+        local bridge = ns.MidnightRatingsBridge
+        if bridge and type(bridge.Convert) == "function" and type(model.secondary) == "table" then
+            for _, row in ipairs(model.secondary) do
+                local original = row.left
+                if type(original) == "string" and not isSecret(original) then
+                    local clean = util.plainText(original)
+                    -- Do not convert a row that already contains a percentage.
+                    if type(clean) == "string" and not clean:find("%", 1, true) then
+                        local source = midnightRatingSources[row]
+                        local converted = bridge.Convert(clean, false, false, false,
+                            source and source.lineIndex, source and source.tooltip)
+                        if type(converted) == "string" and converted ~= clean then
+                            local displayMode = MidnightRatingsDB and MidnightRatingsDB.displayMode
+                            if displayMode == "REPLACE" then
+                                -- REPLACE returns the complete converted stat line
+                                -- (for example, "+3.00% Haste (101)"), not an
+                                -- appended percentage suffix. Keep PrettyTooltip's
+                                -- leading stat marker and its row color, while using
+                                -- MidnightRatings' converted wording/value.
+                                local marker = original:match("^(%s*|T.-|t%s*)") or ""
+                                local convertedPlain = util.plainText(converted)
+                                if type(convertedPlain) == "string" and convertedPlain ~= "" then
+                                    -- REPLACE changes the line to percentage-first text, so
+                                    -- the original localized stat name must determine its category.
+                                    -- Do not depend on ns.Stats.read() exposing a category field.
+                                    local statCategories = {
+                                        { key = "CriticalStrike", names = { "暴击", "爆击", _G.ITEM_MOD_CRIT_RATING_SHORT, _G.ITEM_MOD_CRIT_RATING }, fallback = "F7A38E" },
+                                        { key = "Haste", names = { "急速", _G.ITEM_MOD_HASTE_RATING_SHORT, _G.ITEM_MOD_HASTE_RATING }, fallback = "F2D57C" },
+                                        { key = "Mastery", names = { "精通", _G.ITEM_MOD_MASTERY_RATING_SHORT, _G.ITEM_MOD_MASTERY_RATING }, fallback = "C3A6F7" },
+                                        { key = "Versatility", names = { "全能", "临机应变", _G.ITEM_MOD_VERSATILITY, _G.ITEM_MOD_VERSATILITY_SHORT }, fallback = "86D4CC" },
+                                    }
+                                    local hex
+                                    for _, info in ipairs(statCategories) do
+                                        for _, name in ipairs(info.names) do
+                                            if type(name) == "string" and name ~= "" and clean:find(name, 1, true) then
+                                                hex = ns.Stats and ns.Stats.categoryColors
+                                                    and ns.Stats.categoryColors(info.key)
+                                                if type(hex) ~= "string" or not hex:match("^%x%x%x%x%x%x$") then
+                                                    hex = info.fallback
+                                                end
+                                                break
+                                            end
+                                        end
+                                        if hex then break end
+                                    end
+                                    if hex then
+                                        convertedPlain = "|cff" .. hex .. convertedPlain .. "|r"
+                                    end
+                                    row.left = marker .. convertedPlain
+                                end
+                            else
+                                -- APPEND returns the original rating followed by
+                                -- "(+x.xx%)"; append only that suffix so the
+                                -- original PrettyTooltip stat row remains intact.
+                                local suffix = converted:match("(%s*%([^()]*%%[^()]*%))%s*$")
+                                if suffix then
+                                    row.left = original .. suffix
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
     end,
 
     extendView = function(view, model, context)

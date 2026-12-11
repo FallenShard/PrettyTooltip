@@ -115,4 +115,15 @@ read_globals = {
     "C_SpecializationInfo", "GetNumSpecializationsForClassID", "GetSpecializationInfoForClassID",
     -- Other addons, used when installed
     "LibStub", "Auctionator", "QuestieLoader",
+    -- Midnight Ratings integration and Retail stat constants.
+    "MidnightRatingsDB",
+    "IsAddOnLoaded",
+    "CR_CRIT_MELEE",
+    "CR_HASTE_MELEE",
+    "CR_MASTERY",
+    "CR_VERSATILITY_DAMAGE_DONE",
+    "ITEM_MOD_CRIT_RATING_SHORT",
+    "ITEM_MOD_HASTE_RATING_SHORT",
+    "ITEM_MOD_MASTERY_RATING_SHORT",
+    "ITEM_MOD_VERSATILITY",
 }
