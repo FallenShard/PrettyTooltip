@@ -428,6 +428,16 @@ local function finishRecipe(tooltip, model, data, game)
     end
 end
 
+-- A crafted item's binding and uniqueness for its subtitle, less a line the
+-- outer tooltip already shows.
+local function createdBinding(created, shown)
+    local bindings = {}
+    for _, row in ipairs(created.header) do
+        if row.left ~= shown then bindings[#bindings + 1] = plainText(row.left) end
+    end
+    return #bindings > 0 and table.concat(bindings, " \194\183 ") or nil
+end
+
 -- The item inside another's tooltip, a recipe's or an artifact's pair: its link,
 -- icon, and quality, and its binding where the outer item's differs.
 finishCreated = function(tooltip, model, game)
@@ -462,12 +472,7 @@ finishCreated = function(tooltip, model, game)
         end
         created.quality = type(quality) == "number" and quality or nil
         -- The crafted item's binding usually repeats the recipe's.
-        local recipeBinding = model.header[1] and model.header[1].left
-        local bindings = {}
-        for _, row in ipairs(created.header) do
-            if row.left ~= recipeBinding then bindings[#bindings + 1] = plainText(row.left) end
-        end
-        created.binding = #bindings > 0 and table.concat(bindings, " \194\183 ") or nil
+        created.binding = createdBinding(created, model.header[1] and model.header[1].left)
     end
 end
 
@@ -1827,6 +1832,7 @@ ui.createdItem = {
         if not ok or not item or not item.name then return end
         -- Its name line starts with a line break; other addons' rows are the outer tooltip's.
         item.name, item.extras = util.trim(item.name), {}
+        item.binding = createdBinding(item)
         if item.skill and not item.levelRequirement then
             item.levelRequirement = { text = item.skill.text, met = item.skill.met }
         end
