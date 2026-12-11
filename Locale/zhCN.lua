@@ -521,6 +521,9 @@ L["Restyle"] = "重绘"
 L["Follow Cursor"] = "跟随鼠标"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "开启：战斗中鼠标提示仍跟随鼠标。\n\n关闭：战斗中鼠标提示使用默认位置，战斗结束后恢复跟随鼠标。"
+L["Default Position on Unit Frames"] = "单位框体使用默认位置"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "开启：来自单位框体（如团队、小队、玩家和目标框体）的鼠标提示使用默认位置，不会遮挡周围的框体。世界中的单位仍跟随鼠标。\n\n关闭：来自单位框体的鼠标提示也跟随鼠标。"
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "开启：显示PrettyTooltip面板。\n\n关闭：此类提示保留游戏原有外观，并追加提示详情修饰键的内容。"
 L["Not restyled yet; this kind keeps the game's own tooltip."] = "尚未支持重绘，此类提示保留游戏原有外观。"

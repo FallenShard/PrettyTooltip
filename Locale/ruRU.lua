@@ -510,6 +510,9 @@ L["Restyle"] = "Оформлять"
 L["Follow Cursor"] = "Следовать за курсором"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "Включено: Подсказки следуют за курсором и в бою.\n\nВыключено: В бою подсказки занимают стандартное положение, а после боя снова следуют за курсором."
+L["Default Position on Unit Frames"] = "Стандартное положение у рамок юнитов"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "Включено: Подсказки рамок юнитов, например рейда, группы, игрока и цели, занимают стандартное положение и не закрывают соседние рамки. Юниты в мире по-прежнему следуют за курсором.\n\nВыключено: Подсказки рамок юнитов тоже следуют за курсором."
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "Включено: Показывает панель PrettyTooltip.\n\nВыключено: Для этого типа используется игровая подсказка, к которой добавляются строки клавиши подробностей."
 L["Not restyled yet; this kind keeps the game's own tooltip."] = "Оформление пока не поддерживается; для этого типа используется игровая подсказка."

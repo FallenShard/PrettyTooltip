@@ -524,6 +524,9 @@ L["Restyle"] = "꾸미기"
 L["Follow Cursor"] = "커서 따라가기"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "켜짐: 전투 중에도 툴팁이 커서를 따라갑니다.\n\n꺼짐: 전투 중에는 툴팁을 기본 위치에 표시하고, 전투가 끝나면 다시 커서를 따라갑니다."
+L["Default Position on Unit Frames"] = "유닛 프레임에서 기본 위치"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "켜짐: 공격대, 파티, 플레이어, 대상 프레임 등 유닛 프레임의 툴팁을 기본 위치에 표시하여 주변 프레임을 가리지 않습니다. 월드의 유닛은 계속 커서를 따라갑니다.\n\n꺼짐: 유닛 프레임의 툴팁도 커서를 따라갑니다."
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "켜짐: PrettyTooltip 패널을 표시합니다.\n\n꺼짐: 이 종류에는 게임의 기본 툴팁을 사용하고, 세부 정보 보조키의 줄을 덧붙입니다."
 L["Not restyled yet; this kind keeps the game's own tooltip."] = "아직 꾸미기를 지원하지 않아 게임의 기본 툴팁을 사용합니다."

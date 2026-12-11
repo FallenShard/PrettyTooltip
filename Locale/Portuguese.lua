@@ -561,6 +561,9 @@ L["Restyle"] = "Redesenhar"
 L["Follow Cursor"] = "Seguir o cursor"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "Ativado: As dicas seguem o cursor também em combate.\n\nDesativado: Em combate, as dicas usam a posição padrão e voltam a seguir o cursor depois."
+L["Default Position on Unit Frames"] = "Posição padrão nos quadros de unidade"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "Ativado: As dicas de quadros de unidade, como os de raide, grupo, jogador e alvo, usam a posição padrão, para não cobrir os quadros ao redor. Unidades no mundo continuam seguindo o cursor.\n\nDesativado: As dicas de quadros de unidade também seguem o cursor."
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "Ativado: Desenha o painel do PrettyTooltip.\n\nDesativado: Este tipo mantém a dica do jogo, com as linhas da tecla para os detalhes adicionadas."
 L["Not restyled yet; this kind keeps the game's own tooltip."] =

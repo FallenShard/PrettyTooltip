@@ -1631,6 +1631,19 @@ do
         section("Behavior")
         boolean("Restyle", "restyle")
         boolean("Follow Cursor", "followCursor", positionAvailable)
+        if perType then
+            local unitFrames = bind("unitFramesDefaultPosition")
+            unitFrames.resetLabel = nil
+            row("Default Position on Unit Frames", dropdown(FIELD_WIDTH, function()
+                return { { value = true, text = "On" }, { value = false, text = "Off" } }
+            end, function() return unitFrames.value() == true end, function(value)
+                unitFrames.bind()(value or nil)
+            end), unitFrames, function()
+                return state.tooltipType == "unit" and ns.option("followCursor", "unit") and true or false
+            end, "On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default "
+                .. "position, so they do not cover the frames around them. Units in the world still follow the "
+                .. "cursor.\n\nOff: Tooltips from unit frames follow the cursor too.")
+        end
     end
 end
 

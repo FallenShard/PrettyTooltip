@@ -127,7 +127,7 @@ Both All Tooltips and type pages use expandable groups. A group's header shows h
 | **Appearance** | Panel Style, Panel Tint, Separators, Show Icon, Backdrop Opacity, Glow Strength, and both Header Opacity controls. All Tooltips also has School Colors. |
 | **Layout** | Global Scale (Scale on a type), Padding, Minimum Width, Row Spacing, Section Spacing, and Icon Placement. |
 | **Text** | Text Size, followed by Title and Body Text subheadings with Font, Size, Outline, Color, and Capitalization. |
-| **Behavior** | Restyle and Follow Cursor, where the type supports it. All Tooltips also has Show IDs, tooltip fading, and Follow Cursor in Combat. |
+| **Behavior** | Restyle and Follow Cursor, where the type supports it. All Tooltips also has Show IDs, tooltip fading, and Follow Cursor in Combat. Players and NPCs following the cursor also has Default Position on Unit Frames, off by default: on, tooltips from raid, party, player, and target frames stay at their default position while units in the world follow the cursor. |
 
 A type's dropdown names its inherited value, such as **All Tooltips: Arial Narrow**. Choosing a value or moving a slider creates an override for that property; its reset arrow means **Use All Tooltips setting**. The remaining fields keep following their shared defaults.
 

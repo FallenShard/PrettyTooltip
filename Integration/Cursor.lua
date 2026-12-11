@@ -119,7 +119,7 @@ function ns.Cursor.register()
 
     -- Only default-anchored tooltips follow, as with EllesmereUI; bags re-anchor
     -- theirs on every refresh.
-    local defaultAnchored = false
+    local defaultAnchored, onUnitFrame = false, false
     local cursorKey, originalPoints
     local function stop()
         follower:Hide()
@@ -168,6 +168,7 @@ function ns.Cursor.register()
         local follows = not ns.suspended and (allowHidden or util.call(GameTooltip.IsShown, GameTooltip))
             and defaultAnchored and cursorKey and ns.option(cursorKey)
             and not (ns.option("cursorDisableInCombat") and InCombatLockdown())
+            and not (onUnitFrame and cursorKey == "cursorUnits" and ns.option("unitFramesDefaultPosition", "unit"))
         if follows then
             if not follower:IsShown() and not originalPoints then
                 originalPoints = util.framePoints(GameTooltip)
@@ -238,13 +239,18 @@ function ns.Cursor.register()
     end))
 
     hooksecurefunc(GameTooltip, "SetOwner", probe("cursor SetOwner", function()
-        defaultAnchored = false
+        defaultAnchored, onUnitFrame = false, false
         stop()
         fadedWhileStowed = false
         hideForCombat()
     end))
-    hooksecurefunc("GameTooltip_SetDefaultAnchor", probe("cursor SetDefaultAnchor", function(tooltip)
-        if tooltip == GameTooltip then defaultAnchored = true end
+    -- A unit hovered in the world is anchored to UIParent; any other owner of a
+    -- unit tooltip is a unit frame: raid, party, player, or target.
+    hooksecurefunc("GameTooltip_SetDefaultAnchor", probe("cursor SetDefaultAnchor", function(tooltip, parent)
+        if tooltip ~= GameTooltip then return end
+        defaultAnchored = true
+        local owner = util.readable(parent)
+        onUnitFrame = owner ~= nil and owner ~= UIParent
     end))
 
     -- The game re-places a default tooltip when it refreshes; undone at once.

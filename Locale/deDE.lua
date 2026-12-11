@@ -558,6 +558,9 @@ L["Restyle"] = "Neu gestalten"
 L["Follow Cursor"] = "Mauszeiger folgen"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "Ein: Tooltips folgen auch im Kampf dem Mauszeiger.\n\nAus: Im Kampf stehen Tooltips an ihrer Standardposition und folgen danach wieder dem Mauszeiger."
+L["Default Position on Unit Frames"] = "Standardposition bei Einheitenfenstern"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "Ein: Tooltips von Einheitenfenstern, etwa von Schlachtzugs-, Gruppen-, Spieler- und Zielfenstern, stehen an ihrer Standardposition und verdecken so keine benachbarten Fenster. Einheiten in der Welt folgen weiterhin dem Mauszeiger.\n\nAus: Auch Tooltips von Einheitenfenstern folgen dem Mauszeiger."
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "Ein: Zeichnet den PrettyTooltip-Rahmen.\n\nAus: Diese Art behält den Tooltip des Spiels, ergänzt um die Zeilen der Zusatztaste für Details."
 L["Not restyled yet; this kind keeps the game's own tooltip."] =
