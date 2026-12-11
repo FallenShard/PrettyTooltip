@@ -127,6 +127,7 @@ The second column says what can go wrong: **Secret** marks a value the client ca
 | `C_QuestLog.GetInfo`, `GetLogIndexForQuestID`, `GetTitleForQuestID`, `GetQuestInfo`, `IsOnQuest`, `IsQuestFlaggedCompleted`, `RequestLoadQuestByID` | Low | Quest panels, quest levels, and the samples. |
 | `GetMacroInfo`, `GetNumMacros`, `GetMacroSpell`, `GetMacroItem`, `GetMacroIndexByName` | Low | Macro panels and `#showtooltip`. |
 | `GetPetActionInfo` | Low | Pet ability panels. |
+| `C_PetJournal.GetPetInfoByPetID` | Low; not in the generated docs, so the icon is checked with `isSecret` | A companion pet's icon, by the `petID` the journal's button holds. |
 | `GetProfessions`, `GetProfessionInfo`, `GetNumSkillLines`, `GetSkillLineInfo` | Low | The player's gathering and Enchanting skill. |
 | `C_Texture.GetAtlasInfo` | Low; each field validated | The elite dragon art on units. |
 | `C_CurrencyInfo.GetCoinTextureString`, `GetCoinTextureString` | Low | Money text in sell prices. |

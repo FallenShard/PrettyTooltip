@@ -48,6 +48,7 @@ Tooltips\Imbue.lua
 Tooltips\Quest.lua
 Tooltips\Macro.lua
 Tooltips\PetAction.lua
+Tooltips\Collection.lua
 Tooltips\Minimap.lua
 Tooltips\FlightPath.lua
 Tooltips\Mail.lua

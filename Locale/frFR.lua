@@ -133,6 +133,9 @@ L["Macro: %s"] = "Macro : %s"
 L["Autocast"] = "Auto"
 L["Autocast off"] = "Auto désactivé"
 L["Active"] = "Actif"
+L["Mount"] = "Monture"
+L["Toy"] = "Jouet"
+L["Pet"] = "Mascotte"
 
 -- World objects.
 L["Herb"] = "Herbe"

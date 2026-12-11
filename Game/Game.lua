@@ -301,6 +301,17 @@ function game.petAction(name)
     end
 end
 
+-- The pet journal -------------------------------------------------------------
+
+-- Not in the generated docs: the icon is the ninth return, as the journal reads it.
+function game.companionPetIcon(petID)
+    local journal = C_PetJournal
+    if isSecret(petID) or type(petID) ~= "string" or not (journal and journal.GetPetInfoByPetID) then return end
+    local results = { pcall(journal.GetPetInfoByPetID, petID) }
+    local icon = results[1] and results[10]
+    if not isSecret(icon) and icon then return icon end
+end
+
 -- The player ------------------------------------------------------------------
 
 function game.playerLevel()
