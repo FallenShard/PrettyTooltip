@@ -1568,7 +1568,10 @@ do
             end, function(value) setting.bind()(value / (factor or 1)) end, low, high, suffix), setting)
         end
 
-        section("Appearance", nil, true)
+        -- Under the page's title, outside any section, where players look for it.
+        buildingGroup = nil
+        boolean("Restyle", "restyle", nil, perType and RESTYLE_NOTE or nil)
+        section("Appearance")
         choice("Panel Style", "backdropStyle", function()
             if not perType then return BACKDROP_STYLES end
             return { { value = "automatic", text = "Default" }, { value = "native", text = "Blizzard Border" },
@@ -1629,7 +1632,6 @@ do
             return not perType or (KINDS[state.tooltipType] and KINDS[state.tooltipType].cursor ~= nil)
         end
         section("Behavior")
-        boolean("Restyle", "restyle")
         boolean("Follow Cursor", "followCursor", positionAvailable)
         if perType then
             local unitFrames = bind("unitFramesDefaultPosition")
