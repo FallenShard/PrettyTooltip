@@ -2000,7 +2000,8 @@ row("Armor Colors", switchedSwatches("armorColors", ns.Palette.ARMOR, "armorColo
         .. "color. A type you cannot wear stays red.\n\nOff: They take the quality color.")),
     ownSetting("item", switchSetting("armorColors", colorGroupSetting(ns.Palette.ARMOR, "armorColor"))), itemsPage)
 toggles({ { "Armor Texture", "armorTexture", "On: Cloth, leather, mail, and plate items show their material "
-    .. "over the panel's background, in soft patches.\n\nOff: A plain background." } }, itemsPage)
+    .. "over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items "
+    .. "show velvet with gold thread.\n\nOff: A plain background." } }, itemsPage)
 ownSetting("item", optionSetting("armorTexture"))
 row("Armor Texture Opacity", slider(FIELD_WIDTH, function()
     return math.floor(ns.option("armorTextureAlpha") * 100 + .5)

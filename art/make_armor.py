@@ -7,22 +7,29 @@ color, normal, roughness, metalness, and ambient occlusion maps are lit from the
 top left and darkened to a fixed brightness, so text stays legible over them.
 Chainmail's opacity becomes the alpha, so the paper shows between the rings.
 
-armor-noise.tga is a tileable mask of soft noise patches, which keep the
-material from reading as an even fill; the addon tiles it over the panel at
-an offset the player sets. armor-edge.tga is a soft rectangle the addon
-9-slices over the panel, so the material fades out over the same width at
-every edge, whatever the panel's size.
+Soft noise patches, which keep the material from reading as an even fill,
+are baked into each material's alpha. A material smaller than NOISE_SIZE is
+repeated up to it first, so the patches keep one size on every material. As
+a tiled mask texture, the client drew the noise with hard straight steps.
+armor-jewelry.tga, for necks, rings, and trinkets, is crushed velvet
+(Carpet016, recolored midnight blue) with sweeping arcs of gold thread, colored
+from Metal042A, each casting a thin shadow down and left.
+
+armor-edge.tga is a soft rectangle the addon 9-slices over the panel, so the
+material fades out over the same width at every edge, whatever the panel's
+size.
 
 Download each material's 1K-JPG zip from ambientCG and extract each into a
 folder named after it, then:
 python make_armor.py path/to/materials
+--only jewelry (or any names) bakes just those.
 """
 
 from argparse import ArgumentParser
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 # Asset, tile size (sets the detail scale, as the addon draws a texel per
 # unit), mean brightness after baking, recolor (None keeps the asset's own),
@@ -33,7 +40,10 @@ MATERIALS = {
     "mail": ("Chainmail004", 256, .15, None, 1.0, 0),
     "plate": ("MetalPlates004", 512, .15, None, 1.0, 64),
 }
-MASK_SIZE = 256
+MIDNIGHT = (.20, .24, .55)
+# The texels the noise repeats over, a unit each in the addon (MATERIAL_TILE
+# in Panel/Layout.lua must match).
+NOISE_SIZE = 512
 # The edge mask's size, and the texels it fades over; the addon's slice margins must match.
 EDGE_SIZE, EDGE_MARGIN = 64, 24
 
@@ -137,9 +147,54 @@ def gray(amount):
 
 
 def noise():
-    patches = perlin(MASK_SIZE, 3, 99, octaves=4)
-    vary = np.roll(perlin(MASK_SIZE, 3, 99, octaves=4), (91, 37), (0, 1))
-    return gray((.35 + .65 * smoothstep((patches + .55) / .9)) * np.clip(.85 + .2 * vary, 0, 1))
+    patches = perlin(NOISE_SIZE, 3, 99, octaves=4)
+    vary = np.roll(perlin(NOISE_SIZE, 3, 99, octaves=4), (182, 74), (0, 1))
+    return (.35 + .65 * smoothstep((patches + .55) / .9)) * np.clip(.85 + .2 * vary, 0, 1)
+
+
+def with_noise(image, patches):
+    pixels = np.asarray(image, float) / 255
+    repeat = NOISE_SIZE // pixels.shape[0]
+    pixels = np.tile(pixels, (repeat, repeat, 1))
+    pixels[..., 3] *= patches
+    return Image.fromarray((pixels * 255 + .5).astype(np.uint8), "RGBA")
+
+
+def wrapped_blur(values, radius):
+    """A Gaussian blur that wraps around the edges, so a tile stays a tile."""
+    size = values.shape[0]
+    padded = Image.fromarray((np.tile(np.clip(values, 0, 1), (3, 3)) * 255).astype(np.uint8))
+    blurred = np.asarray(padded.filter(ImageFilter.GaussianBlur(radius)), float) / 255
+    return blurred[size:2 * size, size:2 * size]
+
+
+def jewelry(folder, patches):
+    shade = (patches - patches.min()) / (patches.max() - patches.min())
+    velvet = np.asarray(bake(folder, "Carpet016", NOISE_SIZE, .15, MIDNIGHT, .35, 0), float)[..., :3] / 255
+    # Crushed: the pile catches the light in broad patches of its own, from
+    # the noise shifted, so they do not line up with the alpha's.
+    crush = np.roll(shade, (200, 310), (0, 1))
+    velvet = np.clip(velvet * (.65 + .7 * smoothstep((crush - .25) / .6))[..., None], 0, 1)
+    metal = np.asarray(bake(folder, "Metal042A", NOISE_SIZE, .26, None, 1.0, 0), float)[..., :3] / 255
+    gold = np.clip(metal / max(metal.mean(), 1e-6) * [.75, .55, .22] * 1.1, 0, 1)
+    # Paired threads along contours of one smooth octave, which bend rarely
+    # and wide; worn thinner in places.
+    broad = perlin(NOISE_SIZE, 2, 23, octaves=1)
+    gx = (np.roll(broad, -1, 1) - np.roll(broad, 1, 1)) / 2
+    gy = (np.roll(broad, -1, 0) - np.roll(broad, 1, 0)) / 2
+    slope = np.maximum(np.hypot(gx, gy), 1e-4)
+    thread = np.zeros_like(broad)
+    for level in (-.35, .05, .45):
+        for offset in (0, .028):
+            thread = np.maximum(thread, smoothstep((.9 - np.abs(broad - level - offset) / slope) / .8))
+    thread *= .45 + .55 * smoothstep((np.roll(shade, (90, 260), (0, 1)) - .3) / .4)
+    # A thin shadow beside each thread, cast down and left, so it lies in the pile.
+    cast = np.clip(np.roll(wrapped_blur(thread, 1.1), (2, -2), (0, 1)) * 1.6 - thread, 0, 1)
+    velvet = velvet * (1 - .7 * cast[..., None])
+    amount = thread * .7
+    color = velvet * (1 - amount[..., None]) + gold * amount[..., None]
+    alpha = np.maximum(patches, amount)
+    return Image.fromarray((np.dstack([color, alpha]) * 255 + .5).astype(np.uint8), "RGBA")
 
 
 def edge():
@@ -154,11 +209,17 @@ def main() -> None:
     parser = ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("materials", type=Path, help="folder with each ambientCG material extracted by name")
     parser.add_argument("--out", type=Path, default=Path(__file__).parent)
+    parser.add_argument("--only", nargs="+", help="bake only these (cloth, leather, mail, plate, jewelry, edge)")
     args = parser.parse_args()
+    wanted = set(args.only or [*MATERIALS, "jewelry", "edge"])
+    patches = noise()
     for name, settings in MATERIALS.items():
-        bake(args.materials, *settings).save(args.out / f"armor-{name}.tga")
-    noise().save(args.out / "armor-noise.tga")
-    edge().save(args.out / "armor-edge.tga")
+        if name in wanted:
+            with_noise(bake(args.materials, *settings), patches).save(args.out / f"armor-{name}.tga")
+    if "jewelry" in wanted:
+        jewelry(args.materials, patches).save(args.out / "armor-jewelry.tga")
+    if "edge" in wanted:
+        edge().save(args.out / "armor-edge.tga")
 
 
 if __name__ == "__main__":

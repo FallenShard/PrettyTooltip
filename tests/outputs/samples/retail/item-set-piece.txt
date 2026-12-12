@@ -49,6 +49,7 @@ header:
 icon: "Interface\\Icons\\INV_Misc_QuestionMark"
 kinds: {}
 level: 88
+material: "Plate"
 name: "Redemption Tunic"
 primary:
   1:

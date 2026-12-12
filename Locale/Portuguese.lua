@@ -386,8 +386,8 @@ L["Armor Colors"] = "Cores de armadura"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "Ativado: Tecido, couro, malha e placas sob o nome do item, cada um na sua cor. Um tipo que você não pode usar continua vermelho.\n\nDesativado: Assumem a cor da qualidade."
 L["Armor Texture"] = "Textura de armadura"
-L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
-    "Ativado: Itens de tecido, couro, malha e placa mostram seu material sobre o fundo do painel, em manchas suaves.\n\nDesativado: Um fundo liso."
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items show velvet with gold thread.\n\nOff: A plain background."] =
+    "Ativado: Itens de tecido, couro, malha e placa mostram seu material sobre o fundo do painel, em manchas suaves; colares, anéis, berloques, relíquias e itens da mão secundária mostram veludo com fio de ouro.\n\nDesativado: Um fundo liso."
 L["Armor Texture Opacity"] = "Opacidade da textura de armadura"
 L["How strongly the material shows over the background."] =
     "Com que intensidade o material aparece sobre o fundo."

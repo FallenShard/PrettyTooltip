@@ -964,26 +964,23 @@ local function pinPanel(panel, left, top)
     return true
 end
 
--- Armor materials by item armor type: the texels of each tile, as the addon draws a texel per unit.
-local MATERIAL_TILE = { Cloth = 512, Leather = 256, Mail = 256, Plate = 512 }
--- Units the noise mask's tile spans, for patches broader than its texels.
-local NOISE_TILE = 512
+-- Armor materials by item armor type, with their noise patches baked in: the
+-- texels of a tile, as the addon draws a texel per unit. Must match NOISE_SIZE
+-- in art/make_armor.py.
+local MATERIAL_TILE = 512
 -- Must match EDGE_MARGIN in art/make_armor.py.
 local EDGE_MARGIN = 24
+-- Each is art/armor-<name>.tga: an armor type's material, or jewellery's velvet.
+local MATERIALS = { Cloth = true, Leather = true, Mail = true, Plate = true, Jewelry = true }
 
--- The armor material tiled over the panel under two masks: tiled noise
--- patches and a 9-sliced edge fade.
-local function drawMaterial(panel, armorClass)
-    local tile = armorClass and MATERIAL_TILE[armorClass]
+-- The material tiled over the panel under a 9-sliced edge fade.
+local function drawMaterial(panel, materialName)
     local width, height = util.number(panel:GetWidth()), util.number(panel:GetHeight())
-    if not (tile and width and height) then return end
+    if not (materialName and MATERIALS[materialName] and width and height) then return end
     local material = panel.material
     if not material then
         material = panel:CreateTexture(nil, "BORDER", nil, -8)
         material:SetAllPoints(panel)
-        local noise = panel:CreateMaskTexture()
-        noise:SetTexture(ART .. "armor-noise", "REPEAT", "REPEAT")
-        noise:SetAllPoints(panel)
         local edge = panel:CreateMaskTexture()
         edge:SetTexture(ART .. "armor-edge", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
         if edge.SetTextureSliceMargins then
@@ -991,14 +988,12 @@ local function drawMaterial(panel, armorClass)
             edge:SetTextureSliceMode(0)
         end
         edge:SetAllPoints(panel)
-        material:AddMaskTexture(noise)
         material:AddMaskTexture(edge)
-        panel.material, panel.materialNoise = material, noise
+        panel.material = material
     end
-    material:SetTexture(ART .. "armor-" .. armorClass:lower(), "REPEAT", "REPEAT")
-    material:SetTexCoord(0, width / tile, 0, height / tile)
+    material:SetTexture(ART .. "armor-" .. materialName:lower(), "REPEAT", "REPEAT")
+    material:SetTexCoord(0, width / MATERIAL_TILE, 0, height / MATERIAL_TILE)
     material:SetVertexColor(1, 1, 1, ns.option("armorTextureAlpha"))
-    panel.materialNoise:SetTexCoord(0, width / NOISE_TILE, 0, height / NOISE_TILE)
     material:Show()
 end
 

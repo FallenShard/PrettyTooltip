@@ -358,8 +358,8 @@ L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat
 L["Armor Colors"] = "Цвета брони"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] = "Включено: Ткань, кожа, кольчуга и латы под названием предмета, каждый своим цветом. Тип, который вы не можете носить, остаётся красным.\n\nВыключено: Они имеют цвет качества."
 L["Armor Texture"] = "Текстура брони"
-L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
-    "Вкл.: у предметов из ткани, кожи, кольчуги и лат поверх фона панели виден их материал, мягкими пятнами.\n\nВыкл.: однотонный фон."
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items show velvet with gold thread.\n\nOff: A plain background."] =
+    "Вкл.: у предметов из ткани, кожи, кольчуги и лат поверх фона панели виден их материал, мягкими пятнами; у ожерелий, колец, аксессуаров, реликвий и предметов для левой руки — бархат с золотой нитью.\n\nВыкл.: однотонный фон."
 L["Armor Texture Opacity"] = "Непрозрачность текстуры брони"
 L["How strongly the material shows over the background."] = "Насколько сильно материал виден поверх фона."
 L["Abbreviated Equip Effects"] = "Краткие эффекты «Если на персонаже»"

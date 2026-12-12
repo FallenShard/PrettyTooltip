@@ -68,4 +68,16 @@ return function(test)
         (item("Two-Hand", "Mace", { "Weapon", "Two-Handed Maces", "INVTYPE_2HWEAPON", 2, 5 })).armorClass, nil)
     test.check("leather is read from its subclass",
         (item("Feet", "Leather", { "Armor", "Leather", "INVTYPE_FEET", 4, 2 })).armorClass, "Leather")
+
+    test.check("plate shows its own material", plate.material, "Plate")
+    test.check("a neck shows velvet",
+        (item("Neck", "", { "Armor", "Miscellaneous", "INVTYPE_NECK", 4, 0 })).material, "Jewelry")
+    test.check("so does an off-hand item",
+        (item("Held In Off-hand", "", { "Armor", "Miscellaneous", "INVTYPE_HOLDABLE", 4, 0 })).material, "Jewelry")
+    test.check("so does a libram",
+        (item("Relic", "Libram", { "Armor", "Librams", "INVTYPE_RELIC", 4, 7 })).material, "Jewelry")
+    test.check("a cloak shows none",
+        (item("Back", "Cloth", { "Armor", "Cloth", "INVTYPE_CLOAK", 4, 1 })).material, nil)
+    test.check("nor a shield",
+        (item("Off Hand", "Shield", { "Armor", "Shields", "INVTYPE_SHIELD", 4, 6 })).material, nil)
 end

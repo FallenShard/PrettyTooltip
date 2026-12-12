@@ -361,8 +361,8 @@ L["Armor Colors"] = "护甲颜色"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "开启：物品名称下方的布甲、皮甲、锁甲和板甲各使用其颜色。无法穿戴的类型仍显示为红色。\n\n关闭：使用品质颜色。"
 L["Armor Texture"] = "护甲纹理"
-L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
-    "开启：布甲、皮甲、锁甲和板甲物品在面板背景上以柔和的斑块显示其材质。\n\n关闭：纯色背景。"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items show velvet with gold thread.\n\nOff: A plain background."] =
+    "开启：布甲、皮甲、锁甲和板甲物品在面板背景上以柔和的斑块显示其材质；项链、戒指、饰品、圣物和副手物品显示带金线的天鹅绒。\n\n关闭：纯色背景。"
 L["Armor Texture Opacity"] = "护甲纹理不透明度"
 L["How strongly the material shows over the background."] = "材质在背景上显示的强度。"
 L["Abbreviated Equip Effects"] = "简化装备效果"

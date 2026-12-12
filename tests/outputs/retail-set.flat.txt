@@ -150,6 +150,7 @@ lineIndices:
   27: true
   28: true
 link: "|cnIQ4:|Hitem:271481:8031:::::::90:264::16:5:6652:13440:13694:13697:12846:1:64:251184:::::|h[Hissing Mantle of the Ophidian Oracle]|h|r"
+material: "Mail"
 name: "Hissing Mantle of the Ophidian Oracle"
 nameColor:
   1: 0.6392

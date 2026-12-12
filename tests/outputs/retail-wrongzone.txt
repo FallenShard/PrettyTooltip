@@ -75,6 +75,7 @@ lineIndices:
   20: true
   21: true
 link: "|cnIQ5:|Hitem:172328::173129::::::90:264::69:7:8128:7882:8156:6649:6650:1588:6935:1:28:2142::::Player-1403-0A252FA5:6192|h[Unity]|h|r"
+material: "Mail"
 name: "Unity"
 nameColor:
   1: 1
@@ -354,6 +355,7 @@ lineIndices:
   12: true
   13: true
 link: 268216
+material: "Mail"
 name: "Cursed Reliquary Cincture"
 nameColor:
   1: 0.6392

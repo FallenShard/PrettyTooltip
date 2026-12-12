@@ -189,6 +189,16 @@ local function armorClass(itemType)
     return ARMOR_KEYS[itemType.subClassID]
 end
 
+-- What the panel's background shows (Panel/Layout.lua drawMaterial): the armor
+-- type's material, or velvet for jewellery, relics, and items held in the off
+-- hand, which no armor type names.
+local JEWELRY_SLOTS = { INVTYPE_NECK = true, INVTYPE_FINGER = true, INVTYPE_TRINKET = true,
+    INVTYPE_HOLDABLE = true, INVTYPE_RELIC = true }
+local function materialOf(model, itemType)
+    if model.armorClass then return model.armorClass end
+    if itemType and JEWELRY_SLOTS[itemType.equipLoc] then return "Jewelry" end
+end
+
 -- The armor type leads the subtitle, "Plate · Chest", in its color when the
 -- setting is on. A type the player cannot wear has no armorClass, so stays red.
 local function armorSlot(item)
@@ -1025,6 +1035,7 @@ local function readModel(tooltip, data, game)
     local itemType = game.itemType(itemInfo)
     local classID = itemType and itemType.classID
     if read.wearable[model] then model.armorClass = armorClass(itemType) end
+    model.material = materialOf(model, itemType)
     if model.created and read.wearable[model.created] then
         model.created.armorClass = armorClass(game.itemType(model.created.link))
     end
@@ -1821,7 +1832,7 @@ end
 
 local function render(panel, tooltip, model)
     ui.renderView(panel, tooltip, itemView(panel, model))
-    ui.drawMaterial(panel, ns.option("armorTexture") and model.armorClass)
+    ui.drawMaterial(panel, ns.option("armorTexture") and model.material)
 end
 render = probe("render item", render)
 
