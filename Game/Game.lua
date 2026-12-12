@@ -336,6 +336,12 @@ function game.spellHealing()
     return number((call(GetSpellBonusHealing)))
 end
 
+-- The player's Spirit with buffs, as the character sheet shows it.
+function game.spirit()
+    if not UnitStat then return end
+    return number((select(2, call(UnitStat, "player", 5))))
+end
+
 function game.knowsSpell(spellID)
     if not IsPlayerSpell then return false end
     return call(IsPlayerSpell, spellID) == true

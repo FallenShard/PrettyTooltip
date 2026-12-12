@@ -88,4 +88,24 @@ return function(test)
         "Heals a friendly target for 425 to 479.", 1042), "Healing per Second | 180.8")
     test.check("a spell that does not scale has no rates", rates("Shield Bash", "Instant", { "10", "Rage" },
         "Bashes the target with your shield for 8 damage."), "none")
+
+    -- Forever's Life Tap and Dark Sacrifice convert ($m1 + $SPI) health into mana,
+    -- times Improved Life Tap's 10% a rank for Life Tap.
+    game.spirit = function() return 45 end
+    test.check("Life Tap rank 6 splits its Spirit", rows("Life Tap", "Instant",
+        "Converts 465 Health into 465 Mana for you. Spirit increases the amount converted.", 11689),
+        "Spirit Coefficient | 100.0% · 420 + 45")
+    test.check("and has no damage rates", rates("Life Tap", "Instant", nil,
+        "Converts 465 Health into 465 Mana for you. Spirit increases the amount converted.", 11689), "none")
+    game.talentRank = function() return 2 end
+    test.check("Improved Life Tap rank 2 raises the share", rows("Life Tap", "Instant",
+        "Converts 558 Health into 558 Mana for you. Spirit increases the amount converted.", 11689),
+        "Spirit Coefficient | 120.0% · 504 + 54")
+    game.talentRank = nil
+    test.check("Dark Sacrifice's mana gains its Spirit", rows("Dark Sacrifice", "Instant",
+        "Cannibalize 80 of your own Health over 10 sec to gain 125 Mana.", 1277324),
+        "Spirit Coefficient | 100.0% · 80 + 45")
+    game.spirit = nil
+    test.check("without Spirit, no row", rows("Life Tap", "Instant",
+        "Converts 465 Health into 465 Mana for you. Spirit increases the amount converted.", 11689), "none")
 end

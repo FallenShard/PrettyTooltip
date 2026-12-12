@@ -97,7 +97,7 @@ read_globals = {
     "C_Item", "C_Spell", "C_Texture", "C_AddOns", "C_AddOnProfiler", "C_QuestLog", "C_UnitAuras", "C_Timer", "C_CurrencyInfo",
     "C_PaperDollInfo", "C_TransmogCollection", "C_PetJournal", "GetWeaponEnchantInfo", "GetInventoryItemTexture",
     "GetLocale", "GetBuildInfo", "GetAddOnMetadata", "GetTime", "IsAltKeyDown", "IsControlKeyDown", "IsShiftKeyDown", "InCombatLockdown",
-    "GetSpellInfo", "GetSpellDescription", "GetSpellTexture", "GetSpellBonusDamage", "GetSpellBonusHealing", "GetMacroInfo", "GetMacroIndexByName",
+    "GetSpellInfo", "GetSpellDescription", "GetSpellTexture", "GetSpellBonusDamage", "GetSpellBonusHealing", "UnitStat", "GetMacroInfo", "GetMacroIndexByName",
     "IsPlayerSpell", "C_ClassTalents", "C_Traits",
     "GetNumMacros", "GetMacroSpell", "GetMacroItem", "MAX_ACCOUNT_MACROS", "GetPetActionInfo",
     "NumTaxiNodes", "TaxiNodeName", "TaxiNodeCost", "TaxiNodeGetType", "TaxiNodeOnButtonEnter",

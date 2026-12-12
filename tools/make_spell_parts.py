@@ -19,6 +19,7 @@ import csv
 import io
 import json
 import os
+import re
 import sys
 from argparse import ArgumentParser
 from pathlib import Path
@@ -33,6 +34,8 @@ PERIODIC_AURAS = {3, 8, 53}
 PERIODIC_TRIGGER = 23
 WEAPON_EFFECTS = {17, 31, 58, 121}
 WEAPON_PERCENT = 31
+# A part's coefficient fields: spell power, bonus healing, attack power, ranged attack power, Spirit.
+FIELDS = ("sp", "heal", "ap", "rap", "spi")
 
 # What the client leaves to server scripts or says only in prose, by ability. alt: printed
 # parts (1-based, in print order) of which a cast lands one; label: captions by part;
@@ -188,7 +191,7 @@ def periodic(reader, refs, own):
 
 
 def stat_fields(terms, own_school):
-    """Coefficient fields of a printed or hidden value: sp, heal, ap, rap; school if not the spell's."""
+    """Coefficient fields of a printed or hidden value: sp, heal, ap, rap, spi; school if not the spell's."""
     fields, school, odd = {}, None, []
     for stat, coefficient in terms.items():
         if stat.startswith("spell"):
@@ -198,6 +201,8 @@ def stat_fields(terms, own_school):
                 school = name
         elif stat in ("heal", "ap", "rap"):
             fields[stat] = coefficient
+        elif stat == "spirit":
+            fields["spi"] = coefficient
         else:
             odd.append(stat)
     return fields, school, odd
@@ -285,7 +290,7 @@ def build_spell(sf, fs, reader, record, descs, issues):
         if any(c == 2 for c in count.values()):
             part["n"] = 2
         trees = {}
-        for field in ("sp", "heal", "ap", "rap"):
+        for field in FIELDS:
             mapping = {k: (dict(v[0]).get(field, 0) if v else 0) for k, v in coefficient.items()}
             if any(mapping.values()):
                 trees[field] = condition_tree(tree_atoms, mapping)
@@ -305,6 +310,8 @@ def build_spell(sf, fs, reader, record, descs, issues):
                 part["perTick"] = True
         if not category(reader, refs) and "heal" in part and "sp" not in part:
             part["kind"] = "heal"  # a server-script effect (Prayer of Mending) that scales with healing
+        if not category(reader, refs) and "spi" in part and not ("sp" in part or "heal" in part):
+            part["kind"] = "mana"  # health turned into mana, by Spirit (Life Tap)
         parts.append(part)
 
     # "${$m1+...} to ${$M1+...}": two printed numbers that are one amount's low and high.
@@ -326,7 +333,7 @@ def build_spell(sf, fs, reader, record, descs, issues):
     # A printed amount whose effect scales only by Blizzard's notes (Thorns) takes the
     # noted coefficient, as an estimate. One that gains nothing is shown only beside one
     # that does.
-    fields = ("sp", "heal", "ap", "rap")
+    fields = FIELDS
     noted = {(p["spell"], p["effectIndex"]): p for p in record.get("parts", []) if p.get("sp") or p.get("ap")}
     for part, refs in zip(parts, order_refs):
         if part["kind"] == "weapon" or any(f in part for f in fields):
@@ -443,6 +450,42 @@ def build_spell(sf, fs, reader, record, descs, issues):
             "slots": slots, "numbersByLocale": totals, "atoms": [list(a) for a in atoms]}
 
 
+def formula_only(fs, sf, reader, tables, client, db, descs, issues, spells, by_name):
+    """Class spells whose scaling only their tooltip formula states, as Life Tap's Spirit: no
+    effect has a coefficient, so the database leaves them out. Kept where a printed number scales
+    with a stat no effect would give."""
+    members, _ = fs.class_spells(tables, client)
+    listed = {int(sid) for sid in db["spells"]}
+    ranks = collections.defaultdict(list)
+    for (cls, sid) in members:
+        if sid in listed or not client.has(sid) or client.info(sid)["passive"]:
+            continue
+        if "$SPI" not in client.desc.get(sid, ""):
+            continue
+        ranks[(cls, client.names.get(sid, str(sid)))].append(sid)
+
+    def rank_number(sid):
+        found = re.search(r"(\d+)", client.rank.get(sid) or "")
+        return int(found.group(1)) if found else 0
+
+    for (cls, ability), ids in sorted(ranks.items()):
+        ids = sorted(set(ids), key=lambda sid: (rank_number(sid), sid))
+        for sid in ids:
+            info = client.info(sid)
+            record = dict(id=sid, name=ability, ability=ability, rank=client.rank.get(sid) or None,
+                          school=fs.SCHOOLS.get(info["school"]), levels=info["levels"])
+            try:
+                entry = build_spell(sf, fs, reader, record, descs, issues)
+            except sf.FormulaError as error:
+                issues["formula-only spell not read"].append(f"{cls} {ability} {sid}: {error}")
+                continue
+            if entry and any(p.get("spi") for p in entry["parts"]):
+                entry["class"] = cls
+                spells[sid] = entry
+        if any(spells.get(sid, {}).get("parts") for sid in ids):
+            by_name[ability] = ids
+
+
 # ------------------------------------------------------------------------------------------ output
 
 def lua_value(value):
@@ -466,7 +509,7 @@ def lua_value(value):
     raise TypeError(value)
 
 
-PART_ORDER = ["kind", "slot", "n", "pct", "flat", "normalized", "sp", "heal", "ap", "rap", "school", "add", "ticks", "every", "perTick", "hits",
+PART_ORDER = ["kind", "slot", "n", "pct", "flat", "normalized", "sp", "heal", "ap", "rap", "spi", "school", "add", "ticks", "every", "perTick", "hits",
               "alt", "label", "hidden", "spell", "base", "perLevel", "baseLevel", "maxLevel", "variance", "est"]
 
 
@@ -524,7 +567,7 @@ def render_lua(build, spells, talent_nodes, by_name):
 def render_report(build, spells, issues, failures):
     def coefficient_text(part):
         out = []
-        for field in ("sp", "heal", "ap", "rap"):
+        for field in FIELDS:
             if field in part:
                 value = part[field]
                 out.append(f"{field} {value if not isinstance(value, tuple) else 'by ' + str(value[0]) + ' ' + str(value[1])}")
@@ -593,6 +636,7 @@ def main():
             # Every rank, so a rank's number still finds its ID.
             if any(spells.get(sid, {}).get("parts") for sid in ids):
                 by_name[ability] = list(ids)
+    formula_only(fs, sf, reader, tables, client, db, descs, issues, spells, by_name)
     for warning in sorted(reader.warnings):
         issues["client quirk"].append(warning)
 
