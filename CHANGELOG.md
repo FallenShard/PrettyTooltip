@@ -1,3 +1,22 @@
+# PrettyTooltip 1.5.4
+
+## Tooltips
+
+- **Restyle** is now the first option on the Tooltips page and on each tooltip type's page, above **Appearance**, instead of under **Behavior**.
+- New option **Tooltips > Behavior > Mouse Anchor Direction** picks the side of the cursor that tooltips following it grow toward: top left, top right, bottom left, or bottom right. A tooltip that would clip against the screen is reflowed in the opposite direction. Top right by default, as before. ([#67](https://github.com/FallenShard/PrettyTooltip/issues/67))
+
+## Items
+
+- New option **Tooltips > Items > Item Details > Armor Texture** shows cloth, leather, mail, or plate over the panel's background, in soft patches, for items of that armor type. On by default.
+
+## Units
+
+- New option **Tooltips > Units > Unit Details > Elite Background Art** can be turned off to drop the dragon from elite, rare, and boss NPC panels. ([#68](https://github.com/FallenShard/PrettyTooltip/issues/68))
+
+## Quests
+
+- New option **Tooltips > Quests > Quest Details > Dark Parchment** shows quest tooltips, Quest Items, and items that begin a quest on DialogueUI's dark paper with light text. It is also under **Tooltips > Items > Item Details**, and shows while **Quest Parchment** is on.
+
 # PrettyTooltip 1.5.3
 
 ## Tooltips
