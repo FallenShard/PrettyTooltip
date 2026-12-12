@@ -347,6 +347,9 @@ L["The item's rarity, as Epic, after its type and slot under its name."] =
     "아이템의 희귀도(예: 영웅)를 이름 아래 종류와 부위 뒤에 표시합니다."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
     "켜짐: 초상화 아래의 배지에 레벨을 표시합니다.\n\n꺼짐: 정보 행에 레벨이 표시됩니다."
+L["Elite Background Art"] = "정예 배경 그림"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "켜기: 정예, 희귀, 우두머리 NPC의 패널 오른쪽 위에 게임의 대상 프레임 용 문양을 표시합니다.\n\n끄기: 용 문양이 없습니다. 배지에는 여전히 정예, 희귀, 우두머리가 표시됩니다."
 L["Stat Markers"] = "능력치 표시 기호"
 L["The small diamond before each stat; enchants use a green one."] = "각 능력치 앞에 작은 마름모를 표시합니다. 마법부여에는 녹색을 사용합니다."
 L["Stat Colors"] = "능력치 색상"

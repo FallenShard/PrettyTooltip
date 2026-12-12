@@ -345,6 +345,9 @@ L["You've collected this appearance, but not from this item"] = "你已收藏过
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "在名称下方的类型和部位之后显示物品稀有度，如“史诗”。"
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] = "开启：在头像下方的徽标中显示等级。\n\n关闭：等级仍显示在信息行中。"
+L["Elite Background Art"] = "精英背景图案"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "开启：精英、稀有和首领NPC的面板右上角显示游戏目标框体中的龙纹。\n\n关闭：不显示龙纹；徽标仍会标明精英、稀有或首领。"
 L["Stat Markers"] = "属性标记"
 L["The small diamond before each stat; enchants use a green one."] = "每项属性前的小菱形，附魔使用绿色标记。"
 L["Stat Colors"] = "属性颜色"

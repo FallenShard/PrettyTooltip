@@ -669,7 +669,7 @@ local function renderUnit(panel, tooltip, model)
     local art
     if model.isPlayer then
         art = FACTION_ART[model.faction]
-    else
+    elseif ns.option("unitDragon") then
         art = dragonArt(model.classification, ns.Game)
     end
     if art then showWatermark(panel, art) end

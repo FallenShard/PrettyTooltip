@@ -365,6 +365,9 @@ L["The item's rarity, as Epic, after its type and slot under its name."] =
     "La rareza del objeto, como Épico, tras su tipo y ranura bajo el nombre."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
     "Activado: El nivel en una placa bajo el retrato.\n\nDesactivado: El nivel queda en la línea de información."
+L["Elite Background Art"] = "Arte de fondo de élite"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "Activado: Los PNJ de élite, raros y jefes muestran el dragón del marco de objetivo del juego en la esquina superior derecha de su panel.\n\nDesactivado: Sin dragón; sus insignias siguen indicando élite, raro o jefe."
 L["Stat Markers"] = "Marcadores de estadísticas"
 L["The small diamond before each stat; enchants use a green one."] =
     "El pequeño rombo delante de cada estadística; los encantamientos usan uno verde."

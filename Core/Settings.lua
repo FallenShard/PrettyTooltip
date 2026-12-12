@@ -65,6 +65,8 @@ local DEFAULTS = {
     swapDamage = false,
     itemLevelBadge = true,
     unitLevelBadge = true,
+    -- The target frame's dragon on elite, rare, and boss NPC panels.
+    unitDragon = true,
     -- A guild's realm beside its name, when it is another realm's.
     unitRealm = true,
     -- A player's guild rank before the guild: "Member of <Guild>".

@@ -344,6 +344,9 @@ L["You've collected this appearance, but not from this item"] = "У вас ес�
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "Редкость предмета, например «Эпический», после его типа и ячейки под названием."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] = "Включено: Уровень на плашке под портретом.\n\nВыключено: Уровень остается в строке сведений."
+L["Elite Background Art"] = "Фоновый рисунок элиты"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "Вкл.: у элитных, редких NPC и боссов в правом верхнем углу панели виден дракон из рамки цели игры.\n\nВыкл.: без дракона; значки по-прежнему отмечают их как элитных, редких или боссов."
 L["Stat Markers"] = "Маркеры характеристик"
 L["The small diamond before each stat; enchants use a green one."] = "Маленький ромб перед каждой характеристикой; у чар он зеленый."
 L["Stat Colors"] = "Цвета характеристик"
