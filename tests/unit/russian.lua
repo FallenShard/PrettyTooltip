@@ -178,4 +178,19 @@ return function(test)
     test.check("ruRU: and the shrunk value fits its cell", ns.ui.measureStyled(panel, "Мгновенное действие",
         { size = sizes["Мгновенное действие"], font = ns.ui.styleOf("spellValues").font })
         <= (panel.width - 2 * ns.ui.pad()) / 4 - 4, true)
+
+    -- FRIZQT___CYR.TTF has no "·" and draws a box; "∙" is drawn in its place.
+    local function subtitle(font)
+        ns.setOption("bodyFont", font)
+        local item = ns.ui.itemModel({ name = "Кольчужный шлем", quality = 2, slot = "Кольчуга \194\183 Голова" })
+        panel = ns.ui.renderPreview(CreateFrame("Frame", nil, UIParent), item, ITEM)
+        for _, region in ipairs(panel.pool) do
+            local text = region:IsShown() and ns.util.plainText(region:GetText() or "")
+            if text and text:find("Голова", 1, true) then return text, item.slot end
+        end
+    end
+    test.check("ruRU: the Cyrillic Friz Quadrata draws its own dot", { subtitle("Friz Quadrata") },
+        { "Кольчуга \226\136\153 Голова", "Кольчуга \194\183 Голова" })
+    test.check("ruRU: a face with the dot keeps it", subtitle("Arial Narrow"), "Кольчуга \194\183 Голова")
+    ns.setOption("bodyFont", nil)
 end

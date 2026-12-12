@@ -484,7 +484,7 @@ local function textAt(panel, content, x, y, width, size, color, fontPath, align,
         font:SetTextColor(r, g, b)
         font.prettyTooltipR, font.prettyTooltipG, font.prettyTooltipB = r, g, b
     end
-    font:SetText(content)
+    font:SetText(util.drawnDots(font, content))
     font:Show()
     return math.max(size + 2, font:GetStringHeight() or 0)
 end
@@ -595,7 +595,7 @@ local function hiddenBlockAt(panel, content, x, y, width, font, color)
 end
 
 local function textWidth(font, text)
-    font:SetText(text)
+    font:SetText(util.drawnDots(font, text))
     return (font.GetUnboundedStringWidth and font:GetUnboundedStringWidth() or font:GetStringWidth()) or 0
 end
 

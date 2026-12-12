@@ -70,6 +70,18 @@ function util.isSecret(value)
 end
 local isSecret = util.isSecret
 
+-- The client's Cyrillic Friz Quadrata (FRIZQT___CYR.TTF) has no "·" (U+00B7)
+-- and draws a box for it; its "∙" (U+2219) looks the same. The Latin faces
+-- have no "∙", so text keeps "·" for parsing and swaps it only when drawn.
+local noMiddleDot = {}
+function util.drawnDots(font, text)
+    if isSecret(text) or type(text) ~= "string" or not text:find("\194\183", 1, true) then return text end
+    local path = font:GetFont()
+    if type(path) ~= "string" then return text end
+    if noMiddleDot[path] == nil then noMiddleDot[path] = path:upper():find("FRIZQT___CYR", 1, true) ~= nil end
+    return noMiddleDot[path] and (text:gsub("\194\183", "\226\136\153")) or text
+end
+
 -- A function's results as a table, with their count in n, nils included.
 function util.pack(...)
     return { n = select("#", ...), ... }
