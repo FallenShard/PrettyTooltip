@@ -34,14 +34,26 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_ci.py
           python tests/run.py --strict
+      # Must match the packager's own check: it skips a branch push of a
+      # tagged commit ("Found future tag"), which the tag's Release run
+      # packages and checks instead.
+      - name: Skip packaging a commit its tag will package
+        id: tagged
+        run: |
+          if [[ $GITHUB_EVENT_NAME == push && $GITHUB_REF == refs/heads/* && -n $(git tag --points-at HEAD) ]]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build package without publishing
+        if: steps.tagged.outputs.skip != 'true'
         uses: BigWigsMods/packager@v2
         with:
           args: -d
           pandoc: "false"
       - name: Check packaged files and localized startup
+        if: steps.tagged.outputs.skip != 'true'
         run: python tests/check_package.py
       - name: Save checked package
+        if: steps.tagged.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: PrettyTooltip-package
