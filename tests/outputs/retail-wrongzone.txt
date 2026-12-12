@@ -174,6 +174,7 @@ text at 41,416 w=283 size=13 rgb=0.48,0.88,0.48 "Shift into a slightly different
 texture at 19,529 305x1 rgb=0.5,0.5,0.54,0.45 WHITE8X8
 text at 19,538 w=305 size=11 rgb=0.6,0.6,0.63 "Item ID: 172328"
 text at 19,562 w=293 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6670 / 70|r"
+texture at 0,0 0x0 rgb=1,1,1,0.5 armor-mail
 
 == comparison 1 model
 armor:
@@ -446,3 +447,4 @@ text at 19,412 w=291 size=11 rgb=0.6,0.6,0.63 "|cff00ff00+1|r |TInterface\\ItemS
 text at 19,427 w=291 size=11 rgb=0.6,0.6,0.63 "Item ID: 268216"
 text at 231,451 w=79 size=11 rgb=0.88,0.78,0.6 "30|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 28|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 82|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
 text at 19,451 w=200 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6655 / 55|r"
+texture at 0,0 0x0 rgb=1,1,1,0.5 armor-mail

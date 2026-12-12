@@ -291,3 +291,4 @@ text at 343,629 w=46 size=11 rgb=0.85,0.7,0 "|cff66bbffTotal: |cffffffff1|r|r"
 text at 19,644 w=370 size=11 rgb=0.6,0.6,0.63 "Item ID: 271481"
 text at 310,668 w=79 size=11 rgb=0.88,0.78,0.6 "43|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 11|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 37|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
 text at 19,668 w=279 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC66100 / 100|r"
+texture at 0,0 0x0 rgb=1,1,1,0.5 armor-mail

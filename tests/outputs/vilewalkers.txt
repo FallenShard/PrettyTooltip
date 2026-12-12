@@ -148,3 +148,4 @@ text at 19,278 w=226 size=11 rgb=0.85,0.7,0 "|c0042b1fePress F6 to submit an iss
 text at 19,293 w=226 size=11 rgb=0.6,0.6,0.63 "Item ID: 271211"
 text at 199,317 w=46 size=11 rgb=0.88,0.78,0.6 "9|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 70|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
 text at 19,317 w=168 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC6650 / 50|r"
+texture at 0,0 0x0 rgb=1,1,1,0.5 armor-mail

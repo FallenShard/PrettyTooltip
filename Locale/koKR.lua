@@ -356,6 +356,11 @@ L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat
 L["Armor Colors"] = "방어구 색상"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "켜짐: 아이템 이름 아래의 천, 가죽, 사슬, 판금을 각각 해당 색상으로 표시합니다. 착용할 수 없는 종류는 빨간색으로 남습니다.\n\n꺼짐: 품질 색상을 사용합니다."
+L["Armor Texture"] = "방어구 질감"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
+    "켜기: 천, 가죽, 사슬, 판금 아이템의 패널 배경 위에 그 재질이 부드러운 얼룩으로 표시됩니다.\n\n끄기: 무늬 없는 배경입니다."
+L["Armor Texture Opacity"] = "방어구 질감 불투명도"
+L["How strongly the material shows over the background."] = "배경 위에 재질이 얼마나 강하게 보이는지 정합니다."
 L["Abbreviated Equip Effects"] = "착용 효과 줄여 표시"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "블리자드 레이아웃이나 꾸미지 않는 아이템처럼 게임의 아이템 툴팁이 보일 때, 착용 효과를 치명타 확률 +1%처럼 줄여 표시합니다. 게임 색상을 유지하되 주문력과 적중 시 발동 효과에는 능력치 색상을 씁니다. 기본 툴팁 보조키를 누르면 전체 문구를 표시합니다."

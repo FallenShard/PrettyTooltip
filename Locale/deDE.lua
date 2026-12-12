@@ -378,6 +378,12 @@ L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat
 L["Armor Colors"] = "Rüstungsfarben"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "Ein: Stoff, Leder, Kette und Platte unter dem Namen des Gegenstands, jeweils in ihrer Farbe. Eine Art, die Ihr nicht tragen könnt, bleibt rot.\n\nAus: Sie haben die Qualitätsfarbe."
+L["Armor Texture"] = "Rüstungstextur"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
+    "Ein: Gegenstände aus Stoff, Leder, Kette und Platte zeigen ihr Material in weichen Flecken über dem Hintergrund des Panels.\n\nAus: Ein schlichter Hintergrund."
+L["Armor Texture Opacity"] = "Deckkraft der Rüstungstextur"
+L["How strongly the material shows over the background."] =
+    "Wie stark das Material über dem Hintergrund erscheint."
 L["Abbreviated Equip Effects"] = "Gekürzte Anlegen-Effekte"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Wo der Gegenstands-Tooltip des Spiels erscheint, im Blizzard-Layout oder bei nicht neu gestalteten Gegenständen, werden seine Anlegen-Effekte gekürzt, etwa zu +1% Kritische Trefferchance, und die Farben des Spiels bleiben, außer bei Zaubermacht und Trefferchance-Effekten in ihren Wertefarben. Haltet die Zusatztaste für den Standard-Tooltip für den vollen Wortlaut."

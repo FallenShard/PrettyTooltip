@@ -1996,6 +1996,16 @@ row("Armor Colors", switchedSwatches("armorColors", ns.Palette.ARMOR, "armorColo
     checkbox("Armor Colors", "armorColors", "On: Cloth, leather, mail, and plate under the item's name, each in its "
         .. "color. A type you cannot wear stays red.\n\nOff: They take the quality color.")),
     ownSetting("item", switchSetting("armorColors", colorGroupSetting(ns.Palette.ARMOR, "armorColor"))), itemsPage)
+toggles({ { "Armor Texture", "armorTexture", "On: Cloth, leather, mail, and plate items show their material "
+    .. "over the panel's background, in soft patches.\n\nOff: A plain background." } }, itemsPage)
+ownSetting("item", optionSetting("armorTexture"))
+row("Armor Texture Opacity", slider(FIELD_WIDTH, function()
+    return math.floor(ns.option("armorTextureAlpha") * 100 + .5)
+end, function(value)
+    ns.setOption("armorTextureAlpha", value ~= 50 and value / 100 or nil)
+end, 0, 100, "%"), ownSetting("item", optionSetting("armorTextureAlpha")), function()
+    return itemsPage() and ns.option("armorTexture")
+end, "How strongly the material shows over the background.")
 row("Class Colors", colorSwatches(ns.Palette.CLASSES, "classColor", ns.Palette.classColor, function()
     if ns.Palette.addonClassColors() then
         return L["Your class colors addon sets these; the colors chosen here apply without it."]

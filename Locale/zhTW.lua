@@ -356,6 +356,11 @@ L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat
 L["Armor Colors"] = "護甲顏色"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "開啟：物品名稱下方的布甲、皮甲、鎖甲和鎧甲各使用其顏色。無法穿戴的類型仍顯示為紅色。\n\n關閉：使用品質顏色。"
+L["Armor Texture"] = "護甲紋理"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
+    "開啟：布甲、皮甲、鎖甲和鎧甲物品在面板背景上以柔和的斑塊顯示其材質。\n\n關閉：純色背景。"
+L["Armor Texture Opacity"] = "護甲紋理不透明度"
+L["How strongly the material shows over the background."] = "材質在背景上顯示的強度。"
 L["Abbreviated Equip Effects"] = "簡化裝備效果"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "在顯示遊戲物品浮動提示時（暴雪版面或未重繪的物品），將裝備效果縮短為+1%致命一擊機率等簡短文字。保留遊戲顏色，法術能量和擊中時觸發的效果則使用屬性顏色。按住原版提示輔助鍵可查看完整文字。"

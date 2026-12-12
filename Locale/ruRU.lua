@@ -351,6 +351,11 @@ L["Primary Stat Colors"] = "Цвета основных характеристи
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] = "Включено: Каждый тип характеристик использует свой цвет, а также цвета школ.\n\nВыключено: Все характеристики желтовато-белые."
 L["Armor Colors"] = "Цвета брони"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] = "Включено: Ткань, кожа, кольчуга и латы под названием предмета, каждый своим цветом. Тип, который вы не можете носить, остаётся красным.\n\nВыключено: Они имеют цвет качества."
+L["Armor Texture"] = "Текстура брони"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
+    "Вкл.: у предметов из ткани, кожи, кольчуги и лат поверх фона панели виден их материал, мягкими пятнами.\n\nВыкл.: однотонный фон."
+L["Armor Texture Opacity"] = "Непрозрачность текстуры брони"
+L["How strongly the material shows over the background."] = "Насколько сильно материал виден поверх фона."
 L["Abbreviated Equip Effects"] = "Краткие эффекты «Если на персонаже»"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Там, где показывается игровая подсказка предмета, в макете Blizzard или для предметов без оформления, эффекты «Если на персонаже» сокращаются, например до +1% к вероятности критического удара, а игровые цвета сохраняются, кроме силы заклинаний и эффектов при попадании, которые окрашены в цвета характеристик. Удерживайте клавишу игровой подсказки, чтобы увидеть полный текст."

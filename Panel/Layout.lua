@@ -814,6 +814,7 @@ local function drawChrome(panel, tooltip, style)
     panel.badgeFill:SetPoint("BOTTOMRIGHT", panel.badge, "BOTTOMRIGHT", -px, px)
     -- Panels are shared across tooltip types; the one that wants a watermark shows it.
     if panel.watermark then panel.watermark:Hide() end
+    if panel.material then panel.material:Hide() end
     local color = style.color
     panel:SetFrameLevel(tooltip:GetFrameLevel() + 5)
     local tinted = style.tint and ns.option("qualityTint", style.tooltipType)
@@ -963,6 +964,44 @@ local function pinPanel(panel, left, top)
     return true
 end
 
+-- Armor materials by item armor type: the texels of each tile, as the addon draws a texel per unit.
+local MATERIAL_TILE = { Cloth = 512, Leather = 256, Mail = 256, Plate = 512 }
+-- Units the noise mask's tile spans, for patches broader than its texels.
+local NOISE_TILE = 512
+-- Must match EDGE_MARGIN in art/make_armor.py.
+local EDGE_MARGIN = 24
+
+-- The armor material tiled over the panel under two masks: tiled noise
+-- patches and a 9-sliced edge fade.
+local function drawMaterial(panel, armorClass)
+    local tile = armorClass and MATERIAL_TILE[armorClass]
+    local width, height = util.number(panel:GetWidth()), util.number(panel:GetHeight())
+    if not (tile and width and height) then return end
+    local material = panel.material
+    if not material then
+        material = panel:CreateTexture(nil, "BORDER", nil, -8)
+        material:SetAllPoints(panel)
+        local noise = panel:CreateMaskTexture()
+        noise:SetTexture(ART .. "armor-noise", "REPEAT", "REPEAT")
+        noise:SetAllPoints(panel)
+        local edge = panel:CreateMaskTexture()
+        edge:SetTexture(ART .. "armor-edge", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+        if edge.SetTextureSliceMargins then
+            edge:SetTextureSliceMargins(EDGE_MARGIN, EDGE_MARGIN, EDGE_MARGIN, EDGE_MARGIN)
+            edge:SetTextureSliceMode(0)
+        end
+        edge:SetAllPoints(panel)
+        material:AddMaskTexture(noise)
+        material:AddMaskTexture(edge)
+        panel.material, panel.materialNoise = material, noise
+    end
+    material:SetTexture(ART .. "armor-" .. armorClass:lower(), "REPEAT", "REPEAT")
+    material:SetTexCoord(0, width / tile, 0, height / tile)
+    material:SetVertexColor(1, 1, 1, ns.option("armorTextureAlpha"))
+    panel.materialNoise:SetTexCoord(0, width / NOISE_TILE, 0, height / NOISE_TILE)
+    material:Show()
+end
+
 local function finishPanel(panel, tooltip, y)
     panel:SetHeight(snap(panel, y + pad(panel) - 2))
     alignPanel(panel, tooltip)
@@ -1053,6 +1092,7 @@ ns.ui = {
     drawChrome = drawChrome,
     clampInsets = clampInsets,
     finishPanel = finishPanel,
+    drawMaterial = drawMaterial,
     caption = caption,
     pad = pad,
     pixel = pixel,

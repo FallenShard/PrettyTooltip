@@ -376,6 +376,12 @@ L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat
 L["Armor Colors"] = "Couleurs d'armure"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "Activé : Tissu, cuir, mailles et plaques sous le nom de l'objet, chacun dans sa couleur. Un type que vous ne pouvez pas porter reste rouge.\n\nDésactivé : Ils prennent la couleur de qualité."
+L["Armor Texture"] = "Texture d'armure"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches.\n\nOff: A plain background."] =
+    "Activé : Les objets en tissu, cuir, mailles et plaques affichent leur matière sur le fond du panneau, par taches douces.\n\nDésactivé : Un fond uni."
+L["Armor Texture Opacity"] = "Opacité de la texture d'armure"
+L["How strongly the material shows over the background."] =
+    "L'intensité avec laquelle la matière apparaît sur le fond."
 L["Abbreviated Equip Effects"] = "Effets Équipé abrégés"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Là où l'infobulle d'objet du jeu s'affiche, dans la mise en page Blizzard ou pour les objets non restylés, ses effets Équipé sont raccourcis, comme +1% Chances de coup critique, et les couleurs du jeu gardées, sauf la puissance des sorts et les effets Chances quand vous touchez, dans leurs couleurs de caractéristique. Maintenez la touche pour l'infobulle du jeu pour le libellé complet."

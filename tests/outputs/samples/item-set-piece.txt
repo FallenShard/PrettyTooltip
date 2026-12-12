@@ -162,3 +162,4 @@ text at 19,485 w=289 size=11 rgb=0.17,0.51,0.77 "Dropped by: Kel'Thuzad"
 text at 141,509 w=167 size=11 rgb=1,0.34,0.28 "Requires Argent Dawn - Revered"
 text at 19,509 w=110 size=11 rgb=0.82,0.78,0.71 "Durability |cff73CC66165 / 165|r"
 text at 229,526 w=79 size=11 rgb=0.88,0.78,0.6 "12|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 37|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 67|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
+texture at 0,0 0x0 rgb=1,1,1,0.5 armor-plate

@@ -49,6 +49,9 @@ local DEFAULTS = {
     statColors = true,
     -- Cloth, leather, mail, and plate in their own colors in the item's subtitle.
     armorColors = false,
+    -- The armor type's material over item panels, and its opacity.
+    armorTexture = true,
+    armorTextureAlpha = .5,
     -- The item's rarity, "Epic", last in its subtitle.
     itemRarity = false,
     -- Whether the item's appearance is collected, in the footer. Off, only the
