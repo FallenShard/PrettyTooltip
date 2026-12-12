@@ -94,6 +94,18 @@ local function ownerOf(tooltip)
     end
 end
 
+-- A tooltip anchored to the cursor is moved by the engine every frame, past
+-- every hook, so a snapshot of its points goes stale at once. Its panel hangs
+-- from it instead, by the edge at the cursor. Plain ANCHOR_CURSOR centres the
+-- tooltip above the cursor.
+local CURSOR_POINTS = { ANCHOR_CURSOR = "BOTTOM", ANCHOR_CURSOR_LEFT = "BOTTOMRIGHT",
+    ANCHOR_CURSOR_RIGHT = "BOTTOMLEFT" }
+
+function placement.cursorPoint(tooltip)
+    local anchorType = util.call(tooltip.GetAnchorType, tooltip)
+    return anchorType ~= nil and CURSOR_POINTS[anchorType] or nil
+end
+
 function placement.owns(tooltip)
     local panel = ui.panels[tooltip]
     return panel ~= nil and not panel.nativeOnly and not panel.parked
@@ -122,11 +134,17 @@ local function sourceRect(state, panel, parentScale)
     if not (panelScale and nativeScale and width and height and width > 0 and height > 0) then return end
     width, height = width * panelScale, height * panelScale
     local left, top
+    local cursor = placement.cursorPoint(tooltip)
     if state.drag then
         left, top = dragPosition(state)
         if not left then return end
     elseif state.manual then
         left, top = state.manual.left * parentScale, state.manual.top * parentScale
+    elseif cursor then
+        local x, y, w, h = rect(tooltip)
+        if not x then return end
+        local fx, fy = fractions(cursor)
+        left, top = x + fx * (w - width), y - (1 - fy) * (h - height)
     elseif points and #points > 0 then
         local horizontal, vertical = points[1], points[1]
         for _, point in ipairs(points) do
@@ -189,12 +207,15 @@ local function anchorMain(state, panel, plan, main, parentScale)
     if not (panelScale and nativeScale) then return false end
     local points = {}
     local screenWidth, screenHeight = UIParent:GetWidth(), UIParent:GetHeight()
+    local cursor = placement.cursorPoint(state.tooltip)
     if state.drag then
         points = state.drag.points
     elseif state.manual or main.width > screenWidth or main.height > screenHeight then
         local position = state.manual or plan.main
         points[1] = { "TOPLEFT", UIParent, "BOTTOMLEFT", position.left * parentScale / panelScale,
             position.top * parentScale / panelScale }
+    elseif cursor then
+        points[1] = { cursor, state.tooltip, cursor, 0, 0 }
     elseif state.points and #state.points > 0 then
         -- Replay the source's constraints at Pretty's scale. A TOP/RIGHT pair
         -- constrains separate axes; do not turn two corners into a stretched view.

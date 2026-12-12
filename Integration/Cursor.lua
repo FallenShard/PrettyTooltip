@@ -166,6 +166,12 @@ function ns.Cursor.register()
     local function parked()
         return ns.Native ~= nil and (ns.Native.isParked(GameTooltip) or ns.Native.isStowed(GameTooltip))
     end
+    -- Another addon (Forever Mouse Tooltip, MouseTip) or the game's own world
+    -- cursor setting can anchor the tooltip to the cursor; the engine then
+    -- moves it every frame, and following too would fight it.
+    local function cursorAnchored()
+        return ns.Placement ~= nil and ns.Placement.cursorPoint(GameTooltip) ~= nil
+    end
     local function restoreAnchor(keepPanel)
         follower:Hide()
         forgetPlacement()
@@ -202,6 +208,7 @@ function ns.Cursor.register()
             and defaultAnchored and cursorKey and ns.option(cursorKey)
             and not (ns.option("cursorDisableInCombat") and InCombatLockdown())
             and not (onUnitFrame and cursorKey == "cursorUnits" and ns.option("unitFramesDefaultPosition", "unit"))
+            and not cursorAnchored()
         if follows then
             if not follower:IsShown() and not originalPoints then
                 originalPoints = util.framePoints(GameTooltip)
