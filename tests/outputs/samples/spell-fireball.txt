@@ -29,7 +29,7 @@ rank: "Rank 1"
 requirements: {}
 spellPower: 10
 == sample render
-panel 308 x 268
+panel 308 x 283
 texture at -16,-16 0x0 rgb=1,0.43,0.11,0.385 glow
 texture TOPLEFT Center TOPLEFT 0,0 0x0 rgb=1,1,1,1 color
 texture at 4,4 0x67 rgb=1,1,1,1 WHITE8X8
@@ -68,5 +68,7 @@ text at 19,206 w=190 size=11 rgb=0.82,0.78,0.71 "Spell Power Coefficient over ti
 text at 221,206 w=68 size=11 rgb=0.82,0.78,0.71 "|cffFF99600.0%|r |cff999185·|r 2 + |cffFF99600|r"
 text at 19,221 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Second"
 text at 265,221 w=24 size=11 rgb=0.82,0.78,0.71 "14.2"
-text at 19,236 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Mana"
-text at 265,236 w=24 size=11 rgb=0.82,0.78,0.71 "0.75"
+text at 19,236 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Cast Time"
+text at 265,236 w=24 size=11 rgb=0.82,0.78,0.71 "15.0"
+text at 19,251 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Mana"
+text at 265,251 w=24 size=11 rgb=0.82,0.78,0.71 "0.75"

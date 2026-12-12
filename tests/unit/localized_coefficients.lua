@@ -153,14 +153,15 @@ return function(test)
         check(1042, util.fill(SPELL_DURATION_SEC, number("2.5")), 275, { row("71.4", range(211, 265), 214) },
             { number("180.8"), number("1.64") }, { false }, true)
         check(145, util.fill(SPELL_DURATION_SEC, number("2.5")), 65,
-            { row("71.4", range(45, 62), 21), row("0.0", "6", 0) }, { number("30.8"), number("1.24") }, { false, true })
+            { row("71.4", range(45, 62), 21), row("0.0", "6", 0) }, { number("30.8"), number("32.2"), number("1.24") },
+            { false, true })
         check(837, util.fill(SPELL_DURATION_SEC, number("1.7")), 35, { row("59.7", range(45, 51), 17) },
             { number("38.2"), number("1.86") }, { false })
         check(139, SPELL_CAST_TIME_INSTANT, 100, { row("100.0", "100", 300) },
-            { number("26.7"), number("4.00") }, { true }, true)
+            { number("26.7"), number("266.7"), number("4.00") }, { true }, true)
         check(8936, util.fill(SPELL_DURATION_SEC, "2"), 100,
             { row("28.6", range(215, 265), 85), row("49.7", "201", 149) },
-            { number("179.2"), number("6.75") }, { false, true }, true)
+            { number("179.2"), number("337.5"), number("6.75") }, { false, true }, true)
         check(5143, SPELL_CAST_CHANNELED, 1055, { row("28.6", "222", 8, true) },
             { number("230.0"), number("1.09") }, { true })
         check(740, SPELL_CAST_CHANNELED, 1000, { row("6.7", "1405", 20, true) },

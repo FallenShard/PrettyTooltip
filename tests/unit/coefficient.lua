@@ -72,13 +72,17 @@ return function(test)
     test.check("damage over time counts over its duration, and in full per mana", rates("Fireball", "2.5 sec",
         { "65", "Mana" },
         "Hurls a fiery ball that causes 66 to 83 Fire damage and an additional 6 Fire damage over 6 sec.", 145),
-        "Damage per Second | 30.8\nDamage per Mana | 1.24")
+        "Damage per Second | 30.8\nDamage per Cast Time | 32.2\nDamage per Mana | 1.24")
     test.check("an instant over time counts its duration, not the global cooldown", rates("Shadow Word: Pain",
         "Instant", { "25", "Mana" }, "A word of darkness that causes 30 Shadow damage over 18 sec."),
-        "Damage per Second | 1.7\nDamage per Mana | 1.20")
+        "Damage per Second | 1.7\nDamage per Cast Time | 20.0\nDamage per Mana | 1.20")
+    -- Issue #71: rank 3's 108 over 18 sec is 6 per second, but 72 per second of the global cooldown.
+    test.check("over time, the whole amount counts per second of the cast", rates("Shadow Word: Pain", "Instant",
+        nil, "A word of darkness that causes 108 Shadow damage over 18 sec."),
+        "Damage per Second | 6.0\nDamage per Cast Time | 72.0")
     test.check("a heal at once and over time adds both rates", rates("Regrowth", "2 sec", { "100", "Mana" },
         "Heals a friendly target for 89 to 103 and another 91 over 21 sec."),
-        "Healing per Second | 52.3\nHealing per Mana | 1.87")
+        "Healing per Second | 52.3\nHealing per Cast Time | 93.5\nHealing per Mana | 1.87")
     test.check("a channel counts its duration and every tick", rates("Arcane Missiles", "Channeled",
         { "1,055", "Mana" }, "Launches Arcane Missiles at the enemy, causing 230 Arcane damage each second for 5 sec."),
         "Damage per Second | 230.0\nDamage per Mana | 1.09")

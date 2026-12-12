@@ -41,7 +41,7 @@ return function(test)
         "Healing per Second | 6,000.0\nHealing per Mana | 4.50")
     test.check("damage over time over its duration", rates("Instant", { "300", "Mana" },
         "A word of darkness that causes 4,800 Shadow damage over 16 sec."),
-        "Damage per Second | 300.0\nDamage per Mana | 16.00")
+        "Damage per Second | 300.0\nDamage per Cast Time | 4,000.0\nDamage per Mana | 16.00")
     -- Retail's share of base mana, as the game works it out for the player.
     game.spellManaCost = function(spellID) return spellID == 133 and 1000 or nil end
     local found = ns.SpellAmounts.rateRowsOf({ spellID = 133, cast = { "2.25 sec", "Cast" },
