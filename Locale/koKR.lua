@@ -283,6 +283,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "켜짐: 전투 중에는 유닛, 물체, 아이템, 주문, 강화 효과를 포함한 어떤 툴팁도 표시하지 않습니다. 전투가 끝나면 다시 표시합니다.\n\n꺼짐: 툴팁을 평소처럼 표시합니다."
 L["Mouse Anchor X"] = "마우스 기준점 X"
 L["Mouse Anchor Y"] = "마우스 기준점 Y"
+L["Mouse Anchor Direction"] = "마우스 기준점 방향"
+L["Top Left"] = "왼쪽 위"
+L["Top Right"] = "오른쪽 위"
+L["Bottom Left"] = "왼쪽 아래"
+L["Bottom Right"] = "오른쪽 아래"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "커서를 따라가는 툴팁이 커서의 어느 쪽으로 펼쳐질지 정합니다. 화면 밖으로 벗어나는 툴팁은 공간이 있는 반대쪽(왼쪽이나 오른쪽, 위나 아래)으로 뒤집힙니다."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "커서를 따라가는 툴팁을 화면 픽셀 단위로 옮깁니다. 양수는 오른쪽, 음수는 왼쪽입니다."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =

@@ -282,6 +282,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "开启：战斗中不显示任何鼠标提示，包括单位、物体、物品、法术和增益效果。战斗结束后恢复显示。\n\n关闭：鼠标提示照常显示。"
 L["Mouse Anchor X"] = "鼠标锚点 X"
 L["Mouse Anchor Y"] = "鼠标锚点 Y"
+L["Mouse Anchor Direction"] = "鼠标锚点方向"
+L["Top Left"] = "左上"
+L["Top Right"] = "右上"
+L["Bottom Left"] = "左下"
+L["Bottom Right"] = "右下"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "跟随光标的鼠标提示朝光标哪一侧展开。会超出屏幕的鼠标提示会翻转到另一侧（左右或上下）有空间的地方。"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "以屏幕像素移动跟随光标的鼠标提示：正值向右，负值向左。"
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =

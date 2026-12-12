@@ -284,6 +284,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "Включено: В бою не показываются никакие подсказки: ни для существ, ни для объектов, предметов, заклинаний и эффектов. После боя они снова появляются.\n\nВыключено: Подсказки показываются как обычно."
 L["Mouse Anchor X"] = "Привязка к мыши X"
 L["Mouse Anchor Y"] = "Привязка к мыши Y"
+L["Mouse Anchor Direction"] = "Направление привязки к мыши"
+L["Top Left"] = "Сверху слева"
+L["Top Right"] = "Сверху справа"
+L["Bottom Left"] = "Снизу слева"
+L["Bottom Right"] = "Снизу справа"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "Сторона курсора, в которую растут следующие за ним подсказки. Подсказка, которая вышла бы за край экрана, переходит на другую сторону — влево или вправо, вверх или вниз, — где ей хватает места."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "Сдвигает подсказки, следующие за курсором, в пикселях экрана: вправо при положительных значениях, влево при отрицательных."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =

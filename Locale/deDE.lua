@@ -301,6 +301,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "Ein: Im Kampf erscheinen keine Tooltips: weder für Einheiten, Objekte, Gegenstände, Zauber noch Stärkungszauber. Nach dem Kampf erscheinen sie wieder.\n\nAus: Tooltips erscheinen wie gewohnt."
 L["Mouse Anchor X"] = "Mausanker X"
 L["Mouse Anchor Y"] = "Mausanker Y"
+L["Mouse Anchor Direction"] = "Mausanker-Richtung"
+L["Top Left"] = "Oben links"
+L["Top Right"] = "Oben rechts"
+L["Bottom Left"] = "Unten links"
+L["Bottom Right"] = "Unten rechts"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "Die Seite des Mauszeigers, zu der Tooltips wachsen, die ihm folgen. Ein Tooltip, der über den Bildschirmrand hinausragen würde, wechselt auf die andere Seite, links oder rechts, oben oder unten, wo er Platz hat."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "Verschiebt Tooltips, die dem Mauszeiger folgen, in Bildschirmpixeln: nach rechts bei positiven Werten, nach links bei negativen."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =

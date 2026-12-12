@@ -299,6 +299,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "Activé : Aucune infobulle ne s'affiche en combat : unités, objets, sorts et améliorations compris. Elles reviennent à la fin du combat.\n\nDésactivé : Les infobulles s'affichent normalement."
 L["Mouse Anchor X"] = "Ancrage de la souris X"
 L["Mouse Anchor Y"] = "Ancrage de la souris Y"
+L["Mouse Anchor Direction"] = "Direction de l'ancrage de la souris"
+L["Top Left"] = "En haut à gauche"
+L["Top Right"] = "En haut à droite"
+L["Bottom Left"] = "En bas à gauche"
+L["Bottom Right"] = "En bas à droite"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "Le côté du curseur vers lequel s'étendent les infobulles qui le suivent. Une infobulle qui sortirait de l'écran passe de l'autre côté, à gauche ou à droite, en haut ou en bas, là où elle tient."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "Déplace les infobulles qui suivent le curseur, en pixels d'écran : vers la droite pour les valeurs positives, vers la gauche pour les négatives."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =

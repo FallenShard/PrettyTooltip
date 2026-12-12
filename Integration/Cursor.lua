@@ -48,29 +48,62 @@ local function moveTracker()
     return true
 end
 
+-- Whether the tooltip grows right and up from the cursor: the chosen side, on
+-- each axis, unless it would leave the screen there and the other side has
+-- room. Sizes and offsets are in the tooltip's units; an unknown size keeps
+-- the chosen side.
+local function growth(width, height, offsetX, offsetY, scale)
+    local anchor = ns.cursorAnchor()
+    local right, up = anchor:find("RIGHT") ~= nil, anchor:find("TOP") ~= nil
+    local uiScale = util.number(UIParent:GetEffectiveScale())
+    local screenWidth, screenHeight = util.number(UIParent:GetWidth()), util.number(UIParent:GetHeight())
+    if not (scale and scale > 0 and uiScale and screenWidth and screenHeight and trackedX and trackedY) then
+        return right, up
+    end
+    -- In the cursor's coordinates, which UIParent spans at its effective scale.
+    local function fits(cursor, forward, size, offset, screen)
+        if forward then return cursor + (OFFSET + offset + size) * scale <= screen * uiScale end
+        return cursor + (offset - OFFSET - size) * scale >= 0
+    end
+    if width and not fits(trackedX, right, width, offsetX, screenWidth)
+        and fits(trackedX, not right, width, offsetX, screenWidth) then right = not right end
+    if height and not fits(trackedY, up, height, offsetY, screenHeight)
+        and fits(trackedY, not up, height, offsetY, screenHeight) then up = not up end
+    return right, up
+end
+
 -- The panel hangs from the hidden tooltip's top, and refreshes briefly resize
--- that tooltip; anchoring its top the panel's height above the cursor keeps the
--- panel still. Anchored again only when that height changes. The game's own
--- tooltip is placed by its bottom instead, as its height can be hidden from
--- addons (a secret value) when its text is.
+-- that tooltip; anchoring its top (the panel's height above the cursor when it
+-- grows up) keeps the panel still. Anchored again only when that height
+-- changes. The game's own tooltip is placed by its corner nearest the cursor
+-- instead, as its height can be hidden from addons (a secret value) when its
+-- text is.
 local function place()
     if not util.canModify(GameTooltip) then return false end
     local panel = ns.ui and ns.ui.shownPanel(GameTooltip)
-    local point, height, scale, panelScale = "BOTTOMLEFT", 0, nil, nil
+    local scale = util.number(GameTooltip:GetEffectiveScale())
+    local width, height, panelScale
     if panel then
-        scale = util.number(GameTooltip:GetEffectiveScale())
-        local panelHeight = util.number(panel:GetHeight())
+        local panelWidth, panelHeight = util.number(panel:GetWidth()), util.number(panel:GetHeight())
         panelScale = util.number(panel:GetEffectiveScale())
         if not (scale and scale > 0 and panelHeight and panelScale and panelScale > 0) then return false end
-        point, height = "TOPLEFT", panelHeight * panelScale / scale
+        width, height = panelWidth and panelWidth * panelScale / scale, panelHeight * panelScale / scale
         unclamp()
     else
         reclamp()
+        -- Unknown while hidden; clamping keeps the game's tooltip on screen then.
+        width = util.number((util.call(GameTooltip.GetWidth, GameTooltip)))
+        height = util.number((util.call(GameTooltip.GetHeight, GameTooltip)))
     end
     local offsetX, offsetY = ns.cursorOffset()
     local pixel = ns.ui and ns.ui.pixel and ns.ui.pixel(GameTooltip) or 1
-    local x, y = snap(GameTooltip, OFFSET + offsetX * pixel), snap(GameTooltip, OFFSET + offsetY * pixel + height)
-    if anchoredPoint == point and anchoredHeight and math.abs(height - anchoredHeight) < .01
+    offsetX, offsetY = offsetX * pixel, offsetY * pixel
+    local right, up = growth(width, height, offsetX, offsetY, scale)
+    local held = panel and height or 0
+    local point = ((panel or not up) and "TOP" or "BOTTOM") .. (right and "LEFT" or "RIGHT")
+    local x = snap(GameTooltip, (right and OFFSET or -OFFSET) + offsetX)
+    local y = snap(GameTooltip, (up and OFFSET + held or -OFFSET) + offsetY)
+    if anchoredPoint == point and anchoredHeight and math.abs(held - anchoredHeight) < .01
         and x == anchoredX and y == anchoredY then
         return true
     end
@@ -84,7 +117,7 @@ local function place()
         anchoredPoint, anchoredHeight = nil, nil
         return false
     end
-    anchoredPoint, anchoredHeight, anchoredX, anchoredY = point, height, x, y
+    anchoredPoint, anchoredHeight, anchoredX, anchoredY = point, held, x, y
     -- Cursor placement replaces the default anchor. Release the old panel
     -- hold's geometry immediately, while Native can still defer its size fit.
     if panel then
@@ -96,7 +129,7 @@ local function place()
             local ratio = scale / panelScale
             pcall(function()
                 panel:ClearAllPoints()
-                panel:SetPoint("TOPLEFT", tracker, "BOTTOMLEFT", snap(panel, x * ratio), snap(panel, y * ratio))
+                panel:SetPoint(point, tracker, "BOTTOMLEFT", snap(panel, x * ratio), snap(panel, y * ratio))
             end)
         end
     end

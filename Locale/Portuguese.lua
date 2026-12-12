@@ -302,6 +302,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "Ligado: Nenhuma dica aparece enquanto você está em combate: unidades, objetos, itens, feitiços e bônus. Elas voltam quando o combate termina.\n\nDesligado: As dicas aparecem normalmente."
 L["Mouse Anchor X"] = "Âncora do mouse X"
 L["Mouse Anchor Y"] = "Âncora do mouse Y"
+L["Mouse Anchor Direction"] = "Direção da âncora do mouse"
+L["Top Left"] = "Superior esquerdo"
+L["Top Right"] = "Superior direito"
+L["Bottom Left"] = "Inferior esquerdo"
+L["Bottom Right"] = "Inferior direito"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "O lado do cursor para o qual crescem as dicas que o seguem. Uma dica que sairia da tela passa para o outro lado, esquerda ou direita, ou cima ou baixo, onde couber."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "Move as dicas que seguem o cursor, em pixels da tela: para a direita com valores positivos, para a esquerda com negativos."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =

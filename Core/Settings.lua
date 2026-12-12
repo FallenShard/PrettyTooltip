@@ -41,7 +41,9 @@ local DEFAULTS = {
     cursorDisableInCombat = true,
     -- The game's tooltip, and its panel, do not show in combat.
     hideInCombat = false,
-    -- Screen pixels added to the gap between the cursor and a tooltip following it; up is positive.
+    -- The side of the cursor a tooltip following it grows toward, flipped where it would leave the screen.
+    cursorAnchor = "TOPRIGHT",
+    -- Screen pixels a tooltip following the cursor is moved by; right and up are positive.
     cursorOffsetX = 0,
     cursorOffsetY = 0,
     statColors = true,
@@ -181,6 +183,12 @@ function ns.cursorOffset()
         return math.max(-100, math.min(100, math.floor(value + .5)))
     end
     return pixels("cursorOffsetX"), pixels("cursorOffsetY")
+end
+
+local CURSOR_ANCHORS = { TOPLEFT = true, TOPRIGHT = true, BOTTOMLEFT = true, BOTTOMRIGHT = true }
+function ns.cursorAnchor()
+    local value = ns.option("cursorAnchor")
+    return CURSOR_ANCHORS[value] and value or "TOPRIGHT"
 end
 
 function ns.spacing(key, tooltipType)

@@ -219,6 +219,34 @@ return function(test)
         { placed()[2], math.abs(panelTop() - (y + 16 - 10 + panel:GetHeight())) < .01 }, { 21, true })
     ns.setOption("cursorOffsetX", 500)
     test.check("offsets stay within 100 pixels", { ns.cursorOffset() }, { 100, -20 })
+
+    -- A direction anchors the panel by the corner nearest the cursor, its top
+    -- still; the offsets move it right and up on either side. The panel is
+    -- 270 by 196 on a 1920 by 1080 screen.
+    local function corner()
+        follower:GetScript("OnUpdate")(follower)
+        local point, target, _, left, bottom = tooltip:GetPoint(1)
+        return { target == follower and point, left, bottom, (panel:GetPoint(1)) }
+    end
+    ns.setOption("cursorOffsetX", 10)
+    ns.setOption("cursorOffsetY", nil)
+    x, y = 500, 300
+    ns.setOption("cursorAnchor", "BOTTOMLEFT")
+    test.check("a bottom-left tooltip hangs its top right corner below and left of the cursor",
+        corner(), { "TOPRIGHT", -11, -16, "TOPRIGHT" })
+    y = 100
+    test.check("without room below it grows up instead", corner(), { "TOPRIGHT", -11, 212, "TOPRIGHT" })
+    x = 200
+    test.check("without room on the left it grows right instead", corner(), { "TOPLEFT", 21, 212, "TOPLEFT" })
+    ns.setOption("cursorAnchor", nil)
+    x, y = 1800, 1000
+    test.check("the default top right flips on both axes in the top right corner",
+        corner(), { "TOPRIGHT", -11, -16, "TOPRIGHT" })
+    x, y = 500, 100
+    test.check("and grows up and right again where it fits", corner(), { "TOPLEFT", 21, 212, "TOPLEFT" })
+    ns.setOption("cursorAnchor", "CENTER")
+    test.check("an unknown direction is the default", ns.cursorAnchor(), "TOPRIGHT")
+    ns.setOption("cursorAnchor", nil)
     ns.setOption("cursorOffsetX", nil)
     ns.setOption("cursorOffsetY", nil)
     rawset(_G, "GetPhysicalScreenSize", nil)

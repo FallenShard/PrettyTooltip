@@ -1676,6 +1676,13 @@ toggles({
     { "Hide in Combat", "hideInCombat", "On: No tooltips show while you are in combat: units, objects, items, "
         .. "spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual." },
 })
+row("Mouse Anchor Direction", dropdown(FIELD_WIDTH, function()
+    return { { value = "TOPLEFT", text = "Top Left" }, { value = "TOPRIGHT", text = "Top Right" },
+        { value = "BOTTOMLEFT", text = "Bottom Left" }, { value = "BOTTOMRIGHT", text = "Bottom Right" } }
+end, ns.cursorAnchor, function(value)
+    ns.setOption("cursorAnchor", value ~= "TOPRIGHT" and value or nil)
+end), optionSetting("cursorAnchor"), nil, "The side of the cursor that tooltips following it grow toward. A "
+    .. "tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits.")
 for _, axis in ipairs({ { "X", "Mouse Anchor X", "Moves tooltips that follow the cursor, in screen "
     .. "pixels: right for positive values, left for negative." }, { "Y", "Mouse Anchor Y", "Moves tooltips "
     .. "that follow the cursor, in screen pixels: up for positive values, down for negative." } }) do
