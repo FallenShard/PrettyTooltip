@@ -190,6 +190,7 @@ L["Hit Rating"] = "Índice de acerto"
 L["Critical Strike Rating"] = "Índice de acerto crítico"
 L["Haste Rating"] = "Índice de aceleração"
 L["Expertise Rating"] = "Índice de aptidão"
+L["Enemy Dodge/Parry Reduction"] = "Redução de esquiva/aparo do inimigo"
 L["Defense Skill"] = "Perícia em defesa"
 L["Defense Rating"] = "Índice de defesa"
 L["Dodge Chance"] = "Chance de esquiva"
@@ -381,6 +382,9 @@ L["On: Players show their faction's crest, Alliance or Horde, in their panel's t
 L["Stat Markers"] = "Marcadores de atributos"
 L["The small diamond before each stat; enchants use a green one."] =
     "O pequeno losango antes de cada atributo; encantamentos usam um verde."
+L["Use Expertise Label"] = "Usar o rótulo Aptidão"
+L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] =
+    "Ligado: efeitos de equipar que reduzem a chance de seus ataques serem esquivados ou aparados aparecem como aptidão, como +1.0% Aptidão, o nome da ficha do personagem.\n\nDesligado: como +1.0% Redução de esquiva/aparo do inimigo."
 L["Stat Colors"] = "Cores dos atributos"
 L["Primary Stat Colors"] = "Cores dos atributos primários"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

@@ -187,6 +187,7 @@ L["Hit Rating"] = "Score de toucher"
 L["Critical Strike Rating"] = "Score de coup critique"
 L["Haste Rating"] = "Score de hâte"
 L["Expertise Rating"] = "Score d'expertise"
+L["Enemy Dodge/Parry Reduction"] = "Réduction d'esquive/parade ennemie"
 L["Defense Skill"] = "Compétence en défense"
 L["Defense Rating"] = "Score de défense"
 L["Dodge Chance"] = "Chances d'esquive"
@@ -378,6 +379,9 @@ L["On: Players show their faction's crest, Alliance or Horde, in their panel's t
 L["Stat Markers"] = "Marqueurs de caractéristiques"
 L["The small diamond before each stat; enchants use a green one."] =
     "Le petit losange devant chaque caractéristique ; les enchantements en ont un vert."
+L["Use Expertise Label"] = "Utiliser le libellé Expertise"
+L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] =
+    "Activé : les effets d'équipement qui réduisent les chances que vos attaques soient esquivées ou parées s'affichent comme de l'expertise, en +1.0% Expertise, le nom de la feuille de personnage.\n\nDésactivé : en +1.0% Réduction d'esquive/parade ennemie."
 L["Stat Colors"] = "Couleurs des caractéristiques"
 L["Primary Stat Colors"] = "Couleurs des caractéristiques principales"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

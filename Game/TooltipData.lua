@@ -159,7 +159,7 @@ local function itemWording(line)
     local key = ((proc and 1 or 0) + (inactive and 2 or 0)) .. text
     local cached = wordings[key]
     if cached ~= nil then return cached or nil end
-    local wording = ns.Stats.itemWording(text, proc, colors and not inactive, markers)
+    local wording = ns.Stats.itemWording(text, proc, colors and not inactive, markers, ns.option("itemExpertise"))
     if wordingCount >= WORDING_LIMIT then wordings, wordingCount = {}, 0 end
     wordings[key], wordingCount = wording or false, wordingCount + 1
     return wording

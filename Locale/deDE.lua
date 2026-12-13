@@ -189,6 +189,7 @@ L["Hit Rating"] = "Trefferwertung"
 L["Critical Strike Rating"] = "Kritische Trefferwertung"
 L["Haste Rating"] = "Tempowertung"
 L["Expertise Rating"] = "Waffenkundewertung"
+L["Enemy Dodge/Parry Reduction"] = "Verringertes Ausweichen/Parieren des Gegners"
 L["Defense Skill"] = "Verteidigungsfertigkeit"
 L["Defense Rating"] = "Verteidigungswertung"
 L["Dodge Chance"] = "Ausweichchance"
@@ -380,6 +381,9 @@ L["On: Players show their faction's crest, Alliance or Horde, in their panel's t
 L["Stat Markers"] = "Wertemarker"
 L["The small diamond before each stat; enchants use a green one."] =
     "Die kleine Raute vor jedem Wert; Verzauberungen haben eine grüne."
+L["Use Expertise Label"] = "Bezeichnung Waffenkunde verwenden"
+L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] =
+    "Ein: Anlegeeffekte, die die Chance verringern, dass Gegner Euren Angriffen ausweichen oder sie parieren, lauten Waffenkunde, als +1.0% Waffenkunde, wie im Charakterfenster.\n\nAus: Als +1.0% Verringertes Ausweichen/Parieren des Gegners."
 L["Stat Colors"] = "Wertefarben"
 L["Primary Stat Colors"] = "Farben der Primärwerte"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

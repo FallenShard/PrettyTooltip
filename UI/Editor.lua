@@ -1909,6 +1909,9 @@ local DETAIL_TOGGLES = {
     { "Guild Rank", "unitGuildRank", "A player's rank in their guild before the guild's name, as Member of <Guild>.",
         types = { "unit" } },
     { "Stat Markers", "statMarkers", "The small diamond before each stat; enchants use a green one.", types = { "item" } },
+    { "Use Expertise Label", "itemExpertise", "On: Equip effects that reduce your chance to be dodged or parried read "
+        .. "as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry "
+        .. "Reduction.", types = { "item" } },
     { "Abbreviated Equip Effects", "liteWording", "Where the game's own item tooltip shows, in the Blizzard layout or with "
         .. "items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's "
         .. "colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default "

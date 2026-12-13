@@ -94,6 +94,9 @@ local STATS = {
     CRIT_RATING = { category = "Attack", name = L["Critical Strike Rating"] },
     HASTE_RATING = { category = "Attack", name = L["Haste Rating"] },
     EXPERTISE_RATING = { category = "Attack", name = L["Expertise Rating"] },
+    ENEMY_DODGE_PARRY = { category = "Attack", name = L["Enemy Dodge/Parry Reduction"], percent = true },
+    -- The same stat by the character sheet's name, which Forever shows in percent too.
+    EXPERTISE = { category = "Attack", name = mod("EXPERTISE_RATING_SHORT"), percent = true },
 
     ARMOR = { category = "Defense", name = RESISTANCE0_NAME },
     DEFENSE_SKILL = { category = "Defense", name = L["Defense Skill"] },
@@ -352,6 +355,8 @@ for _, entry in ipairs({
 }) do
     rule(itemStat(entry[1]), entry[2])
 end
+rule(itemStat("EXPERTISE_PCT_INCREASE"), "ENEMY_DODGE_PARRY")
+rule(itemStat("EXPERTISE_PCT_DECREASE"), "ENEMY_DODGE_PARRY", { sign = "-" })
 for _, school in ipairs(SCHOOLS) do
     rule(itemStat(school:upper() .. "_DAMAGE_INCREASE"), "SCHOOL_SPELL_DAMAGE", { school = school })
 end
@@ -387,7 +392,8 @@ for _, wording in ipairs(ns.Locale.statWordings) do
 end
 
 -- The stats one rule reads from what it found; nil when they are not stats.
-local function apply(entry, found)
+-- expertise names the enemy's dodge and parry reduction Expertise.
+local function apply(entry, found, expertise)
     local amounts, word = {}, nil
     for index = 1, found.n do
         local value = found[index]
@@ -398,8 +404,8 @@ local function apply(entry, found)
     local list = {}
     for index, key in ipairs(entry.keys) do
         if not amounts[index] then return end
-        local stat = { key = key, sign = "+", amount = amounts[index], school = entry.school,
-            creature = entry.creature }
+        local stat = { key = expertise and key == "ENEMY_DODGE_PARRY" and "EXPERTISE" or key,
+            sign = entry.sign or "+", amount = amounts[index], school = entry.school, creature = entry.creature }
         -- A word names the stat itself, or the creature type of a stat that has one.
         if named then
             if STATS[key].each == "creature" then stat.creature = named else stat.key = named end
@@ -419,14 +425,14 @@ end
 -- Increases healing done by up to 20 and damage done by up to 10 for all
 -- magical spells and effects." gives "+20 Healing Power", "+10 Spell Damage
 -- Power". nil for any other line.
-function stats.rewrite(text)
+function stats.rewrite(text, expertise)
     if type(text) ~= "string" then return end
     local line = normalized(text)
     for _, entry in ipairs(RULES) do
         if line:sub(1, #entry.opening) == entry.opening then
             local found = util.pack(unformat(line, entry.format))
             if found[1] ~= nil then
-                local list = apply(entry, found)
+                local list = apply(entry, found, expertise)
                 if list and #list > 0 then return list end
             end
         end
@@ -435,18 +441,18 @@ end
 
 -- An equip sentence's stats when it comes without "Equip:", as a set bonus
 -- does. Chinese puts no space after the label, so try both.
-function stats.rewriteEffect(text)
+function stats.rewriteEffect(text, expertise)
     local label = ITEM_SPELL_TRIGGER_ONEQUIP
     if type(text) ~= "string" or type(label) ~= "string" then return end
-    return stats.rewrite(label .. " " .. text) or stats.rewrite(label .. text)
+    return stats.rewrite(label .. " " .. text, expertise) or stats.rewrite(label .. text, expertise)
 end
 
 -- An item line's two wordings, each stat on its own line: display for the
 -- panel, styled by colors and markers; lite for the game's own tooltip, in its
 -- colors but for magic, spell power and what a proc deals. proc marks a
 -- chance on hit line. nil when the line reads the same either way.
-function stats.itemWording(text, proc, colors, markers)
-    local replacements = stats.rewrite(text)
+function stats.itemWording(text, proc, colors, markers, expertise)
+    local replacements = stats.rewrite(text, expertise)
     local display = replacements or { text }
     local lite = {}
     local styled = false

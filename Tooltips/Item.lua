@@ -985,7 +985,7 @@ local function rewordBonuses(item)
     if not item then return end
     local rows = {}
     for _, bonus in ipairs(item.setBonuses) do
-        local list = ns.Stats.rewriteEffect(bonus.text)
+        local list = ns.Stats.rewriteEffect(bonus.text, ns.option("itemExpertise"))
         for index, stat in ipairs(list or { false }) do
             local row = bonus
             if stat then
