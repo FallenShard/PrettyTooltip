@@ -38,11 +38,22 @@ return function(test)
         itemIcon = function() return 132877 end,
         auctionPrice = function() return 10000 end,
     }
-    -- An epic level 63 weapon: one or two Nexus Crystals, at 1.5 crystals on average.
-    test.check("disenchant asks only the game given", ns.disenchantFor(2, 4, 63, "INVTYPE_2HWEAPON", nil, stub), {
+    -- Epic level 63 armor: one or two Nexus Crystals, at 1.5 crystals on average.
+    test.check("disenchant asks only the game given", ns.disenchantFor(4, 4, 63, "INVTYPE_CHEST", nil, stub), {
         skill = 225, player = 300, value = 15000,
         rows = { { id = NEXUS, name = "Nexus Crystal (loaded)", icon = 132877, count = { 1, 2 }, chance = 100 } },
     })
+    -- An epic weapon's odds are not even, so each count is its own row.
+    local weapon = ns.disenchantFor(2, 4, 63, "INVTYPE_2HWEAPON", nil, stub)
+    test.check("an uneven split keeps its counts apart",
+        { weapon.rows[1].count, weapon.rows[1].chance, weapon.rows[2].count, weapon.rows[2].chance, weapon.value },
+        { { 1, 1 }, 33.3, { 2, 2 }, 66.6, 16650 })
+    -- Issue #79: 26-30 weapons give Greater Magic Essence.
+    local green = ns.disenchantFor(2, 2, 28, "INVTYPE_WEAPON", nil, stub)
+    test.check("a 26-30 green weapon gives Greater Magic Essence",
+        { green.rows[1].id, green.rows[1].count, green.rows[1].chance, green.rows[2].id, green.rows[2].count,
+            green.rows[2].chance, green.rows[3].id, green.rows[3].chance },
+        { 11083, { 1, 2 }, 20, 10939, { 1, 2 }, 75, 11084, 5 })
     local unknown = { skill = function() end, itemName = function() end, itemIcon = function() end,
         auctionPrice = function() end }
     local result = ns.disenchantFor(2, 4, 63, "INVTYPE_2HWEAPON", nil, unknown)
