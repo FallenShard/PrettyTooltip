@@ -1,3 +1,25 @@
+# PrettyTooltip 1.5.5
+
+## Tooltips
+
+- Tooltips that the game or another addon, such as Forever Mouse Tooltip or MouseTip, anchors to the cursor no longer lag. **Follow Cursor** now stands aside while the game moves the tooltip, and the panel moves with it. ([#70](https://github.com/FallenShard/PrettyTooltip/issues/70))
+- Moving the mouse from one item to another is faster.
+- On the Russian client, the "·" between words, as in "Кольчуга · Голова", no longer shows as an empty box in Friz Quadrata, whose Cyrillic font has no such dot. A "∙" is drawn in its place. ([#78](https://github.com/FallenShard/PrettyTooltip/issues/78))
+
+## Items
+
+- **Armor Texture** now also covers necks, rings, trinkets, relics, and off-hand items, with velvet and gold thread.
+- Disenchant results are corrected. Green weapons of item level 21–30 give Greater Magic Essence, and green weapons from item level 51 give a shard 5% of the time. Epic weapons from item level 61 give one Nexus Crystal 33.3% of the time and two 66.6% of the time. Blue items below item level 11 and green weapons below 6 no longer list results. The expected value now adds up the results that have an auction price, even when another one has none. ([#79](https://github.com/FallenShard/PrettyTooltip/issues/79))
+
+## Spells
+
+- Spells that deal or heal damage over time now show **Damage per Cast Time** or **Healing per Cast Time** under **Rates**. This is everything one cast deals with every tick counted, divided by its cast time (for an instant spell, the global cooldown), so a damage-over-time spell compares with a direct-damage one. Channeled spells don't show it. ([#71](https://github.com/FallenShard/PrettyTooltip/issues/71))
+- Life Tap and Dark Sacrifice show a **Spirit Coefficient** row, splitting the health they convert into its base and the part from your Spirit. Improved Life Tap is counted. ([#13](https://github.com/FallenShard/PrettyTooltip/issues/13))
+
+## Units
+
+- New option **Tooltips > Units > Unit Details > Faction Background Art** can be turned off to drop the Alliance or Horde crest from player panels. ([#68](https://github.com/FallenShard/PrettyTooltip/issues/68))
+
 # PrettyTooltip 1.5.4
 
 ## Tooltips
