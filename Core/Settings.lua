@@ -67,6 +67,8 @@ local DEFAULTS = {
     unitLevelBadge = true,
     -- The target frame's dragon on elite, rare, and boss NPC panels.
     unitDragon = true,
+    -- The Alliance or Horde crest on player panels.
+    unitFactionArt = true,
     -- A guild's realm beside its name, when it is another realm's.
     unitRealm = true,
     -- A player's guild rank before the guild: "Member of <Guild>".

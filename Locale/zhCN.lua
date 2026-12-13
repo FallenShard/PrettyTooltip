@@ -351,6 +351,9 @@ L["On: The level on a plate under the portrait.\n\nOff: The level stays in the i
 L["Elite Background Art"] = "精英背景图案"
 L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
     "开启：精英、稀有和首领NPC的面板右上角显示游戏目标框体中的龙纹。\n\n关闭：不显示龙纹；徽标仍会标明精英、稀有或首领。"
+L["Faction Background Art"] = "阵营背景图案"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "开启：玩家的面板右上角显示其阵营徽记，联盟或部落。\n\n关闭：不显示徽记。"
 L["Stat Markers"] = "属性标记"
 L["The small diamond before each stat; enchants use a green one."] = "每项属性前的小菱形，附魔使用绿色标记。"
 L["Stat Colors"] = "属性颜色"

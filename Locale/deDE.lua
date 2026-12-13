@@ -374,6 +374,9 @@ L["On: The level on a plate under the portrait.\n\nOff: The level stays in the i
 L["Elite Background Art"] = "Elite-Hintergrundbild"
 L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
     "Ein: Elite-, seltene und Boss-NPCs zeigen den Drachen aus dem Zielfenster des Spiels in der oberen rechten Ecke ihres Panels.\n\nAus: Kein Drache; ihre Abzeichen nennen sie weiterhin Elite, selten oder Boss."
+L["Faction Background Art"] = "Fraktions-Hintergrundbild"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "Ein: Spieler zeigen das Wappen ihrer Fraktion, Allianz oder Horde, in der oberen rechten Ecke ihres Panels.\n\nAus: Kein Wappen."
 L["Stat Markers"] = "Wertemarker"
 L["The small diamond before each stat; enchants use a green one."] =
     "Die kleine Raute vor jedem Wert; Verzauberungen haben eine grüne."

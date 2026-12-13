@@ -1899,6 +1899,8 @@ local DETAIL_TOGGLES = {
     { "Elite Background Art", "unitDragon", "On: Elite, rare, and boss NPCs show the dragon from the game's target frame "
         .. "in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss.",
         types = { "unit" } },
+    { "Faction Background Art", "unitFactionArt", "On: Players show their faction's crest, Alliance or Horde, in "
+        .. "their panel's top right corner.\n\nOff: No crest.", types = { "unit" } },
     { "Guild Realm", "unitRealm", "A guild from another realm has its realm beside its name, as the game "
         .. "writes Guild-Realm, styled apart from the guild.", types = { "unit" } },
     { "Name-Only Objects", "plainObjects", "On: Signs, path markers, mailboxes, and other objects that are only a "

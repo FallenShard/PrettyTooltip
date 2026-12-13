@@ -353,6 +353,9 @@ L["On: The level on a plate under the portrait.\n\nOff: The level stays in the i
 L["Elite Background Art"] = "정예 배경 그림"
 L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
     "켜기: 정예, 희귀, 우두머리 NPC의 패널 오른쪽 위에 게임의 대상 프레임 용 문양을 표시합니다.\n\n끄기: 용 문양이 없습니다. 배지에는 여전히 정예, 희귀, 우두머리가 표시됩니다."
+L["Faction Background Art"] = "진영 배경 그림"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "켜기: 플레이어의 패널 오른쪽 위에 얼라이언스 또는 호드 진영 문장을 표시합니다.\n\n끄기: 문장이 없습니다."
 L["Stat Markers"] = "능력치 표시 기호"
 L["The small diamond before each stat; enchants use a green one."] = "각 능력치 앞에 작은 마름모를 표시합니다. 마법부여에는 녹색을 사용합니다."
 L["Stat Colors"] = "능력치 색상"

@@ -350,6 +350,9 @@ L["On: The level on a plate under the portrait.\n\nOff: The level stays in the i
 L["Elite Background Art"] = "Фоновый рисунок элиты"
 L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
     "Вкл.: у элитных, редких NPC и боссов в правом верхнем углу панели виден дракон из рамки цели игры.\n\nВыкл.: без дракона; значки по-прежнему отмечают их как элитных, редких или боссов."
+L["Faction Background Art"] = "Фоновый рисунок фракции"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "Вкл.: у игроков в правом верхнем углу панели виден герб их фракции, Альянса или Орды.\n\nВыкл.: без герба."
 L["Stat Markers"] = "Маркеры характеристик"
 L["The small diamond before each stat; enchants use a green one."] = "Маленький ромб перед каждой характеристикой; у чар он зеленый."
 L["Stat Colors"] = "Цвета характеристик"

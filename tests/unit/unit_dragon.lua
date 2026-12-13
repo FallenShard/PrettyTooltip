@@ -18,4 +18,17 @@ return function(test)
     test.check("turned off, it shows none", dragon(), false)
     ns.setOption("unitDragon", nil)
     test.check("on by default", dragon(), true)
+
+    -- Players show their faction's crest, unless it is turned off.
+    local player = ns.ui.unitModel({ name = "Lorelei", level = 60, isPlayer = true, faction = "Alliance",
+        reaction = 5, iconPath = "Interface\\Icons\\INV_Misc_Head_Human_01", quests = {} })
+    local function crest()
+        local panel = ns.ui.renderPreview(anchor, player, UNIT)
+        return panel.watermark ~= nil and panel.watermark:IsShown()
+    end
+    test.check("a player shows their crest", crest(), true)
+    ns.setOption("unitFactionArt", false)
+    test.check("turned off, no crest", crest(), false)
+    ns.setOption("unitFactionArt", nil)
+    test.check("the crest is on by default", crest(), true)
 end

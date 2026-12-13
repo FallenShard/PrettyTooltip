@@ -668,7 +668,7 @@ local function renderUnit(panel, tooltip, model)
     ui.renderView(panel, tooltip, unitView(panel, model, bar ~= nil or sample ~= nil))
     local art
     if model.isPlayer then
-        art = FACTION_ART[model.faction]
+        art = ns.option("unitFactionArt") and FACTION_ART[model.faction] or nil
     elseif ns.option("unitDragon") then
         art = dragonArt(model.classification, ns.Game)
     end
