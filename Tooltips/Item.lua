@@ -862,6 +862,7 @@ local function readAppended(read)
     end
     return true
 end
+readAppended = probe("read appended", readAppended)
 
 -- An item inside another's tooltip that nothing teaches or crafts is its
 -- pair, as an artifact's off hand. Hints after it, "<Shift Right Click to
@@ -999,19 +1000,29 @@ local function rewordBonuses(item)
     item.setBonuses = rows
 end
 
-local function readModel(tooltip, data, game)
-    if isSecret(data) or not data or isSecret(data.lines) or not data.lines then return end
+local readInfo = probe("read item info", function(tooltip, data, game, model)
     local itemInfo = getItemInfo(tooltip, data)
-    local model = newItemModel()
     model.link = itemInfo
     model.quality = getQuality(itemInfo, data, game)
     model.icon = game.itemIcon(itemInfo)
     model.level = getLevel(itemInfo, game)
+    return itemInfo
+end)
+
+local readLines = probe("read lines", function(read, data)
+    for lineNumber, line in ipairs(data.lines) do
+        if not readLine(read, lineNumber, line) then return false end
+    end
+    return true
+end)
+
+local function readModel(tooltip, data, game)
+    if isSecret(data) or not data or isSecret(data.lines) or not data.lines then return end
+    local model = newItemModel()
+    local itemInfo = readInfo(tooltip, data, game, model)
     model.lineIndices = {}
     local read = newRead(tooltip, data, game, model)
-    for lineNumber, line in ipairs(data.lines) do
-        if not readLine(read, lineNumber, line) then return end
-    end
+    if not readLines(read, data) then return end
     if not model.name or model.name == "" then return end
     if not readAppended(read) then return end
     findPair(read)
@@ -1721,7 +1732,7 @@ local function drawFooter(panel, model, footerRight, footer, y)
     return y
 end
 
-local function itemStyles()
+local function buildItemStyles()
     local styles = {}
     for _, element in ipairs(ns.ELEMENTS) do
         if not element.tooltipType or element.tooltipType == "shared" then
@@ -1730,6 +1741,7 @@ local function itemStyles()
     end
     return styles
 end
+local function itemStyles() return ui.stylesFor("item", buildItemStyles) end
 
 -- A recipe's model keeps its ID; others keep the item's link.
 local function itemID(model)
@@ -1829,6 +1841,8 @@ local function itemView(panel, model)
     if extension and extension.extendView then extension.extendView(view, model, { panel = panel, styles = styles }) end
     return view
 end
+
+itemView = probe("item view", itemView)
 
 local function render(panel, tooltip, model)
     ui.renderView(panel, tooltip, itemView(panel, model))

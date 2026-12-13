@@ -485,6 +485,21 @@ function ns.fontNames()
     return names
 end
 
+-- Counts the fonts other addons register, for styles kept between draws.
+local mediaVersion, watchingMedia = 0, false
+function ns.mediaVersion()
+    if not watchingMedia then
+        local media = sharedMedia()
+        if not media then return mediaVersion end
+        watchingMedia = pcall(media.RegisterCallback, "PrettyTooltip", "LibSharedMedia_Registered", function(_, kind)
+            if kind == "font" then mediaVersion = mediaVersion + 1 end
+        end)
+        -- Unwatched, every draw builds its styles again.
+        mediaVersion = mediaVersion + 1
+    end
+    return mediaVersion
+end
+
 function ns.fontPath(name)
     if type(name) ~= "string" then return end
     local media = sharedMedia()

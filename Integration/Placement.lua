@@ -120,8 +120,18 @@ local function relativeFrame(frame)
     return frame
 end
 
+-- Where a point puts the frame's edge, in screen pixels.
+local function pointPosition(point, nativeScale)
+    local target = relativeFrame(point[2]) or UIParent
+    local x, y, w, h = rect(target)
+    if not x then return end
+    local fx, fy = fractions(point[3])
+    return x + fx * w + point[4] * nativeScale, y - (1 - fy) * h + point[5] * nativeScale
+end
+
 -- Offsets are in the native frame's units; relative anchors use their own
 -- effective scale. The Pretty size replaces the native size in this equation.
+-- The result is the state's own table, filled again by each call.
 local function sourceRect(state, panel, parentScale)
     local tooltip = state.tooltip
     local points = state.points
@@ -151,16 +161,8 @@ local function sourceRect(state, panel, parentScale)
             if point[1]:find("LEFT") or point[1]:find("RIGHT") then horizontal = point end
             if point[1]:find("TOP") or point[1]:find("BOTTOM") then vertical = point end
         end
-        local function anchor(point)
-            local target = relativeFrame(point[2]) or UIParent
-            local x, y, w, h = rect(target)
-            if not x then return end
-            local fx, fy = fractions(point[3])
-            return x + fx * w + point[4] * nativeScale,
-                y - (1 - fy) * h + point[5] * nativeScale
-        end
-        local x = anchor(horizontal)
-        local _, y = anchor(vertical)
+        local x = pointPosition(horizontal, nativeScale)
+        local _, y = pointPosition(vertical, nativeScale)
         if not (x and y) then return end
         local fx = fractions(horizontal[1])
         local _, fy = fractions(vertical[1])
@@ -169,25 +171,48 @@ local function sourceRect(state, panel, parentScale)
         left, top = rect(tooltip)
         if not left then return end
     end
-    return { left = left / parentScale, top = top / parentScale,
-        width = width / parentScale, height = height / parentScale }
+    local source = state.source
+    if not source then
+        source = {}
+        state.source = source
+    end
+    source.left, source.top = left / parentScale, top / parentScale
+    source.width, source.height = width / parentScale, height / parentScale
+    return source
 end
 
-local function anchor(panel, points)
-    local kept = panel:GetNumPoints() == #points
+-- Fills a point of a list kept for reuse, so that placing allocates nothing.
+local function setPoint(points, index, point, relative, relativePoint, x, y)
+    local entry = points[index]
+    if not entry then
+        entry = {}
+        points[index] = entry
+    end
+    entry[1], entry[2], entry[3], entry[4], entry[5] = point, relative, relativePoint, x, y
+end
+
+local function anchor(panel, points, count)
+    local kept = panel:GetNumPoints() == count
     local epsilon = ui.pixel(panel) * .01
-    for index, wanted in ipairs(points) do
+    for index = 1, kept and count or 0 do
+        local wanted = points[index]
         local point, relative, relativePoint, x, y = panel:GetPoint(index)
         if point ~= wanted[1] or relative ~= wanted[2] or relativePoint ~= wanted[3]
             or type(x) ~= "number" or type(y) ~= "number"
-            or math.abs(x - wanted[4]) >= epsilon or math.abs(y - wanted[5]) >= epsilon then kept = false end
+            or math.abs(x - wanted[4]) >= epsilon or math.abs(y - wanted[5]) >= epsilon then
+            kept = false
+            break
+        end
     end
     if kept then
         ui.tally("placement anchors kept")
         return true
     end
     panel:ClearAllPoints()
-    for _, point in ipairs(points) do panel:SetPoint(unpack(point)) end
+    for index = 1, count do
+        local point = points[index]
+        panel:SetPoint(point[1], point[2], point[3], point[4], point[5])
+    end
     ui.tally("placement anchor writes")
     return true
 end
@@ -205,17 +230,21 @@ end
 local function anchorMain(state, panel, plan, main, parentScale)
     local panelScale, nativeScale = scale(panel), scale(state.tooltip)
     if not (panelScale and nativeScale) then return false end
-    local points = {}
+    local points, count = state.anchorPoints, 1
+    if not points then
+        points = {}
+        state.anchorPoints = points
+    end
     local screenWidth, screenHeight = UIParent:GetWidth(), UIParent:GetHeight()
     local cursor = placement.cursorPoint(state.tooltip)
     if state.drag then
-        points = state.drag.points
+        points, count = state.drag.points, #state.drag.points
     elseif state.manual or main.width > screenWidth or main.height > screenHeight then
         local position = state.manual or plan.main
-        points[1] = { "TOPLEFT", UIParent, "BOTTOMLEFT", position.left * parentScale / panelScale,
-            position.top * parentScale / panelScale }
+        setPoint(points, 1, "TOPLEFT", UIParent, "BOTTOMLEFT", position.left * parentScale / panelScale,
+            position.top * parentScale / panelScale)
     elseif cursor then
-        points[1] = { cursor, state.tooltip, cursor, 0, 0 }
+        setPoint(points, 1, cursor, state.tooltip, cursor, 0, 0)
     elseif state.points and #state.points > 0 then
         -- Replay the source's constraints at Pretty's scale. A TOP/RIGHT pair
         -- constrains separate axes; do not turn two corners into a stretched view.
@@ -224,17 +253,19 @@ local function anchorMain(state, panel, plan, main, parentScale)
             if point[1]:find("LEFT") or point[1]:find("RIGHT") then horizontal = point end
             if point[1]:find("TOP") or point[1]:find("BOTTOM") then vertical = point end
         end
-        for index, point in ipairs(horizontal == vertical and { horizontal } or { horizontal, vertical }) do
+        count = horizontal == vertical and 1 or 2
+        for index = 1, count do
+            local point = index == 1 and horizontal or vertical
             local own = point[1]
-            if horizontal ~= vertical then
+            if count == 2 then
                 own = index == 1 and (own:find("RIGHT") and "RIGHT" or "LEFT")
                     or (own:find("BOTTOM") and "BOTTOM" or "TOP")
             end
-            points[#points + 1] = { own, relativeFrame(point[2]) or UIParent, point[3],
-                ui.snap(panel, point[4] * nativeScale / panelScale), ui.snap(panel, point[5] * nativeScale / panelScale) }
+            setPoint(points, index, own, relativeFrame(point[2]) or UIParent, point[3],
+                ui.snap(panel, point[4] * nativeScale / panelScale), ui.snap(panel, point[5] * nativeScale / panelScale))
         end
     else
-        points[1] = { "TOPLEFT", state.tooltip, "TOPLEFT", 0, 0 }
+        setPoint(points, 1, "TOPLEFT", state.tooltip, "TOPLEFT", 0, 0)
     end
     local comparisonWidth = plan.bounds.width - main.width
     local ratio = parentScale / panelScale
@@ -243,7 +274,7 @@ local function anchorMain(state, panel, plan, main, parentScale)
     local ownLeft, ownRight, top, bottom = ui.clampInsets(panel)
     local clamped = main.width <= screenWidth and main.height <= screenHeight
     setClamp(panel, left + ownLeft, right + ownRight, top, bottom, clamped)
-    return anchor(panel, points)
+    return anchor(panel, points, count)
 end
 
 local function syncMouse(tooltip, panel)
@@ -313,6 +344,72 @@ local function dismissOutsideComparisons(tooltip, panel)
     return true
 end
 
+local function byId(a, b) return a.id < b.id end
+
+-- The plan solved last when the input is the same, as on most refreshes:
+-- solving again would only make garbage.
+local function planFor(state, main, comparisons, count, width, height, preferred)
+    local last, solved = state.planInput, state.solved
+    -- A plan's own side, given back as the previous one, solves to the same plan.
+    if solved and last.count == count and last.left == main.left and last.top == main.top
+        and last.width == main.width and last.height == main.height and last.screenWidth == width
+        and last.screenHeight == height and last.preferred == preferred
+        and (last.previous == state.side or solved.side == state.side) then
+        local same = true
+        for index = 1, count do
+            local entry, at = comparisons[index], index * 3
+            if last[at] ~= entry.id or last[at + 1] ~= entry.width or last[at + 2] ~= entry.height then
+                same = false
+                break
+            end
+        end
+        if same then return solved end
+    end
+    local plan = solve({ main = main, comparisons = comparisons,
+        screen = { left = 0, bottom = 0, right = width, top = height }, previousSide = state.side,
+        preferredSide = preferred })
+    state.solved = plan
+    if not plan then return end
+    last = last or {}
+    state.planInput = last
+    last.count, last.left, last.top, last.width, last.height = count, main.left, main.top, main.width, main.height
+    last.screenWidth, last.screenHeight, last.preferred, last.previous = width, height, preferred, state.side
+    for index = 1, count do
+        local entry, at = comparisons[index], index * 3
+        last[at], last[at + 1], last[at + 2] = entry.id, entry.width, entry.height
+    end
+    return plan
+end
+
+local function apply(state, owner, panel, plan, main, parentScale, comparisons, count)
+    if not anchorMain(state, panel, plan, main, parentScale) then return false end
+    local neighbour, neighbourRight = panel, select(2, ui.clampInsets(panel))
+    for position = 1, count do
+        local entry = comparisons[plan.side == "left" and position or count - position + 1]
+        local comparison = entry.panel
+        setClamp(comparison, entry.insetLeft, entry.insetRight, entry.insetTop, entry.insetBottom, true)
+        local offset = 0
+        if plan.side == "left" then offset = -entry.insetRight
+        elseif neighbourRight > 0 then offset = neighbourRight * scale(neighbour) / scale(comparison) end
+        -- Separate vertical and horizontal constraints, as Blizzard does:
+        -- a tall neighbour's clamping must not lift a shorter comparison.
+        local points = comparison.placementPoints
+        if not points then
+            points = {}
+            comparison.placementPoints = points
+        end
+        setPoint(points, 1, "TOP", panel, "TOP", 0, 0)
+        setPoint(points, 2, plan.side == "left" and "RIGHT" or "LEFT", neighbour,
+            plan.side == "left" and "LEFT" or "RIGHT", offset, 0)
+        anchor(comparison, points, 2)
+        comparison.comparisonAnchorPending = nil
+        comparison.side = plan.side == "left" and "RIGHT" or "LEFT"
+        neighbour, neighbourRight = comparison, entry.insetRight
+    end
+    if syncMouse(owner, panel) then anchorCloseButton(owner, panel) end
+    return true
+end
+
 function placement.refresh(tooltip)
     if not util.canModify(tooltip) then return false end
     local owner = ownerOf(tooltip)
@@ -325,50 +422,40 @@ function placement.refresh(tooltip)
     local main = sourceRect(state, panel, parentScale)
     local width, height = util.number(UIParent:GetWidth()), util.number(UIParent:GetHeight())
     if not (main and width and height and width > 0 and height > 0) then return false end
-    local comparisons, visible = {}, {}
+    -- The comparisons beside it, in a list kept on the state.
+    local comparisons, count = state.comparisons, 0
+    if not comparisons then
+        comparisons = {}
+        state.comparisons = comparisons
+    end
     for index, native in pairs(state.members) do
         local comparison = ui.panels[native]
         if comparison and comparison:IsShown() and placement.owns(native) and util.call(native.IsShown, native) then
             if comparison.comparisonPending or comparison.restorePending then return false end
             local factor = scale(comparison)
             if not factor then return false end
-            local insets = { ui.clampInsets(comparison) }
-            comparisons[#comparisons + 1] = { id = index, width = (comparison:GetWidth() + insets[2]) * factor / parentScale,
-                height = comparison:GetHeight() * factor / parentScale }
-            visible[index] = { panel = comparison, insets = insets }
+            count = count + 1
+            local entry = comparisons[count]
+            if not entry then
+                entry = {}
+                comparisons[count] = entry
+            end
+            local left, right, top, bottom = ui.clampInsets(comparison)
+            entry.id, entry.panel = index, comparison
+            entry.insetLeft, entry.insetRight, entry.insetTop, entry.insetBottom = left, right, top, bottom
+            entry.width = (comparison:GetWidth() + right) * factor / parentScale
+            entry.height = comparison:GetHeight() * factor / parentScale
         end
     end
-    table.sort(comparisons, function(a, b) return a.id < b.id end)
+    for index = #comparisons, count + 1, -1 do comparisons[index] = nil end
+    table.sort(comparisons, byId)
     local anchorType = util.call(owner.GetAnchorType, owner)
     local preferred = type(anchorType) == "string" and (anchorType:find("LEFT") and "left"
         or anchorType:find("RIGHT") and "right") or nil
-    local plan = solve({ main = main, comparisons = comparisons,
-        screen = { left = 0, bottom = 0, right = width, top = height }, previousSide = state.side,
-        preferredSide = preferred })
+    local plan = planFor(state, main, comparisons, count, width, height, preferred)
     if not plan then return false end
     state.running = true
-    local ok, applied = pcall(function()
-        if not anchorMain(state, panel, plan, main, parentScale) then return false end
-        local neighbour, neighbourRight = panel, select(2, ui.clampInsets(panel))
-        for position = 1, #comparisons do
-            local index = comparisons[plan.side == "left" and position or #comparisons - position + 1].id
-            local comparison, insets = visible[index].panel, visible[index].insets
-            setClamp(comparison, insets[1], insets[2], insets[3], insets[4], true)
-            local offset = 0
-            if plan.side == "left" then offset = -insets[2]
-            elseif neighbourRight > 0 then offset = neighbourRight * scale(neighbour) / scale(comparison) end
-            -- Separate vertical and horizontal constraints, as Blizzard does:
-            -- a tall neighbour's clamping must not lift a shorter comparison.
-            anchor(comparison, { { "TOP", panel, "TOP", 0, 0 },
-                { plan.side == "left" and "RIGHT" or "LEFT", neighbour,
-                    plan.side == "left" and "LEFT" or "RIGHT", offset, 0 } })
-            comparison.comparisonAnchorPending = nil
-            comparison.side = plan.side == "left" and "RIGHT" or "LEFT"
-            neighbour, neighbourRight = comparison, insets[2]
-        end
-        if syncMouse(owner, panel) then anchorCloseButton(owner, panel) end
-        return true
-    end)
+    local ok, applied = pcall(apply, state, owner, panel, plan, main, parentScale, comparisons, count)
     state.running = false
     if not ok or not applied then ns.Native.restoreNative(owner); return false end
     state.side, state.plan = plan.side, plan
@@ -502,7 +589,7 @@ function placement.hookInput(tooltip)
         state.drag = { left = left, top = top,
             nativeLeft = nativeLeft, nativeTop = nativeTop,
             points = { { "TOPLEFT", tooltip, "TOPLEFT", (left - nativeLeft) / factor, (top - nativeTop) / factor } } }
-        anchor(panel, state.drag.points)
+        anchor(panel, state.drag.points, 1)
         -- The native frame still receives sticky hover/drag input. Only its
         -- hit rectangle needs following during a drag; anchors move the views.
         dragFrame:SetScript("OnUpdate", ui.probe("sticky drag input", function()

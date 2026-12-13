@@ -24,6 +24,17 @@ return function(test)
         "Equip: Increases damage and healing done by magical spells and effects by up to 23.",
         TOOLTIP_ITEM_STAT_SPELL_POWER_INCREASE), "23")
     test.check("not a string", unformat(nil, ITEM_MIN_LEVEL), nil)
+    -- Readers try one text against many formats, and the text as compared is kept.
+    test.check("one text read against several formats in turn", {
+        unformat("Durability 34 / 100", ITEM_MIN_LEVEL) == nil, all(unformat("Durability 34 / 100", DURABILITY_TEMPLATE)),
+        unformat("Durability 34 / 100", ITEM_SOULBOUND) == nil }, { true, { n = 2, "34", "100" }, true })
+    for level = 1, 600 do unformat("Requires Level " .. level, ITEM_MIN_LEVEL) end
+    test.check("texts still read after more than are kept",
+        { unformat("Requires Level 40", ITEM_MIN_LEVEL), unformat("Requires Level 599", ITEM_MIN_LEVEL) }, { "40", "599" })
+    test.check("hidden text reads as nothing and is not kept",
+        { unformat(world.secret, ITEM_MIN_LEVEL), util.startsWith(world.secret, ITEM_SPELL_TRIGGER_ONUSE) }, { nil, false })
+    test.check("a list of wordings gives every value of the one that matches",
+        all(unformat("Durability 34 / 100", { ITEM_MIN_LEVEL, DURABILITY_TEMPLATE })), { n = 2, "34", "100" })
     test.check("the separators", { DECIMAL_SEPERATOR, LARGE_NUMBER_SEPERATOR }, { ".", "," })
 
     -- Printing a game string with values as they were printed.

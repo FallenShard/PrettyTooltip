@@ -186,6 +186,22 @@ local function backdropStyle(tooltipType)
     return ellesmereInstalled() and "flat" or "native"
 end
 
+-- A tooltip type's styles from build(), kept while settings, the default
+-- fonts (other addons can change the game's) and registered fonts stay the
+-- same. Nothing changes a style once built.
+local styleCaches = {}
+local function stylesFor(tooltipType, build)
+    local version, body, title, media = ns.settingsVersion or 0, bodyFont(tooltipType), titleFont(tooltipType),
+        ns.mediaVersion()
+    local cache = styleCaches[tooltipType]
+    if cache and cache.version == version and cache.body == body and cache.title == title and cache.media == media then
+        return cache.styles
+    end
+    local styles = build()
+    styleCaches[tooltipType] = { styles = styles, version = version, body = body, title = title, media = media }
+    return styles
+end
+
 local function styleOf(key, tooltipType)
     local element = ns.ELEMENT_BY_KEY[key]
     tooltipType = tooltipType or (element.tooltipType or "item")
@@ -997,6 +1013,8 @@ local function drawMaterial(panel, materialName)
     material:Show()
 end
 
+drawMaterial = probe("material", drawMaterial)
+
 local function finishPanel(panel, tooltip, y)
     panel:SetHeight(snap(panel, y + pad(panel) - 2))
     alignPanel(panel, tooltip)
@@ -1062,6 +1080,7 @@ ns.ui = {
     renderPreview = renderPreview,
     defaultHeaderAlpha = defaultHeaderAlpha,
     styleOf = styleOf,
+    stylesFor = stylesFor,
     alignPanel = alignPanel,
     pinPanel = pinPanel,
     shownPanel = function(tooltip)

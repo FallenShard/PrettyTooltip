@@ -69,6 +69,9 @@ function util.isSecret(value)
     return secretValue(value) or (type(value) == "table" and canAccessTable and not canAccessTable(value)) or false
 end
 local isSecret = util.isSecret
+-- The game's own test alone, for a value whose type is checked right after:
+-- an inaccessible table fails that check instead.
+util.secretValue = secretValue
 
 -- The client's Cyrillic Friz Quadrata (FRIZQT___CYR.TTF) has no "·" (U+00B7)
 -- and draws a box for it; its "∙" (U+2219) looks the same. The Latin faces
@@ -277,6 +280,26 @@ local function normalized(text)
     return (resolvePlurals(text):gsub("|n", "\n"))
 end
 
+-- fn of a text, kept for the last few hundred texts: readers try each line
+-- against dozens of formats. Hidden text is never a key, so it is not kept.
+local function remembered(fn)
+    local kept, count = {}, 0
+    return function(text)
+        if isSecret(text) then return fn(text) end
+        local found = kept[text]
+        if found == nil then
+            found = fn(text)
+            if count >= 512 then kept, count = {}, 0 end
+            kept[text], count = found, count + 1
+        end
+        return found
+    end
+end
+
+local normalText = remembered(normalized)
+-- The text as unformat compares it.
+local comparedText = remembered(function(text) return util.trim(normalized(text)) end)
+
 -- Text as a Lua pattern that matches it exactly.
 local function escapePattern(text)
     return (text:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"))
@@ -365,18 +388,19 @@ function util.unformat(text, format)
     -- A language can word one line in more than one way: { "...", "..." }.
     if type(format) == "table" then
         for _, each in ipairs(format) do
-            local found = util.pack(util.unformat(text, each))
-            if found[1] ~= nil then return unpack(found, 1, found.n) end
+            if util.unformat(text, each) ~= nil then return util.unformat(text, each) end
         end
         return
     end
     if type(text) ~= "string" or type(format) ~= "string" then return end
     local parsed = compiled(format)
-    text = util.trim(normalized(text))
+    text = comparedText(text)
     for _, pattern in ipairs(parsed.patterns) do
-        local found = { text:match(pattern) }
-        if found[1] then
+        -- Most texts tried were not printed from the format; find says so
+        -- without a table of captures.
+        if text:find(pattern) then
             if parsed.count == 0 then return true end
+            local found = { text:match(pattern) }
             local values = {}
             for index, argument in ipairs(parsed.order) do values[argument] = found[index] end
             return unpack(values, 1, parsed.count)
@@ -424,8 +448,8 @@ end
 -- and the space around the label do not count.
 function util.startsWith(text, label)
     if type(text) ~= "string" or type(label) ~= "string" then return false end
-    label = util.trim(normalized(label))
-    return label ~= "" and normalized(text):sub(1, #label) == label
+    label = comparedText(label)
+    return label ~= "" and normalText(text):sub(1, #label) == label
 end
 
 -- A number as the client printed it. group is the client's group separator
@@ -463,42 +487,54 @@ function util.safeText(value)
     return value
 end
 
+-- Hooks call this hundreds of times a refresh: only the results fn gave are checked.
+local function checked(ok, ...)
+    if not ok then return end
+    local count = select("#", ...)
+    local a, b, c, d = ...
+    if count > 0 and isSecret(a) or count > 1 and isSecret(b) or count > 2 and isSecret(c)
+        or count > 3 and isSecret(d) then return end
+    return a, b, c, d
+end
+
 -- Calls fn and gives back up to four of its results; nothing when fn is
 -- missing, fails, or any of them is hidden.
 function util.call(fn, ...)
     if isSecret(fn) or type(fn) ~= "function" then return end
-    for index = 1, select("#", ...) do
-        if isSecret(select(index, ...)) then return end
+    local count = select("#", ...)
+    if count == 1 then
+        if isSecret((...)) then return end
+    else
+        for index = 1, count do
+            if isSecret((select(index, ...))) then return end
+        end
     end
-    local ok, a, b, c, d = pcall(fn, ...)
-    if not ok or isSecret(a) or isSecret(b) or isSecret(c) or isSecret(d) then return end
-    return a, b, c, d
+    return checked(pcall(fn, ...))
 end
 
 -- Cosmetic integrations leave forbidden and protected native frames alone,
 -- including outside combat: adopting one can make later cleanup restricted.
 -- pcall contains API errors; it does not make a protected operation secure.
-local function restrictedFrame(frame, method)
-    local getter = frame[method]
-    if isSecret(getter) then return true end
-    if getter ~= nil then
-        if type(getter) ~= "function" then return true end
-        local ok, restricted = pcall(getter, frame)
-        return not ok or isSecret(restricted) or type(restricted) ~= "boolean" or restricted
-    end
-    return false
-end
-function util.canModify(frame)
-    if isSecret(frame) or (type(frame) ~= "table" and type(frame) ~= "userdata") then return false end
-    if restrictedFrame(frame, "IsForbidden") or restrictedFrame(frame, "IsProtected") then return false end
+-- In one protected call, as hooks ask hundreds of times a refresh: any error,
+-- or an answer other than a plain false, means restricted. A hidden answer
+-- fails its comparison or is unequal to false.
+local function unrestricted(frame)
+    local isForbidden, isProtected = frame.IsForbidden, frame.IsProtected
+    if isForbidden ~= nil and (type(isForbidden) ~= "function" or isForbidden(frame) ~= false) then return false end
+    if isProtected ~= nil and (type(isProtected) ~= "function" or isProtected(frame) ~= false) then return false end
     -- A frame can inherit a forbidden layout from the frame it is anchored to
     -- without IsForbidden saying so, and then every call on it fails; reading
     -- its width is a call allowed to fail. A width that is only hidden is not a
     -- restriction: in combat the game hides a tooltip's size along with its text.
     local getWidth = frame.GetWidth
     if isSecret(getWidth) then return false end
-    if type(getWidth) == "function" and not pcall(getWidth, frame) then return false end
+    if type(getWidth) == "function" then getWidth(frame) end
     return true
+end
+function util.canModify(frame)
+    if isSecret(frame) or (type(frame) ~= "table" and type(frame) ~= "userdata") then return false end
+    local ok, result = pcall(unrestricted, frame)
+    return ok and result
 end
 
 -- Anchor snapshots are replayed later, so every component must be readable.

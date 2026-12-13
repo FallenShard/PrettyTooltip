@@ -75,4 +75,22 @@ return function(test)
     test.check("a layout restricted by its anchor fails closed", util.canModify(frame), false)
     frame.GetWidth = function() return secret end
     test.check("a size that is only hidden is not a restriction", util.canModify(frame), true)
+    local answers = {}
+    for _, answer in ipairs({ secret, locked }) do
+        frame.IsProtected = function() return answer end
+        answers[#answers + 1] = util.canModify(frame)
+    end
+    frame.IsProtected = secret
+    answers[#answers + 1] = util.canModify(frame)
+    frame.IsProtected = true
+    answers[#answers + 1] = util.canModify(frame)
+    frame.GetWidth = secret
+    frame.IsProtected = nil
+    answers[#answers + 1] = util.canModify(frame)
+    test.check("hidden answers and hidden or odd methods fail closed", answers, { false, false, false, false, false })
+    frame.GetWidth = nil
+    test.check("with its own methods back the frame passes again", util.canModify(frame), true)
+    test.check("an inaccessible frame is rejected", util.canModify(locked), false)
+    test.check("a call with no results gives none", select("#", util.call(function() end)), 4)
+    test.check("a secret third result rejects the call", util.call(function() return 1, 2, secret end), nil)
 end

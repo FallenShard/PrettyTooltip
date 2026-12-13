@@ -68,6 +68,26 @@ return function(test)
     tick(panel, .3)
     flush()
     test.check("quiet tooltips still redraw when an addon rewrites a line in place", modelReads, before + 1)
+    before = modelReads
+    font:SetTextColor(1, 0, 0)
+    tick(panel, .3)
+    flush()
+    test.check("a color rewritten in place redraws too", modelReads, before + 1)
+    -- Against frames without a poll, as the harness's frames allocate too.
+    local function allocated(elapsed)
+        collectgarbage("collect")
+        collectgarbage("stop")
+        local memory = collectgarbage("count")
+        for _ = 1, 50 do tick(panel, elapsed) end
+        local used = collectgarbage("count") - memory
+        collectgarbage("restart")
+        return used
+    end
+    before = modelReads
+    local polls, frames = allocated(.3), allocated(.001)
+    flush()
+    test.check("polling an unchanged tooltip neither redraws nor allocates",
+        { modelReads, polls - frames < 1 }, { before, true })
 
     local oldAlpha = tooltip.SetAlpha
     local mutations = 0

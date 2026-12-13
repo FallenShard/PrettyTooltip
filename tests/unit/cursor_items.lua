@@ -250,4 +250,38 @@ return function(test)
     ns.setOption("cursorOffsetX", nil)
     ns.setOption("cursorOffsetY", nil)
     rawset(_G, "GetPhysicalScreenSize", nil)
+
+    -- In the game's fill an item is drawn at Show, after the cursor stage
+    -- placed the tooltip without that panel's height.
+    local filling
+    tooltip.GetProcessingTooltipInfo = function() return filling end
+    local function showInFill(id, dataType)
+        GameTooltip_SetDefaultAnchor(tooltip, UIParent)
+        local data = { type = dataType or 0, id = id, lines = item.lines }
+        tooltip._data, filling = data, { tooltipData = data }
+        world.postCalls[data.type][1](tooltip, data)
+        tooltip:Show()
+    end
+    tooltip:Hide()
+    flush()
+    showInFill(1)
+    test.check("an item drawn at Show hangs at the cursor in its first frame",
+        { panel:IsShown(), panel.contentPending, atCursor() }, { true, nil, true })
+    showInFill(2)
+    test.check("so does the next item, entered while the first is shown", { panel:GetWidth(), atCursor() },
+        { 300, true })
+    showInFill(1, 1)
+    tooltip:Hide()
+    showInFill(2)
+    test.check("and an item entered from a spell", { panel:GetHeight(), atCursor() }, { 196, true })
+    local inFillSteady = true
+    for index = 1, 12 do
+        if index % 3 == 0 then tooltip:Hide() end
+        x, y = x + 3, y + 2
+        showInFill(index % 2 + 1, index % 4 == 0 and 1 or 0)
+        if not atCursor() then inFillSteady = false end
+        if index % 4 == 0 then flush() end
+    end
+    flush()
+    test.check("rapid hovers drawn at Show stay at the cursor", inFillSteady and atCursor(), true)
 end

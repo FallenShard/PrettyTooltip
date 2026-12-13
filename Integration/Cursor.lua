@@ -223,6 +223,10 @@ function ns.Cursor.register()
         end
     end
     follower:SetScript("OnUpdate", probe("cursor follow", function() refresh() end))
+    -- An item panel drawn when the game shows the tooltip, after this stage.
+    function ns.Cursor.drawn(tooltip)
+        if tooltip == GameTooltip and cursorKey then refresh() end
+    end
 
     -- Hide in Combat parks the game's tooltip and its comparisons off the
     -- screen, again on every anchor, show, and fill (Integration/Native.lua).

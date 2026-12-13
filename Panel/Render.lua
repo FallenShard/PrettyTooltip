@@ -166,6 +166,8 @@ local function fitWidth(panel, view)
     return math.max(view.minWidth or ui.minWidth(panel), math.min(ui.MAX_WIDTH, math.ceil(need + 2 * pad(panel))))
 end
 
+fitWidth = ui.probe("measure", fitWidth)
+
 -- The space a divider shows below its line, and a rule: one after a section
 -- shows as much above its line, counting in what the section's last row left
 -- under its letters. A separator's own before overrides it.

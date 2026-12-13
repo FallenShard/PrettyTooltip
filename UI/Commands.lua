@@ -102,7 +102,11 @@ local function handleCommand(message)
     local bench = wanted == "bench" and "" or wanted:match("^bench([%s%d].*)$")
     if bench then
         local count, label = bench:match("^%s*(%d*)%s*(.-)$")
-        if ns.perfBench then ns.perfBench(bounded(count, 8, 200, 24), label) end
+        if count == "" and label == "calls" then
+            if ns.benchCalls then ns.benchCalls() end
+        elseif ns.perfBench then
+            ns.perfBench(bounded(count, 8, 200, 24), label)
+        end
         return
     end
     -- /ptip trace [seconds]: what the tooltips do while the player hovers.

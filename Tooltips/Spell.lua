@@ -674,7 +674,7 @@ end
 
 -- The style parts a spell draws with: every spell part, a client's too
 -- (Core/Settings.lua's ns.ELEMENTS), and the ones all tooltips share.
-local function spellStyles()
+local function buildSpellStyles()
     local styles = {}
     for _, element in ipairs(ns.ELEMENTS) do
         if element.tooltipType == "spell" or element.tooltipType == "shared" then
@@ -683,6 +683,7 @@ local function spellStyles()
     end
     return styles
 end
+local function spellStyles() return ui.stylesFor("spell", buildSpellStyles) end
 
 -- What the panel shows, for Panel/Render.lua to draw. Each spell's body,
 -- its own and a nested one's, is drawn here as one custom section. more,
