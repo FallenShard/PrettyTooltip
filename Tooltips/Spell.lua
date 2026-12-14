@@ -761,11 +761,16 @@ local function spellView(panel, model, more)
         iconSize = ICON_SIZE,
         header = header,
         sections = sections,
+        school = school,
     }
 end
 
 local function renderSpell(panel, tooltip, model)
-    ui.renderView(panel, tooltip, spellView(panel, model))
+    local view = spellView(panel, model)
+    ui.renderView(panel, tooltip, view)
+    -- The element is white, in the school's color: the default or the style editor's.
+    local tint = ns.option("schoolTexture") and ns.Palette.school(view.school)
+    ui.drawMaterial(panel, tint and view.school, ns.option("schoolTextureAlpha"), tint)
 end
 ui.spellView = spellView
 

@@ -40,6 +40,7 @@ return function(test)
     -- Capture the views built by the real renderers, before the frame drawing.
     local view
     ns.ui.renderView = function(_, _, value) view = value end
+    ns.ui.drawMaterial = function() end
     local spell = ns.ui.spellModel({ name = "Fireball", description = { "Deals 40 Fire damage." } })
     ns.TooltipTypes[1].render({}, nil, spell)
     test.check("the spell tint uses the live school color", view.tint, { 1, 0, 0 })

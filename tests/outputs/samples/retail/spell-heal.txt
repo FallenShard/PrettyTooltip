@@ -75,3 +75,4 @@ text at 19,178 w=210 size=11 rgb=0.82,0.78,0.71 "Healing per Mana"
 text at 241,178 w=24 size=11 rgb=0.82,0.78,0.71 "1.33"
 texture at 19,198 246x1 rgb=0.5,0.5,0.54,0.45 WHITE8X8
 text at 19,207 w=246 size=11 rgb=0.6,0.6,0.63 "Spell ID: 635"
+texture at 0,0 0x0 rgb=0.98,0.73,0.22,0.5 school-holy

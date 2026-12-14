@@ -371,6 +371,11 @@ L["On: Cloth, leather, mail, and plate items show their material over the panel'
     "Вкл.: у предметов из ткани, кожи, кольчуги и лат поверх фона панели виден их материал, мягкими пятнами; у ожерелий, колец, аксессуаров, реликвий и предметов для левой руки — бархат с золотой нитью.\n\nВыкл.: однотонный фон."
 L["Armor Texture Opacity"] = "Непрозрачность текстуры брони"
 L["How strongly the material shows over the background."] = "Насколько сильно материал виден поверх фона."
+L["School Texture"] = "Текстура школы"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "Вкл.: заклинания школ огня, льда, природы, тьмы, тайной магии и света показывают свою стихию поверх фона панели мягкими пятнами в цвете своей школы: тлеющий дым, ледник в холодном свете, пятна солнечного света, клубящийся дым, звёздную печать или лучи света.\n\nВыкл.: простой фон."
+L["School Texture Opacity"] = "Непрозрачность текстуры школы"
+L["How strongly the element shows over the background."] = "Насколько сильно стихия видна поверх фона."
 L["Abbreviated Equip Effects"] = "Краткие эффекты «Если на персонаже»"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Там, где показывается игровая подсказка предмета, в макете Blizzard или для предметов без оформления, эффекты «Если на персонаже» сокращаются, например до +1% к вероятности критического удара, а игровые цвета сохраняются, кроме силы заклинаний и эффектов при попадании, которые окрашены в цвета характеристик. Удерживайте клавишу игровой подсказки, чтобы увидеть полный текст."

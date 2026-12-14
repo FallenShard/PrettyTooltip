@@ -52,6 +52,9 @@ local DEFAULTS = {
     -- The armor type's material over item panels, and its opacity.
     armorTexture = true,
     armorTextureAlpha = .5,
+    -- The spell school's element over spell panels, and its opacity.
+    schoolTexture = true,
+    schoolTextureAlpha = .5,
     -- The item's rarity, "Epic", last in its subtitle.
     itemRarity = false,
     -- Whether the item's appearance is collected, in the footer. Off, only the

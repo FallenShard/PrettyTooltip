@@ -376,6 +376,11 @@ L["On: Cloth, leather, mail, and plate items show their material over the panel'
     "켜기: 천, 가죽, 사슬, 판금 아이템의 패널 배경 위에 그 재질이 부드러운 얼룩으로 표시됩니다. 목걸이, 반지, 장신구, 성물, 보조장비에는 금실을 수놓은 벨벳이 표시됩니다.\n\n끄기: 무늬 없는 배경입니다."
 L["Armor Texture Opacity"] = "방어구 질감 불투명도"
 L["How strongly the material shows over the background."] = "배경 위에 재질이 얼마나 강하게 보이는지 정합니다."
+L["School Texture"] = "주문 계열 질감"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "켜기: 화염, 냉기, 자연, 암흑, 비전, 신성 주문이 패널 배경 위에 각자의 원소를 주문 계열 색상의 부드러운 얼룩으로 표시합니다. 이글거리는 연기, 차가운 빛 속의 빙하, 얼룩진 햇살, 소용돌이치는 연기, 별빛 문양, 빛줄기입니다.\n\n끄기: 무늬 없는 배경입니다."
+L["School Texture Opacity"] = "주문 계열 질감 불투명도"
+L["How strongly the element shows over the background."] = "배경 위에 원소가 얼마나 강하게 보이는지 정합니다."
 L["Abbreviated Equip Effects"] = "착용 효과 줄여 표시"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "블리자드 레이아웃이나 꾸미지 않는 아이템처럼 게임의 아이템 툴팁이 보일 때, 착용 효과를 치명타 확률 +1%처럼 줄여 표시합니다. 게임 색상을 유지하되 주문력과 적중 시 발동 효과에는 능력치 색상을 씁니다. 기본 툴팁 보조키를 누르면 전체 문구를 표시합니다."

@@ -69,3 +69,4 @@ text at 19,133 w=270 size=12 rgb=0.92,0.87,0.76 "Summons a whirling tornado arou
 text at 19,180 w=270 size=12 rgb=0.92,0.87,0.76 "Deals reduced damage beyond |cffA6DB7E5|r targets."
 texture at 19,201 270x1 rgb=0.5,0.5,0.54,0.45 WHITE8X8
 text at 19,210 w=270 size=11 rgb=0.6,0.6,0.63 "Spell ID: 116847"
+texture at 0,0 0x0 rgb=0.5,0.8,0.28,0.5 school-nature

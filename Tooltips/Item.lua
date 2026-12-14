@@ -1846,7 +1846,7 @@ itemView = probe("item view", itemView)
 
 local function render(panel, tooltip, model)
     ui.renderView(panel, tooltip, itemView(panel, model))
-    ui.drawMaterial(panel, ns.option("armorTexture") and model.material)
+    ui.drawMaterial(panel, ns.option("armorTexture") and model.material, ns.option("armorTextureAlpha"))
 end
 render = probe("render item", render)
 

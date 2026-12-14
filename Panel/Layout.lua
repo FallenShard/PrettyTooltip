@@ -986,13 +986,20 @@ end
 local MATERIAL_TILE = 512
 -- Must match EDGE_MARGIN in art/make_armor.py.
 local EDGE_MARGIN = 24
--- Each is art/armor-<name>.tga: an armor type's material, or jewellery's velvet.
-local MATERIALS = { Cloth = true, Leather = true, Mail = true, Plate = true, Jewelry = true }
+-- Each name's file in art/: an armor type's material, jewellery's velvet, or a
+-- spell school's element (art/make_schools.py).
+local MATERIALS = {
+    Cloth = "armor-cloth", Leather = "armor-leather", Mail = "armor-mail", Plate = "armor-plate",
+    Jewelry = "armor-jewelry", Fire = "school-fire", Frost = "school-frost", Nature = "school-nature",
+    Shadow = "school-shadow", Arcane = "school-arcane", Holy = "school-holy",
+}
 
--- The material tiled over the panel under a 9-sliced edge fade.
-local function drawMaterial(panel, materialName)
+-- The material tiled over the panel under a 9-sliced edge fade; tint colors a
+-- white one, as a school's element.
+local function drawMaterial(panel, materialName, alpha, tint)
     local width, height = util.number(panel:GetWidth()), util.number(panel:GetHeight())
-    if not (materialName and MATERIALS[materialName] and width and height) then return end
+    local file = materialName and MATERIALS[materialName]
+    if not (file and width and height) then return end
     local material = panel.material
     if not material then
         material = panel:CreateTexture(nil, "BORDER", nil, -8)
@@ -1007,9 +1014,13 @@ local function drawMaterial(panel, materialName)
         material:AddMaskTexture(edge)
         panel.material = material
     end
-    material:SetTexture(ART .. "armor-" .. materialName:lower(), "REPEAT", "REPEAT")
+    material:SetTexture(ART .. file, "REPEAT", "REPEAT")
     material:SetTexCoord(0, width / MATERIAL_TILE, 0, height / MATERIAL_TILE)
-    material:SetVertexColor(1, 1, 1, ns.option("armorTextureAlpha"))
+    if tint then
+        material:SetVertexColor(tint[1], tint[2], tint[3], alpha)
+    else
+        material:SetVertexColor(1, 1, 1, alpha)
+    end
     material:Show()
 end
 

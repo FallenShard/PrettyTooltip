@@ -400,6 +400,11 @@ L["On: Cloth, leather, mail, and plate items show their material over the panel'
 L["Armor Texture Opacity"] = "Deckkraft der Rüstungstextur"
 L["How strongly the material shows over the background."] =
     "Wie stark das Material über dem Hintergrund erscheint."
+L["School Texture"] = "Schultextur"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "Ein: Feuer-, Frost-, Natur-, Schatten-, Arkan- und Heiligzauber zeigen ihr Element in weichen Flecken und in der Farbe ihrer Schule über dem Hintergrund des Panels: glühenden Rauch, Gletschereis in kaltem Licht, gesprenkeltes Sonnenlicht, wirbelnden Rauch, ein Siegel unter Sternen oder Lichtstrahlen.\n\nAus: Ein schlichter Hintergrund."
+L["School Texture Opacity"] = "Deckkraft der Schultextur"
+L["How strongly the element shows over the background."] = "Wie stark das Element über dem Hintergrund erscheint."
 L["Abbreviated Equip Effects"] = "Gekürzte Anlegen-Effekte"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Wo der Gegenstands-Tooltip des Spiels erscheint, im Blizzard-Layout oder bei nicht neu gestalteten Gegenständen, werden seine Anlegen-Effekte gekürzt, etwa zu +1% Kritische Trefferchance, und die Farben des Spiels bleiben, außer bei Zaubermacht und Trefferchance-Effekten in ihren Wertefarben. Haltet die Zusatztaste für den Standard-Tooltip für den vollen Wortlaut."

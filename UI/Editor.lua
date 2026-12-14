@@ -2015,6 +2015,19 @@ end, function(value)
 end, 0, 100, "%"), ownSetting("item", optionSetting("armorTextureAlpha")), function()
     return itemsPage() and ns.option("armorTexture")
 end, "How strongly the material shows over the background.")
+local spellsPage = forTypes("spell")
+toggles({ { "School Texture", "schoolTexture", "On: Fire, frost, nature, shadow, arcane, and holy spells show "
+    .. "their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier "
+    .. "ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain "
+    .. "background." } }, spellsPage)
+ownSetting("spell", optionSetting("schoolTexture"))
+row("School Texture Opacity", slider(FIELD_WIDTH, function()
+    return math.floor(ns.option("schoolTextureAlpha") * 100 + .5)
+end, function(value)
+    ns.setOption("schoolTextureAlpha", value ~= 50 and value / 100 or nil)
+end, 0, 100, "%"), ownSetting("spell", optionSetting("schoolTextureAlpha")), function()
+    return spellsPage() and ns.option("schoolTexture")
+end, "How strongly the element shows over the background.")
 row("Class Colors", colorSwatches(ns.Palette.CLASSES, "classColor", ns.Palette.classColor, function()
     if ns.Palette.addonClassColors() then
         return L["Your class colors addon sets these; the colors chosen here apply without it."]

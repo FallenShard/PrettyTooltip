@@ -401,6 +401,11 @@ L["On: Cloth, leather, mail, and plate items show their material over the panel'
 L["Armor Texture Opacity"] = "Opacidade da textura de armadura"
 L["How strongly the material shows over the background."] =
     "Com que intensidade o material aparece sobre o fundo."
+L["School Texture"] = "Textura da escola"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "Ativado: Feitiços de Fogo, Gelo, Natureza, Sombra, Arcano e Sagrado mostram seu elemento sobre o fundo do painel, em manchas suaves e na cor da sua escola: fumaça incandescente, gelo glacial sob luz fria, luz do sol salpicada, fumaça rodopiante, um selo estrelado ou feixes de luz.\n\nDesativado: Um fundo liso."
+L["School Texture Opacity"] = "Opacidade da textura da escola"
+L["How strongly the element shows over the background."] = "Com que intensidade o elemento aparece sobre o fundo."
 L["Abbreviated Equip Effects"] = "Efeitos de Equipado abreviados"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Onde a dica de item do jogo aparece, no layout Blizzard ou com itens não redesenhados, os efeitos de Equipado são encurtados, como +1% Chance de acerto crítico, e as cores do jogo mantidas, exceto o poder mágico e os efeitos de chance ao acertar, nas cores de atributo. Segure a tecla para a dica do jogo para ver o texto completo."

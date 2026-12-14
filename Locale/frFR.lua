@@ -398,6 +398,11 @@ L["On: Cloth, leather, mail, and plate items show their material over the panel'
 L["Armor Texture Opacity"] = "Opacité de la texture d'armure"
 L["How strongly the material shows over the background."] =
     "L'intensité avec laquelle la matière apparaît sur le fond."
+L["School Texture"] = "Texture d'école"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "Activé : Les sorts de Feu, de Givre, de Nature, d'Ombre, d'Arcanes et du Sacré montrent leur élément sur le fond du panneau, par taches douces et dans la couleur de leur école : fumée rougeoyante, glace de glacier sous une lumière froide, soleil tamisé, fumée tourbillonnante, un sceau étoilé ou rayons de lumière.\n\nDésactivé : Un fond uni."
+L["School Texture Opacity"] = "Opacité de la texture d'école"
+L["How strongly the element shows over the background."] = "L'intensité avec laquelle l'élément apparaît sur le fond."
 L["Abbreviated Equip Effects"] = "Effets Équipé abrégés"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Là où l'infobulle d'objet du jeu s'affiche, dans la mise en page Blizzard ou pour les objets non restylés, ses effets Équipé sont raccourcis, comme +1% Chances de coup critique, et les couleurs du jeu gardées, sauf la puissance des sorts et les effets Chances quand vous touchez, dans leurs couleurs de caractéristique. Maintenez la touche pour l'infobulle du jeu pour le libellé complet."

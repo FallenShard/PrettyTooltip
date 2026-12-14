@@ -374,6 +374,11 @@ L["On: Cloth, leather, mail, and plate items show their material over the panel'
     "开启：布甲、皮甲、锁甲和板甲物品在面板背景上以柔和的斑块显示其材质；项链、戒指、饰品、圣物和副手物品显示带金线的天鹅绒。\n\n关闭：纯色背景。"
 L["Armor Texture Opacity"] = "护甲纹理不透明度"
 L["How strongly the material shows over the background."] = "材质在背景上显示的强度。"
+L["School Texture"] = "法术学派纹理"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "开启：火焰、冰霜、自然、暗影、奥术和神圣法术会在面板背景上以柔和的斑块、按其学派颜色显示其元素：灼热的烟雾、冷光中的冰川、斑驳的阳光、翻涌的烟雾、星光法印或光束。\n\n关闭：纯色背景。"
+L["School Texture Opacity"] = "法术学派纹理不透明度"
+L["How strongly the element shows over the background."] = "元素在背景上显示的强度。"
 L["Abbreviated Equip Effects"] = "简化装备效果"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "在显示游戏物品提示时（暴雪布局或未重绘的物品），将装备效果缩短为+1%爆击几率等简短文字。保留游戏颜色，法术强度和击中时触发的效果则使用属性颜色。按住原版提示修饰键可查看完整文字。"
