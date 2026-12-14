@@ -87,6 +87,9 @@ local STATS = {
 
     ATTACK_POWER = { category = "Attack", name = mod("ATTACK_POWER_SHORT") },
     RANGED_ATTACK_POWER = { category = "Attack", name = mod("RANGED_ATTACK_POWER_SHORT") },
+    FERAL_ATTACK_POWER = { category = "Attack", name = L["Feral Attack Power"] },
+    RANGED_ATTACK_SPEED = { category = "Attack", name = L["Ranged Attack Speed"], percent = true },
+    RANGED_HIT_CHANCE = { category = "Attack", name = L["Ranged Hit Chance"], percent = true },
     ATTACK_POWER_VS = { category = "Attack", name = L["Attack Power vs %s"], each = "creature" },
     HIT_CHANCE = { category = "Attack", name = L["Hit Chance"], percent = true },
     CRIT_CHANCE = { category = "Attack", name = L["Critical Strike Chance"], percent = true },

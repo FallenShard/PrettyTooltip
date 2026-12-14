@@ -18,6 +18,14 @@ return function(test)
         "Equip: Increases damage done by Fire spells and effects by up to 20."), { "+20 Fire Spell Damage Power" })
     test.check("enUS: a chance in percent", stats.rewrite("Equip: Improves your chance to hit by 1%."),
         { "+1% Hit Chance" })
+    test.check("enUS: feral attack power",
+        stats.rewrite("Equip: +420 Attack Power in Cat, Bear, and Dire Bear forms only."), { "+420 Feral Attack Power" })
+    test.check("enUS: a quiver's ranged attack speed", stats.rewrite("Equip: Increases ranged attack speed by 15%."),
+        { "+15% Ranged Attack Speed" })
+    test.check("enUS: ranged hit chance",
+        stats.rewrite("Equip: Improves your chance to hit with ranged weapons by 1.0%."), { "+1.0% Ranged Hit Chance" })
+    test.check("enUS: feral attack power colored as attack",
+        select(2, stats.styleStat("+420 Feral Attack Power", true, false)), "|cffFAA365+420|r |cffF7C5A5Feral Attack Power|r")
     test.check("enUS: a resistance line", key(stats.read("+5 Fire Resistance")), { "RESISTANCE", "+", "5", "Fire" })
     test.check("enUS: all resistances, as the game words them", key(stats.read("+5 to All Resistances")),
         { "ALL_RESISTANCES", "+", "5" })
