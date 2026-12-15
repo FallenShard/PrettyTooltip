@@ -385,6 +385,11 @@ L["The small diamond before each stat; enchants use a green one."] =
 L["Use Expertise Label"] = "Utiliser le libellé Expertise"
 L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] =
     "Activé : les effets d'équipement qui réduisent les chances que vos attaques soient esquivées ou parées s'affichent comme de l'expertise, en +1.0% Expertise, le nom de la feuille de personnage.\n\nDésactivé : en +1.0% Réduction d'esquive/parade ennemie."
+L["+%s mana per 5 sec while not casting"] = "+%s points de mana toutes les 5 s hors incantation"
+L["+%s mana per 5 sec while casting"] = "+%s points de mana toutes les 5 s pendant l'incantation"
+L["Mana from Spirit"] = "Mana de l'Esprit"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "Pour un paladin, les objets avec de l'Esprit montrent combien de mana le leur rend hors incantation et, avec le talent qui en conserve 15 % par rang, pendant l'incantation."
 L["Stat Colors"] = "Couleurs des caractéristiques"
 L["Primary Stat Colors"] = "Couleurs des caractéristiques principales"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

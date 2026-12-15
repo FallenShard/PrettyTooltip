@@ -364,6 +364,11 @@ L["Stat Markers"] = "屬性標記"
 L["The small diamond before each stat; enchants use a green one."] = "每項屬性前的小菱形，附魔使用綠色標記。"
 L["Use Expertise Label"] = "使用熟練標籤"
 L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] = "開啟：降低攻擊被閃躲或招架機率的裝備效果依角色視窗的名稱顯示為熟練，如 +1.0% 熟練。\n\n關閉：顯示為 +1.0% 敵人閃躲/招架降低。"
+L["+%s mana per 5 sec while not casting"] = "非施法時每5秒恢復+%s法力"
+L["+%s mana per 5 sec while casting"] = "施法時每5秒恢復+%s法力"
+L["Mana from Spirit"] = "精神法力"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "聖騎士的帶有精神的物品會顯示其精神在非施法時恢復的法力，擁有每級保留其中15%的天賦時，也顯示施法時的恢復量。"
 L["Stat Colors"] = "屬性顏色"
 L["Primary Stat Colors"] = "主要屬性顏色"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

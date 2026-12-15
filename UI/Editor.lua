@@ -1912,6 +1912,8 @@ local DETAIL_TOGGLES = {
     { "Use Expertise Label", "itemExpertise", "On: Equip effects that reduce your chance to be dodged or parried read "
         .. "as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry "
         .. "Reduction.", types = { "item" } },
+    { "Mana from Spirit", "spiritRegen", "For a paladin, items with Spirit show the mana theirs restores while not "
+        .. "casting and, with Reverence, which keeps 15% of it going per rank, while casting.", types = { "item" } },
     { "Abbreviated Equip Effects", "liteWording", "Where the game's own item tooltip shows, in the Blizzard layout or with "
         .. "items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's "
         .. "colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default "

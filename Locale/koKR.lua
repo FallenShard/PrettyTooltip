@@ -364,6 +364,11 @@ L["Stat Markers"] = "능력치 표시 기호"
 L["The small diamond before each stat; enchants use a green one."] = "각 능력치 앞에 작은 마름모를 표시합니다. 마법부여에는 녹색을 사용합니다."
 L["Use Expertise Label"] = "숙련 이름 사용"
 L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] = "켜기: 공격이 회피되거나 무기 막기에 막힐 확률을 줄이는 착용 효과를 캐릭터 창의 이름대로 숙련 +1.0%로 표시합니다.\n\n끄기: 적의 회피/무기 막기 감소 +1.0%로 표시합니다."
+L["+%s mana per 5 sec while not casting"] = "주문 시전 외 5초마다 마나 +%s"
+L["+%s mana per 5 sec while casting"] = "주문 시전 중 5초마다 마나 +%s"
+L["Mana from Spirit"] = "정신력 마나"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "성기사는 정신력이 있는 아이템에 그 정신력이 주문 시전 외에 회복하는 마나를 표시하고, 특성 단계당 그중 15%를 유지하는 특성이 있으면 시전 중 회복량도 표시합니다."
 L["Stat Colors"] = "능력치 색상"
 L["Primary Stat Colors"] = "주요 능력치 색상"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

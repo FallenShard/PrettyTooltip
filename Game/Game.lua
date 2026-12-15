@@ -354,6 +354,19 @@ function game.hasAura(spellID)
     return call(getter, spellID) ~= nil
 end
 
+-- Whether the player has the aura, and its effect's value by index from 1:
+-- nil when the game hides it.
+function game.auraPoints(spellID, index)
+    local getter = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
+    if not getter then return false end
+    local aura = call(getter, spellID)
+    if aura == nil then return false end
+    if isSecret(aura) or type(aura) ~= "table" or isSecret(aura.points) or type(aura.points) ~= "table" then
+        return true
+    end
+    return true, number(aura.points[index])
+end
+
 -- The player's rank in a talent, by its trait node; 0 when not taken.
 function game.talentRank(nodeID)
     if not (C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_Traits and C_Traits.GetNodeInfo) then return 0 end

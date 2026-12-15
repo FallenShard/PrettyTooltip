@@ -362,6 +362,11 @@ L["Stat Markers"] = "属性标记"
 L["The small diamond before each stat; enchants use a green one."] = "每项属性前的小菱形，附魔使用绿色标记。"
 L["Use Expertise Label"] = "使用精准标签"
 L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] = "开启：降低攻击被躲闪或招架几率的装备效果按角色面板的名称显示为精准，如 +1.0% 精准。\n\n关闭：显示为 +1.0% 敌人躲闪/招架降低。"
+L["+%s mana per 5 sec while not casting"] = "非施法时每5秒恢复+%s法力值"
+L["+%s mana per 5 sec while casting"] = "施法时每5秒恢复+%s法力值"
+L["Mana from Spirit"] = "精神法力"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "圣骑士的带有精神的物品会显示其精神在非施法时恢复的法力，拥有每级保留其中15%的天赋时，也显示施法时的恢复量。"
 L["Stat Colors"] = "属性颜色"
 L["Primary Stat Colors"] = "主要属性颜色"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

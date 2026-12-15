@@ -387,6 +387,11 @@ L["The small diamond before each stat; enchants use a green one."] =
 L["Use Expertise Label"] = "Bezeichnung Waffenkunde verwenden"
 L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] =
     "Ein: Anlegeeffekte, die die Chance verringern, dass Gegner Euren Angriffen ausweichen oder sie parieren, lauten Waffenkunde, als +1.0% Waffenkunde, wie im Charakterfenster.\n\nAus: Als +1.0% Verringertes Ausweichen/Parieren des Gegners."
+L["+%s mana per 5 sec while not casting"] = "+%s Mana alle 5 Sek. ohne Zaubern"
+L["+%s mana per 5 sec while casting"] = "+%s Mana alle 5 Sek. beim Zaubern"
+L["Mana from Spirit"] = "Mana durch Willenskraft"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "Für Paladine zeigen Gegenstände mit Willenskraft, wie viel Mana ihre ohne Zaubern wiederherstellt, und mit dem Talent, das pro Rang 15% davon beim Zaubern weiterlaufen lässt, auch beim Zaubern."
 L["Stat Colors"] = "Wertefarben"
 L["Primary Stat Colors"] = "Farben der Primärwerte"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =

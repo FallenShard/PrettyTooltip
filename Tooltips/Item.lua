@@ -176,6 +176,65 @@ local function addExtra(model, left, right, leftColor, rightColor)
     row.color, row.rightColor = leftColor, rightColor
 end
 
+-- Forever's Spirit restores 6.25 + 0.125 mana a second per point out of
+-- casting, and a paladin's Reverence keeps 15% of it going while casting at
+-- rank 1, 30% at rank 2. The game's own while-casting figure leaves it out.
+local REVERENCE_NODE, REVERENCE_PERCENT, MANA_PER_SPIRIT = 110871, { 15, 30 }, .125
+
+-- What raises total Spirit by a percent, each multiplying the rest: { percent
+-- (build 71346), its effect, a passive the player knows rather than an aura }.
+local SPIRIT_PERCENT = {
+    [20598] = { 10, 1, true }, -- The Human Spirit
+    [429836] = { 5, 1 }, -- Anointed By Light
+    [20217] = { 10, 1 }, [25898] = { 10, 1 }, [1213408] = { 10, 1 }, -- Blessing of Kings
+    [24425] = { 15, 3 }, [355365] = { 15, 3 }, [473476] = { 15, 3 }, -- Zandalar
+    [459610] = { 15, 3 }, -- Wanderer's Resolve
+    [446695] = { 8, 3 }, [446698] = { 8, 3 }, -- Fervor of the Temple Explorer
+    [409583] = { 10, 1 }, -- Heart of the Lion
+    [370552] = { 5, 1 }, -- Skeletal Artifact
+    [1230098] = { 8, 1 }, -- Boosted Stats
+}
+
+-- The player's total Spirit per point of Spirit on gear.
+local function spiritMultiplier(game)
+    local multiplier = 1
+    for spellID, effect in pairs(SPIRIT_PERCENT) do
+        local present, percent = false, nil
+        if game.auraPoints then present, percent = game.auraPoints(spellID, effect[2]) end
+        if not present and effect[3] then present = game.knowsSpell and game.knowsSpell(spellID) end
+        if present then multiplier = multiplier * (1 + (percent or effect[1]) / 100) end
+    end
+    return multiplier
+end
+
+-- The mana every 5 sec, to two decimals: "+2.25", "+3".
+local function perFive(mana)
+    return "+" .. (string.format("%.2f", math.floor(mana * 100 + .5) / 100):gsub("0+$", ""):gsub("%.$", ""))
+end
+
+-- The mana the item's Spirit restores for a paladin, out of casting and with
+-- Reverence while casting: a detail shown after the disenchant results.
+local function readSpiritRegen(model, game)
+    if not ns.option("spiritRegen") then return end
+    local spirit = 0
+    for _, row in ipairs(model.primary) do
+        local stat = ns.Stats.read(plainText(row.left))
+        if stat and stat.key == "SPIRIT" then spirit = spirit + (tonumber(stat.amount) or 0) * (stat.sign == "-" and -1 or 1) end
+    end
+    if spirit <= 0 then return end
+    local _, classFile = game.unitClass("player")
+    if util.readable(classFile) ~= "PALADIN" then return end
+    local mana = spirit * spiritMultiplier(game) * MANA_PER_SPIRIT * 5
+    local mp5 = perFive(mana)
+    local rows = { { text = util.fill(L["+%s mana per 5 sec while not casting"], mp5:sub(2)), amount = mp5 } }
+    local percent = REVERENCE_PERCENT[game.talentRank and game.talentRank(REVERENCE_NODE) or 0]
+    if percent then
+        mp5 = perFive(mana * percent / 100)
+        rows[2] = { text = util.fill(L["+%s mana per 5 sec while casting"], mp5:sub(2)), amount = mp5 }
+    end
+    model.spiritRegen = rows
+end
+
 local UNUSABLE_COLOR = colors.unmet
 
 local function unusable(text, color)
@@ -1057,7 +1116,10 @@ local function readModel(tooltip, data, game)
     end
     placeLevelRequirement(model)
     placeMadeBy(model)
-    if not recipe then addAppearance(model, itemInfo, game) end
+    if not recipe then
+        addAppearance(model, itemInfo, game)
+        readSpiritRegen(model, game)
+    end
     addKinds(model, itemType)
     withBagSlots(model)
     if model.created then withBagSlots(model.created) end
@@ -1803,6 +1865,18 @@ local function itemView(panel, model)
         section({ separator = { divider = GOLD_RULE, before = sectioned and DIVIDER_AFTER or 0 }, kind = "rows",
             rows = { disenchantHeading(model.disenchant) }, style = styles.disenchant, color = FLAVOR_GOLD, gap = 4 })
         section({ kind = "rows", rows = disenchantRows(model.disenchant), style = styles.disenchant,
+            color = DISENCHANT_TEXT, gap = 2 })
+        sectioned = true
+    end
+    if model.spiritRegen and ns.showsDetail("spiritRegen", panel) then
+        local underDisenchant = model.disenchant and ns.showsDetail("disenchant", panel)
+        local statColors, rows = ns.option("statColors"), {}
+        for index, row in ipairs(model.spiritRegen) do
+            rows[index] = { left = ns.Stats.styleAmount(row.text, row.amount, "Mana", statColors), right = "" }
+        end
+        section({ separator = underDisenchant and { space = 4 }
+                or { divider = GOLD_RULE, before = sectioned and DIVIDER_AFTER or 0 },
+            kind = "rows", rows = rows, style = styles.disenchant,
             color = DISENCHANT_TEXT, gap = 2 })
         sectioned = true
     end

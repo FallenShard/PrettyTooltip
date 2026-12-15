@@ -280,6 +280,15 @@ local function colorizeStat(text, colors)
     return colorValue(printed, first, last, value, name)
 end
 
+-- Text with an amount the stat rows do not read, as an item's mana from
+-- Spirit: the amount in a category's color and the rest in its name's shade.
+function stats.styleAmount(text, amount, category, colors)
+    local first, last = text:find(amount, 1, true)
+    if not (colors and first) then return text end
+    local value, name = categoryColors(category)
+    return colorValue(text, first, last, value, name)
+end
+
 -- Whether a stat row is a spell's: spell power and its schools, spell hit,
 -- crit, and penetration, and healing power. Lite mode colors only these.
 function stats.isMagical(text)

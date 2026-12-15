@@ -66,6 +66,8 @@ local DEFAULTS = {
     statMarkers = true,
     -- Less chance to be dodged or parried as +1.0% Expertise, not Enemy Dodge/Parry Reduction.
     itemExpertise = false,
+    -- The mana an item's Spirit restores, for a paladin: out of casting, and while casting with Reverence.
+    spiritRegen = false,
     -- A weapon's damage on the large line, its DPS and speed under it.
     swapDamage = false,
     itemLevelBadge = true,
