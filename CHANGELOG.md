@@ -1,3 +1,19 @@
+# PrettyTooltip 1.5.6
+
+## Tooltips
+
+- Item tooltips on EllesmereUI's character sheet should no longer jump up when Shift shows the comparisons.
+
+## Items
+
+- "Equip: Reduces chance to be Dodged or Parried by 1.0%." now shows as a stat, **+1.0% Enemy Dodge/Parry Reduction**, in the attack colors.New option **Tooltips > Items > Item Details > Use Expertise Label** shows that stat as **+1.0% Expertise** instead. Off by default.
+- Feral attack power ("+N Attack Power in Cat, Bear, and Dire Bear forms only."), ranged attack speed on quivers and ammo pouches, and ranged hit chance now show as stats: **Feral Attack Power**, **Ranged Attack Speed**, and **Ranged Hit Chance**. This works on English clients.
+- New option **Tooltips > Items > Item Details > Mana from Spirit** shows how much mana per 5 seconds an item's Spirit restores while not casting, and, with Reverence, while casting. Off by default. Currently only supports Paladin's Reverence talent for in-combat option.
+
+## Spells
+
+- New option **Tooltips > Spells > Spell Details > School Texture** shows fire, frost, nature, shadow, arcane, and holy spells over a soft procedural texture in their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light. It follows the school colors you set. **School Texture Opacity** sets its strength. On by default.
+
 # PrettyTooltip 1.5.5
 
 ## Tooltips
