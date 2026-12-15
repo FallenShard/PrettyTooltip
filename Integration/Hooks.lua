@@ -516,7 +516,7 @@ function onTooltipData(dataType, tooltip, data, handedOver)
         end))
         if tooltip.SetAnchorType then
             hooksecurefunc(tooltip, "SetAnchorType", probe("hook SetAnchorType", function(moved)
-                if placement.owns(moved) then placement.moved(moved) end
+                if placement.owns(moved) then placement.moved(moved, true) end
             end))
         end
         hooksecurefunc(tooltip, "SetAlpha", probe("hook SetAlpha", function(faded, alpha)

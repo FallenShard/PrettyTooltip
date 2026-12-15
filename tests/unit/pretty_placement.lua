@@ -139,13 +139,9 @@ return function(test)
         owner:Hide()
         owner:GetScript("OnHide")(owner)
     end
+    -- The engine's own anchor update: no Lua SetPoint, as in the client.
     owner.SetAnchorType = function(self)
-        if self._anchorTypePoint then
-            self._points = { self._anchorTypePoint }
-            return
-        end
-        self:ClearAllPoints()
-        self:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 100, 600)
+        self._points = { self._anchorTypePoint or { "TOPLEFT", UIParent, "BOTTOMLEFT", 100, 600 } }
     end
     owner._prettyWidth, primary._prettyWidth, secondary._prettyWidth = 240, 310, 190
     ns.TooltipTypes[0] = {
@@ -312,6 +308,17 @@ return function(test)
     test.check("repeated sticky clears retain completed positions", positioned, true)
     test.check("identical refills reuse completed models", renders, completedRenders)
     test.check("native sliding never replaces the original Pretty source anchor", bounds(main), { 650, 600, 240, 70 })
+
+    -- Cached manager callbacks leave the comparisons filling while another
+    -- addon re-anchors the tooltip, as EllesmereUI's character slots do.
+    refresh(true)
+    owner:ClearAllPoints()
+    owner:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 600, 500)
+    flush()
+    test.check("an addon's anchor while comparisons fill is the one followed", bounds(main), { 600, 500, 240, 70 })
+    owner:ClearAllPoints()
+    owner:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 650, 600)
+    flush()
 
     probePartialPoll = true
     refresh()

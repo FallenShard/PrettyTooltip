@@ -513,12 +513,15 @@ function placement.finish(tooltip)
     if owner then return placement.finishComparisons(owner) end
 end
 
-function placement.moved(tooltip)
+-- byAnchorType: moved by SetAnchorType, as the comparison manager slides its
+-- owner aside, which the panel ignores. Another addon's SetPoint while the
+-- comparisons fill is the anchor the game shows (EllesmereUI's character slots).
+function placement.moved(tooltip, byAnchorType)
     if not placement.owns(tooltip) then return end
     local owner = ownerOf(tooltip)
     if not owner then return end
     local state = rootState(owner)
-    if not ui.isComparison(tooltip) and not state.collecting and not state.drag then
+    if not ui.isComparison(tooltip) and not (state.collecting and byAnchorType) and not state.drag then
         state.points, state.manual = util.framePoints(tooltip), nil
     end
     return placement.refresh(owner)
