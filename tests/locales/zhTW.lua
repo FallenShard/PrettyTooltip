@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "下一次近戰武器攻擊",
     ["SPELL_PASSIVE"] = "被動",
     ["SPELL_RANGE"] = "%s碼距離",
+    ["SPELL_RANGE_DUAL"] = "%1$s:%2$s碼距離",
     ["SPELL_REAGENTS"] = "材料: |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "恢復時間%.2g天",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "恢復時間%.2g小時",

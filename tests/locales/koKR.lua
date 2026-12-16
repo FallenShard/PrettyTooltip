@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "다음 근거리 공격",
     ["SPELL_PASSIVE"] = "지속효과",
     ["SPELL_RANGE"] = "유효 거리 %s미터",
+    ["SPELL_RANGE_DUAL"] = "%1$s: %2$s미터",
     ["SPELL_REAGENTS"] = "재료: |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "%.2g일 후 재충전",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "%.2g시간 후 재충전",

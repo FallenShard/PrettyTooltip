@@ -176,6 +176,65 @@ local function addExtra(model, left, right, leftColor, rightColor)
     row.color, row.rightColor = leftColor, rightColor
 end
 
+-- Forever's Spirit restores 6.25 + 0.125 mana a second per point out of
+-- casting, and a paladin's Reverence keeps 15% of it going while casting at
+-- rank 1, 30% at rank 2. The game's own while-casting figure leaves it out.
+local REVERENCE_NODE, REVERENCE_PERCENT, MANA_PER_SPIRIT = 110871, { 15, 30 }, .125
+
+-- What raises total Spirit by a percent, each multiplying the rest: { percent
+-- (build 71346), its effect, a passive the player knows rather than an aura }.
+local SPIRIT_PERCENT = {
+    [20598] = { 10, 1, true }, -- The Human Spirit
+    [429836] = { 5, 1 }, -- Anointed By Light
+    [20217] = { 10, 1 }, [25898] = { 10, 1 }, [1213408] = { 10, 1 }, -- Blessing of Kings
+    [24425] = { 15, 3 }, [355365] = { 15, 3 }, [473476] = { 15, 3 }, -- Zandalar
+    [459610] = { 15, 3 }, -- Wanderer's Resolve
+    [446695] = { 8, 3 }, [446698] = { 8, 3 }, -- Fervor of the Temple Explorer
+    [409583] = { 10, 1 }, -- Heart of the Lion
+    [370552] = { 5, 1 }, -- Skeletal Artifact
+    [1230098] = { 8, 1 }, -- Boosted Stats
+}
+
+-- The player's total Spirit per point of Spirit on gear.
+local function spiritMultiplier(game)
+    local multiplier = 1
+    for spellID, effect in pairs(SPIRIT_PERCENT) do
+        local present, percent = false, nil
+        if game.auraPoints then present, percent = game.auraPoints(spellID, effect[2]) end
+        if not present and effect[3] then present = game.knowsSpell and game.knowsSpell(spellID) end
+        if present then multiplier = multiplier * (1 + (percent or effect[1]) / 100) end
+    end
+    return multiplier
+end
+
+-- The mana every 5 sec, to two decimals: "+2.25", "+3".
+local function perFive(mana)
+    return "+" .. (string.format("%.2f", math.floor(mana * 100 + .5) / 100):gsub("0+$", ""):gsub("%.$", ""))
+end
+
+-- The mana the item's Spirit restores for a paladin, out of casting and with
+-- Reverence while casting: a detail shown after the disenchant results.
+local function readSpiritRegen(model, game)
+    if not ns.option("spiritRegen") then return end
+    local spirit = 0
+    for _, row in ipairs(model.primary) do
+        local stat = ns.Stats.read(plainText(row.left))
+        if stat and stat.key == "SPIRIT" then spirit = spirit + (tonumber(stat.amount) or 0) * (stat.sign == "-" and -1 or 1) end
+    end
+    if spirit <= 0 then return end
+    local _, classFile = game.unitClass("player")
+    if util.readable(classFile) ~= "PALADIN" then return end
+    local mana = spirit * spiritMultiplier(game) * MANA_PER_SPIRIT * 5
+    local mp5 = perFive(mana)
+    local rows = { { text = util.fill(L["+%s mana per 5 sec while not casting"], mp5:sub(2)), amount = mp5 } }
+    local percent = REVERENCE_PERCENT[game.talentRank and game.talentRank(REVERENCE_NODE) or 0]
+    if percent then
+        mp5 = perFive(mana * percent / 100)
+        rows[2] = { text = util.fill(L["+%s mana per 5 sec while casting"], mp5:sub(2)), amount = mp5 }
+    end
+    model.spiritRegen = rows
+end
+
 local UNUSABLE_COLOR = colors.unmet
 
 local function unusable(text, color)
@@ -187,6 +246,16 @@ end
 local function armorClass(itemType)
     if not itemType or itemType.classID ~= ARMOR_CLASS or itemType.equipLoc == "INVTYPE_CLOAK" then return end
     return ARMOR_KEYS[itemType.subClassID]
+end
+
+-- What the panel's background shows (Panel/Layout.lua drawMaterial): the armor
+-- type's material, or velvet for jewellery, relics, and items held in the off
+-- hand, which no armor type names.
+local JEWELRY_SLOTS = { INVTYPE_NECK = true, INVTYPE_FINGER = true, INVTYPE_TRINKET = true,
+    INVTYPE_HOLDABLE = true, INVTYPE_RELIC = true }
+local function materialOf(model, itemType)
+    if model.armorClass then return model.armorClass end
+    if itemType and JEWELRY_SLOTS[itemType.equipLoc] then return "Jewelry" end
 end
 
 -- The armor type leads the subtitle, "Plate · Chest", in its color when the
@@ -330,8 +399,10 @@ end
 local function reagentList(text, placed)
     text = plainText(text)
     -- "Requires Cooking (80)" has the same shape, but names a skill; so does a
-    -- crafted item's "Unique-Equipped: Embellished (2)", which is its own.
-    if professionRequirement(text) or isBinding(text) then return end
+    -- crafted item's "Unique-Equipped: Embellished (2)", which is its own,
+    -- and its set's "(2) Set: +10 Shadow Resistance.".
+    if professionRequirement(text) or isBinding(text) or unformat(text, ITEM_SET_BONUS_GRAY)
+        or unformat(text, ITEM_SET_BONUS) then return end
     text = unformat(text, ITEM_REQ_SKILL) or text
     if not placed and not text:find("%(%d+%)") then return end
     local list = {}
@@ -426,6 +497,16 @@ local function finishRecipe(tooltip, model, data, game)
     end
 end
 
+-- A crafted item's binding and uniqueness for its subtitle, less a line the
+-- outer tooltip already shows.
+local function createdBinding(created, shown)
+    local bindings = {}
+    for _, row in ipairs(created.header) do
+        if row.left ~= shown then bindings[#bindings + 1] = plainText(row.left) end
+    end
+    return #bindings > 0 and table.concat(bindings, " \194\183 ") or nil
+end
+
 -- The item inside another's tooltip, a recipe's or an artifact's pair: its link,
 -- icon, and quality, and its binding where the outer item's differs.
 finishCreated = function(tooltip, model, game)
@@ -460,12 +541,7 @@ finishCreated = function(tooltip, model, game)
         end
         created.quality = type(quality) == "number" and quality or nil
         -- The crafted item's binding usually repeats the recipe's.
-        local recipeBinding = model.header[1] and model.header[1].left
-        local bindings = {}
-        for _, row in ipairs(created.header) do
-            if row.left ~= recipeBinding then bindings[#bindings + 1] = plainText(row.left) end
-        end
-        created.binding = #bindings > 0 and table.concat(bindings, " \194\183 ") or nil
+        created.binding = createdBinding(created, model.header[1] and model.header[1].left)
     end
 end
 
@@ -590,15 +666,17 @@ local function readContent(read, line, context, left, right, trimmed, original)
         local current, maximum = unformat(trimmed, DURABILITY_TEMPLATE)
         item.footerLeft[#item.footerLeft].durability =
             { tonumber(current), tonumber(maximum) }
-    elseif unformat(trimmed, ITEM_CLASSES_ALLOWED) or unformat(trimmed, ITEM_RACES_ALLOWED)
-        or unformat(trimmed, TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN)
+    elseif unformat(trimmed, TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN)
         or unformat(trimmed, TRANSMOGRIFY_STYLE_UNCOLLECTED) or unformat(trimmed, formats.appearance) then
+        add(item.footerLeft, left, right)
+        item.footerLeft[#item.footerLeft].color = rgb(line.leftColor)
+        item.appearanceShown = true
+    elseif unformat(trimmed, ITEM_CLASSES_ALLOWED) or unformat(trimmed, ITEM_RACES_ALLOWED) then
         add(item.footerLeft, left, right)
         if isRed(line.leftColor) then
             item.footerLeft[#item.footerLeft].color = UNUSABLE_COLOR
         elseif item ~= model then
-            -- The item a recipe crafts keeps it under its stats, in the
-            -- game's color: "You haven't collected this appearance".
+            -- The item a recipe crafts keeps it under its stats, in the game's color.
             item.footerLeft[#item.footerLeft].color = rgb(line.leftColor)
         end
     -- A bonus not yet active has its count, "(3) Set: ..."; the game drops it once active.
@@ -657,7 +735,7 @@ local function readContent(read, line, context, left, right, trimmed, original)
     elseif isType(lineType, "ItemEnchantmentPermanent") and right == "" then
         -- The enchant follows its label, "Enchanted:".
         local text = util.trim(plainText(left))
-        for _, row in ipairs(enchantRows(text:match("^[^:]-:%s*(.+)$") or text)) do add(item.enchants, row, "") end
+        for _, row in ipairs(enchantRows(unformat(text, ENCHANTED_TOOLTIP_LINE) or text)) do add(item.enchants, row, "") end
     elseif readCopyLine(item, left, right) then
         -- Crafter or enchant, taken into their own rows.
     elseif trimmed:match("^<.+>$") then
@@ -843,6 +921,7 @@ local function readAppended(read)
     end
     return true
 end
+readAppended = probe("read appended", readAppended)
 
 -- An item inside another's tooltip that nothing teaches or crafts is its
 -- pair, as an artifact's off hand. Hints after it, "<Shift Right Click to
@@ -889,6 +968,23 @@ local function placeMadeBy(model)
         right = "",
         color = FLAVOR_GOLD,
     })
+end
+
+-- Whether the player has the item's appearance, where the game says nothing:
+-- it names only an appearance not yet collected, and not on every item.
+local APPEARANCE_BLUE = { .53, .67, 1 }
+local APPEARANCE_TEXT = {
+    collected = L["You've collected this appearance"],
+    otherSource = L["You've collected this appearance, but not from this item"],
+    missing = TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN,
+}
+local function addAppearance(model, itemInfo, game)
+    if model.appearanceShown or not ns.option("appearanceStatus") then return end
+    local status = game.appearanceStatus(itemInfo)
+    local text = status and APPEARANCE_TEXT[status]
+    if not text then return end
+    add(model.footerLeft, text, "")
+    model.footerLeft[#model.footerLeft].color = status == "collected" and colors.caption or APPEARANCE_BLUE
 end
 
 -- The item's kinds after its slot: what the game never says, that it is a
@@ -942,24 +1038,57 @@ local function countActiveBonuses(item)
     for index, bonus in ipairs(uncounted) do bonus.pieces = index + 1 end
 end
 
-local function readModel(tooltip, data, game)
-    if isSecret(data) or not data or isSecret(data.lines) or not data.lines then return end
+-- A bonus in stat wording, a row per stat with the bonus's count. After
+-- counting, which needs a combined bonus as one.
+local function rewordBonuses(item)
+    if not item then return end
+    local rows = {}
+    for _, bonus in ipairs(item.setBonuses) do
+        local list = ns.Stats.rewriteEffect(bonus.text, ns.option("itemExpertise"))
+        for index, stat in ipairs(list or { false }) do
+            local row = bonus
+            if stat then
+                row = {}
+                for field, value in pairs(bonus) do row[field] = value end
+                row.left, row.text = stat, stat
+                if index > 1 then row.right = "" end
+            end
+            rows[#rows + 1] = row
+        end
+    end
+    item.setBonuses = rows
+end
+
+local readInfo = probe("read item info", function(tooltip, data, game, model)
     local itemInfo = getItemInfo(tooltip, data)
-    local model = newItemModel()
     model.link = itemInfo
     model.quality = getQuality(itemInfo, data, game)
     model.icon = game.itemIcon(itemInfo)
     model.level = getLevel(itemInfo, game)
+    return itemInfo
+end)
+
+local readLines = probe("read lines", function(read, data)
+    for lineNumber, line in ipairs(data.lines) do
+        if not readLine(read, lineNumber, line) then return false end
+    end
+    return true
+end)
+
+local function readModel(tooltip, data, game)
+    if isSecret(data) or not data or isSecret(data.lines) or not data.lines then return end
+    local model = newItemModel()
+    local itemInfo = readInfo(tooltip, data, game, model)
     model.lineIndices = {}
     local read = newRead(tooltip, data, game, model)
-    for lineNumber, line in ipairs(data.lines) do
-        if not readLine(read, lineNumber, line) then return end
-    end
+    if not readLines(read, data) then return end
     if not model.name or model.name == "" then return end
     if not readAppended(read) then return end
     findPair(read)
     countActiveBonuses(model)
     countActiveBonuses(model.created)
+    rewordBonuses(model)
+    rewordBonuses(model.created)
     -- Crafted gear can need a profession too; only a recipe teaches.
     local recipe = (model.created and not model.created.paired) or (model.skill and model.teaches)
     if recipe then
@@ -976,6 +1105,7 @@ local function readModel(tooltip, data, game)
     local itemType = game.itemType(itemInfo)
     local classID = itemType and itemType.classID
     if read.wearable[model] then model.armorClass = armorClass(itemType) end
+    model.material = materialOf(model, itemType)
     if model.created and read.wearable[model.created] then
         model.created.armorClass = armorClass(game.itemType(model.created.link))
     end
@@ -986,6 +1116,10 @@ local function readModel(tooltip, data, game)
     end
     placeLevelRequirement(model)
     placeMadeBy(model)
+    if not recipe then
+        addAppearance(model, itemInfo, game)
+        readSpiritRegen(model, game)
+    end
     addKinds(model, itemType)
     withBagSlots(model)
     if model.created then withBagSlots(model.created) end
@@ -1660,7 +1794,7 @@ local function drawFooter(panel, model, footerRight, footer, y)
     return y
 end
 
-local function itemStyles()
+local function buildItemStyles()
     local styles = {}
     for _, element in ipairs(ns.ELEMENTS) do
         if not element.tooltipType or element.tooltipType == "shared" then
@@ -1669,6 +1803,7 @@ local function itemStyles()
     end
     return styles
 end
+local function itemStyles() return ui.stylesFor("item", buildItemStyles) end
 
 -- A recipe's model keeps its ID; others keep the item's link.
 local function itemID(model)
@@ -1733,6 +1868,18 @@ local function itemView(panel, model)
             color = DISENCHANT_TEXT, gap = 2 })
         sectioned = true
     end
+    if model.spiritRegen and ns.showsDetail("spiritRegen", panel) then
+        local underDisenchant = model.disenchant and ns.showsDetail("disenchant", panel)
+        local statColors, rows = ns.option("statColors"), {}
+        for index, row in ipairs(model.spiritRegen) do
+            rows[index] = { left = ns.Stats.styleAmount(row.text, row.amount, "Mana", statColors), right = "" }
+        end
+        section({ separator = underDisenchant and { space = 4 }
+                or { divider = GOLD_RULE, before = sectioned and DIVIDER_AFTER or 0 },
+            kind = "rows", rows = rows, style = styles.disenchant,
+            color = DISENCHANT_TEXT, gap = 2 })
+        sectioned = true
+    end
     local extras = ui.withID(panel, model.extras, L["Item ID: %s"], itemID(model))
     if #extras > 0 then
         section({ separator = sectioned and { rule = EXTRAS_RULE, before = RULE_AFTER } or { space = 12 }, kind = "rows",
@@ -1769,8 +1916,11 @@ local function itemView(panel, model)
     return view
 end
 
+itemView = probe("item view", itemView)
+
 local function render(panel, tooltip, model)
     ui.renderView(panel, tooltip, itemView(panel, model))
+    ui.drawMaterial(panel, ns.option("armorTexture") and model.material, ns.option("armorTextureAlpha"))
 end
 render = probe("render item", render)
 
@@ -1782,6 +1932,7 @@ ui.createdItem = {
         if not ok or not item or not item.name then return end
         -- Its name line starts with a line break; other addons' rows are the outer tooltip's.
         item.name, item.extras = util.trim(item.name), {}
+        item.binding = createdBinding(item)
         if item.skill and not item.levelRequirement then
             item.levelRequirement = { text = item.skill.text, met = item.skill.met }
         end

@@ -97,7 +97,7 @@ return function(test)
     test.check("zhTW: slash-separated bonuses without spaces", enchants("防禦+7/耐力+10/格擋值+15"),
         { "+7防禦", "+10耐力", "+15格擋值" })
     test.check("zhTW: joined percent bonus", enchants("加速+1%"), { "+1%加速" })
-    test.check("zhTW: conjunctions belong inside stat names", enchants("治療和法術傷害 +13"), { "+13治療和法術傷害" })
+    test.check("zhTW: healing and spell damage is spell power", enchants("治療和法術傷害 +13"), { "+13法術能量" })
     test.check("zhTW: a named enchant stays whole", enchants("十字軍"), { "十字軍" })
     test.check("zhTW: an unrecognized amount preserves the complete enchant", enchants("耐力+很多點，護甲+100點"),
         { "耐力+很多點，護甲+100點" })

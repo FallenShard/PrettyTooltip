@@ -22,6 +22,7 @@ formats.rareElite = "희귀 정예"
 -- SpellItemEnchantment separates bonuses with slashes. "및" belongs inside
 -- names such as "치유 및 주문 공격력" and must not split them.
 locale.listSeparators = { " / ", "/", ", " }
+locale.enchantStats = { { "치유 및 주문 공격력", "SPELL_POWER" } }
 -- Korean attaches particles to 피해 and 주문; include those in the phrase
 -- so the school reader can still require a complete word at each edge.
 locale.descriptions.school = { "%s 피해를", "%s 피해가", "%s 피해", "%s 주문의", "%s 주문이",
@@ -128,6 +129,9 @@ L["Macro: %s"] = "매크로: %s"
 L["Autocast"] = "자동 시전"
 L["Autocast off"] = "자동 시전 꺼짐"
 L["Active"] = "활성화"
+L["Mount"] = "탈것"
+L["Toy"] = "장난감"
+L["Pet"] = "애완동물"
 L["Herb"] = "약초"
 L["Mining node"] = "광맥"
 L["Fishing pool"] = "물고기 떼"
@@ -148,7 +152,10 @@ L["DND"] = "다른 용무 중"
 L["Healing per Second"] = "초당 치유량"
 L["Healing per Mana"] = "마나당 치유량"
 L["Damage per Mana"] = "마나당 피해량"
+L["Damage per Cast Time"] = "시전 시간당 피해량"
+L["Healing per Cast Time"] = "시전 시간당 치유량"
 L["Spell Power Coefficient"] = "주문력 계수"
+L["Spirit Coefficient"] = "정신력 계수"
 L["Spell Power Coefficient over time"] = "지속 피해 주문력 계수"
 L["Healing Power Coefficient"] = "치유량 계수"
 L["Healing Power Coefficient over time"] = "지속 치유 계수"
@@ -170,6 +177,10 @@ L["Hit Rating"] = "적중도"
 L["Critical Strike Rating"] = "치명타 적중도"
 L["Haste Rating"] = "가속도"
 L["Expertise Rating"] = "숙련도"
+L["Enemy Dodge/Parry Reduction"] = "적의 회피/무기 막기 감소"
+L["Feral Attack Power"] = "야성 전투력"
+L["Ranged Attack Speed"] = "원거리 공격 속도"
+L["Ranged Hit Chance"] = "원거리 적중률"
 L["Defense Skill"] = "방어 숙련도"
 L["Defense Rating"] = "방어 숙련도 등급"
 L["Dodge Chance"] = "회피율"
@@ -217,6 +228,8 @@ L["Nature"] = "자연"
 L["Shadow"] = "암흑"
 L["Holyfire"] = "신성화염"
 L["Frostfire"] = "냉기화염"
+L["Physical"] = "물리"
+L["Bleed"] = "출혈"
 L["Warrior"] = "전사"
 L["Paladin"] = "성기사"
 L["Hunter"] = "사냥꾼"
@@ -277,6 +290,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "켜짐: 전투 중에는 유닛, 물체, 아이템, 주문, 강화 효과를 포함한 어떤 툴팁도 표시하지 않습니다. 전투가 끝나면 다시 표시합니다.\n\n꺼짐: 툴팁을 평소처럼 표시합니다."
 L["Mouse Anchor X"] = "마우스 기준점 X"
 L["Mouse Anchor Y"] = "마우스 기준점 Y"
+L["Mouse Anchor Direction"] = "마우스 기준점 방향"
+L["Top Left"] = "왼쪽 위"
+L["Top Right"] = "오른쪽 위"
+L["Bottom Left"] = "왼쪽 아래"
+L["Bottom Right"] = "오른쪽 아래"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "커서를 따라가는 툴팁이 커서의 어느 쪽으로 펼쳐질지 정합니다. 화면 밖으로 벗어나는 툴팁은 공간이 있는 반대쪽(왼쪽이나 오른쪽, 위나 아래)으로 뒤집힙니다."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "커서를 따라가는 툴팁을 화면 픽셀 단위로 옮깁니다. 양수는 오른쪽, 음수는 왼쪽입니다."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
@@ -317,23 +337,55 @@ L["Unit Details"] = "대상 세부 정보"
 L["Object Details"] = "사물 세부 정보"
 L["Quest Details"] = "퀘스트 세부 정보"
 L["Quest Parchment"] = "퀘스트 양피지"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "퀘스트 툴팁, 퀘스트 아이템 및 퀘스트를 시작하는 아이템에 DialogueUI의 갈색 양피지와 읽기 쉬운 짙은 글자를 사용합니다. DialogueUI가 설치되어 있어야 합니다."
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "퀘스트 툴팁, 퀘스트 아이템 및 퀘스트를 시작하는 아이템에 DialogueUI의 양피지를 사용합니다. DialogueUI가 설치되어 있어야 합니다."
+L["Dark Parchment"] = "어두운 양피지"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "켜짐: DialogueUI의 어두운 종이와 밝은 글자를 사용합니다.\n\n꺼짐: 갈색 종이와 읽기 쉬운 짙은 글자를 사용합니다.\n\n직접 선택하기 전까지는 DialogueUI의 테마 설정을 따릅니다."
 L["Level Badge"] = "레벨 배지"
 L["The item level on a plate under the icon, for equipment."] = "장비 아이콘 아래의 배지에 아이템 레벨을 표시합니다."
 L["Rarity"] = "희귀도"
+L["Appearance Collection"] = "형상 수집"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "켜짐: 장비의 하단에 이 아이템 또는 다른 아이템으로 형상을 수집했는지 표시합니다.\n\n꺼짐: 수집하지 않은 형상에 대한 게임의 문구만 표시합니다."
+L["You've collected this appearance"] = "수집한 형상입니다."
+L["You've collected this appearance, but not from this item"] = "수집한 형상이지만, 이 아이템으로 수집하지는 않았습니다."
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "아이템의 희귀도(예: 영웅)를 이름 아래 종류와 부위 뒤에 표시합니다."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
     "켜짐: 초상화 아래의 배지에 레벨을 표시합니다.\n\n꺼짐: 정보 행에 레벨이 표시됩니다."
+L["Elite Background Art"] = "정예 배경 그림"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "켜기: 정예, 희귀, 우두머리 NPC의 패널 오른쪽 위에 게임의 대상 프레임 용 문양을 표시합니다.\n\n끄기: 용 문양이 없습니다. 배지에는 여전히 정예, 희귀, 우두머리가 표시됩니다."
+L["Faction Background Art"] = "진영 배경 그림"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "켜기: 플레이어의 패널 오른쪽 위에 얼라이언스 또는 호드 진영 문장을 표시합니다.\n\n끄기: 문장이 없습니다."
 L["Stat Markers"] = "능력치 표시 기호"
 L["The small diamond before each stat; enchants use a green one."] = "각 능력치 앞에 작은 마름모를 표시합니다. 마법부여에는 녹색을 사용합니다."
+L["Use Expertise Label"] = "숙련 이름 사용"
+L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] = "켜기: 공격이 회피되거나 무기 막기에 막힐 확률을 줄이는 착용 효과를 캐릭터 창의 이름대로 숙련 +1.0%로 표시합니다.\n\n끄기: 적의 회피/무기 막기 감소 +1.0%로 표시합니다."
+L["+%s mana per 5 sec while not casting"] = "주문 시전 외 5초마다 마나 +%s"
+L["+%s mana per 5 sec while casting"] = "주문 시전 중 5초마다 마나 +%s"
+L["Mana from Spirit"] = "정신력 마나"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "성기사는 정신력이 있는 아이템에 그 정신력이 주문 시전 외에 회복하는 마나를 표시하고, 특성 단계당 그중 15%를 유지하는 특성이 있으면 시전 중 회복량도 표시합니다."
 L["Stat Colors"] = "능력치 색상"
+L["Primary Stat Colors"] = "주요 능력치 색상"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =
     "켜짐: 능력치 분류별 색상과 주문 계열 색상을 사용합니다.\n\n꺼짐: 모든 능력치를 누르스름한 흰색으로 표시합니다."
 L["Armor Colors"] = "방어구 색상"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "켜짐: 아이템 이름 아래의 천, 가죽, 사슬, 판금을 각각 해당 색상으로 표시합니다. 착용할 수 없는 종류는 빨간색으로 남습니다.\n\n꺼짐: 품질 색상을 사용합니다."
+L["Armor Texture"] = "방어구 질감"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items show velvet with gold thread.\n\nOff: A plain background."] =
+    "켜기: 천, 가죽, 사슬, 판금 아이템의 패널 배경 위에 그 재질이 부드러운 얼룩으로 표시됩니다. 목걸이, 반지, 장신구, 성물, 보조장비에는 금실을 수놓은 벨벳이 표시됩니다.\n\n끄기: 무늬 없는 배경입니다."
+L["Armor Texture Opacity"] = "방어구 질감 불투명도"
+L["How strongly the material shows over the background."] = "배경 위에 재질이 얼마나 강하게 보이는지 정합니다."
+L["School Texture"] = "주문 계열 질감"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "켜기: 화염, 냉기, 자연, 암흑, 비전, 신성 주문이 패널 배경 위에 각자의 원소를 주문 계열 색상의 부드러운 얼룩으로 표시합니다. 이글거리는 연기, 차가운 빛 속의 빙하, 얼룩진 햇살, 소용돌이치는 연기, 별빛 문양, 빛줄기입니다.\n\n끄기: 무늬 없는 배경입니다."
+L["School Texture Opacity"] = "주문 계열 질감 불투명도"
+L["How strongly the element shows over the background."] = "배경 위에 원소가 얼마나 강하게 보이는지 정합니다."
 L["Abbreviated Equip Effects"] = "착용 효과 줄여 표시"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "블리자드 레이아웃이나 꾸미지 않는 아이템처럼 게임의 아이템 툴팁이 보일 때, 착용 효과를 치명타 확률 +1%처럼 줄여 표시합니다. 게임 색상을 유지하되 주문력과 적중 시 발동 효과에는 능력치 색상을 씁니다. 기본 툴팁 보조키를 누르면 전체 문구를 표시합니다."
@@ -512,6 +564,9 @@ L["Restyle"] = "꾸미기"
 L["Follow Cursor"] = "커서 따라가기"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "켜짐: 전투 중에도 툴팁이 커서를 따라갑니다.\n\n꺼짐: 전투 중에는 툴팁을 기본 위치에 표시하고, 전투가 끝나면 다시 커서를 따라갑니다."
+L["Default Position on Unit Frames"] = "유닛 프레임에서 기본 위치"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "켜짐: 공격대, 파티, 플레이어, 대상 프레임 등 유닛 프레임의 툴팁을 기본 위치에 표시하여 주변 프레임을 가리지 않습니다. 월드의 유닛은 계속 커서를 따라갑니다.\n\n꺼짐: 유닛 프레임의 툴팁도 커서를 따라갑니다."
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "켜짐: PrettyTooltip 패널을 표시합니다.\n\n꺼짐: 이 종류에는 게임의 기본 툴팁을 사용하고, 세부 정보 보조키의 줄을 덧붙입니다."
 L["Not restyled yet; this kind keeps the game's own tooltip."] = "아직 꾸미기를 지원하지 않아 게임의 기본 툴팁을 사용합니다."

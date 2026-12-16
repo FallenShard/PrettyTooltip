@@ -8,6 +8,7 @@ local placement = ns.Placement
 
 local isSecret = ns.util.isSecret
 local util = ns.util
+local secretValue = util.secretValue
 local TooltipTypes = ns.TooltipTypes
 local panels, getPanel, isComparison = ui.panels, ui.getPanel, ui.isComparison
 local probe, tally = ui.probe, ui.tally
@@ -22,39 +23,90 @@ local function showsOriginal(panel)
     return ns.originalKeyDown() or not (tooltipType and ns.restyles(tooltipType.option))
 end
 
--- What the tooltip shows, as one string; nil when a line cannot be read.
-local function fingerprint(tooltip, data)
+-- Writes value at index, or, comparing, says whether it is the one there.
+local function put(values, index, value, comparing)
+    if comparing then return values[index] == value end
+    values[index] = value
+    return true
+end
+
+-- What the tooltip shows, value by value, written into values and returned;
+-- nil when a line cannot be read. Comparing, whether values still holds it,
+-- without writing. Refreshes check this several times each, so it allocates nothing.
+local function fingerprint(tooltip, data, values, comparing)
     if isSecret(data) or type(data) ~= "table" or isSecret(data.lines) then return end
-    local parts = { ns.settingsVersion or 0, isComparison(tooltip) and 1 or 0,
-        ns.detailsKeyDown() and 1 or 0 }
+    if not put(values, 1, ns.settingsVersion or 0, comparing)
+        or not put(values, 2, isComparison(tooltip) and true or false, comparing)
+        or not put(values, 3, ns.detailsKeyDown() and true or false, comparing) then return false end
+    local count = 3
     local name = tooltip:GetName()
     for index = 1, tooltip:NumLines() do
         local left = tooltip:GetLeftLine(index)
         local right = tooltip.GetRightLine and tooltip:GetRightLine(index)
             or (name and _G[name .. "TextRight" .. index])
-        for _, font in ipairs({ left, right }) do
+        for side = 1, 2 do
+            local font = side == 1 and left or right
             if font and font:IsShown() then
                 local text = font:GetText()
                 local r, g, b = font:GetTextColor()
-                if isSecret(text) or isSecret(r) or isSecret(g) or isSecret(b)
+                if secretValue(text) or secretValue(r) or secretValue(g) or secretValue(b)
                     or (text ~= nil and type(text) ~= "string") or type(r) ~= "number"
                     or type(g) ~= "number" or type(b) ~= "number" then return end
-                parts[#parts + 1] = text or ""
-                parts[#parts + 1] = r
-                parts[#parts + 1] = g
-                parts[#parts + 1] = b
+                if not put(values, count + 1, text or "", comparing) or not put(values, count + 2, r, comparing)
+                    or not put(values, count + 3, g, comparing) or not put(values, count + 4, b, comparing) then
+                    return false
+                end
+                count = count + 4
             end
         end
     end
     -- Sell prices are drawn by a money frame, not as text.
     for _, line in ipairs(data.lines or {}) do
-        if isSecret(line) or type(line) ~= "table" or isSecret(line.price) then return end
+        if isSecret(line) or type(line) ~= "table" or secretValue(line.price) then return end
         if line.price ~= nil and type(line.price) ~= "number" then return end
-        if line.price then parts[#parts + 1] = line.price end
+        if line.price then
+            count = count + 1
+            if not put(values, count, line.price, comparing) then return false end
+        end
     end
-    return table.concat(parts, "\031")
+    if comparing then return values.n == count end
+    -- Every value is non-nil, so the old tail ends at the first nil.
+    local index = count + 1
+    while values[index] ~= nil do
+        values[index] = nil
+        index = index + 1
+    end
+    values.n = count
+    return values
 end
 fingerprint = probe("fingerprint", fingerprint)
+
+-- Whether the tooltip shows what the panel drew from it.
+local function unchanged(tooltip, data, panel)
+    return panel.fingerprint ~= nil and fingerprint(tooltip, data, panel.fingerprint, true) == true
+end
+
+-- The panel's fingerprint list, filled again, or nil when unreadable.
+local function takeFingerprint(tooltip, data, panel)
+    local values = panel.fingerprintValues
+    if not values then
+        values = {}
+        panel.fingerprintValues = values
+    end
+    return fingerprint(tooltip, data, values)
+end
+
+-- Readable at all, into a list kept for this check alone.
+local scratch = {}
+local function canFingerprint(tooltip, data)
+    return fingerprint(tooltip, data, scratch) ~= nil
+end
+
+-- Inside the game's fill, which shows the tooltip once every post-call has run.
+local function showFollows(tooltip, data)
+    local info = util.call(tooltip.GetProcessingTooltipInfo, tooltip)
+    return type(info) == "table" and util.readable(info.tooltipData) == data
+end
 
 local function keyOf(tooltipType, tooltip, data)
     local ok, key = pcall(tooltipType.key, tooltip, data)
@@ -74,7 +126,7 @@ local function claimantOf(dataType, tooltip, data)
 end
 
 local function update(tooltip, data, model)
-    if not util.canModify(tooltip) or native.isParked(tooltip) then return end
+    if not util.canModify(tooltip) or native.isParked(tooltip) or native.isStowed(tooltip) then return end
     local panel = getPanel(tooltip)
     local tooltipType = TooltipTypes[panel.dataType]
     if showsOriginal(panel) or not tooltipType then restoreNative(tooltip); return end
@@ -104,7 +156,7 @@ local function update(tooltip, data, model)
     end
     panel.renderedDataType = panel.dataType
     panel.lineCount = tooltip:NumLines()
-    panel.fingerprint = not tooltipType.alwaysRedraw and fingerprint(tooltip, data) or nil
+    panel.fingerprint = not tooltipType.alwaysRedraw and takeFingerprint(tooltip, data, panel) or nil
     panel.elapsed = 0
     tooltip:SetAlpha(0)
     native.suppressChildMouse(tooltip, panel)
@@ -121,7 +173,7 @@ local function finishTooltip(tooltip, panel, data, token)
     -- the same fingerprint and leaves the finished view alone next frame.
     local key, valid = keyOf(TooltipTypes[panel.dataType], tooltip, data)
     if valid and key == panel.key and panel.renderedDataType == panel.dataType and panel:IsShown()
-        and panel.fingerprint and panel.fingerprint == fingerprint(tooltip, data) then
+        and unchanged(tooltip, data, panel) then
         panel.elapsed = 0
         tally("render skipped")
         if pending and placement.owns(tooltip) then placement.shown(tooltip) end
@@ -130,6 +182,18 @@ local function finishTooltip(tooltip, panel, data, token)
     update(tooltip, data)
 end
 finishTooltip = probe("finish tooltip", finishTooltip)
+
+-- Lines added, or rewritten in place, as the talent window does after the
+-- game fills the tooltip.
+local function linesChanged(tooltip, panel)
+    return not panel.comparisonPending and not panel.restorePending and not panel.contentPending
+        and tooltip:IsShown() and panel.data and (tooltip:NumLines() ~= panel.lineCount
+        or (panel.fingerprint and not unchanged(tooltip, panel.data, panel)))
+end
+
+local contentCheck = probe("timer content check", function(tooltip, panel)
+    if showsDataType(tooltip, panel) and linesChanged(tooltip, panel) then update(tooltip, panel.data) end
+end)
 
 local auctionHouseHooked, auctionLoadFrame
 local function installAuctionHouseHook()
@@ -179,7 +243,7 @@ local function finishComparison(tooltip, panel, deferFit)
     end
     local key, valid = keyOf(TooltipTypes[panel.dataType], tooltip, panel.data)
     if valid and panel:IsShown() and panel.renderedDataType == panel.dataType and key == panel.key
-        and panel.fingerprint and panel.fingerprint == util.call(fingerprint, tooltip, panel.data) then
+        and util.call(unchanged, tooltip, panel.data, panel) then
         tally("render skipped")
     else
         -- Deferred work also runs outside the protected reader/renderer;
@@ -237,11 +301,29 @@ end
 
 function hooks.comparisonsBatched() return batchComparisons end
 
+-- The next frame's check, for /ptip bench calls to time.
+function hooks.unchanged(tooltip)
+    local panel = panels[tooltip]
+    return panel ~= nil and panel.data ~= nil and unchanged(tooltip, panel.data, panel)
+end
+
 local restoreLater = probe("timer restore", function(tooltip, panel, token)
     if panel.refreshToken == token and panel.restorePending then
         restoreNative(tooltip)
     end
 end)
+
+-- A refresh clears every tooltip it fills; their restores share one timer.
+local restoring, restoringSpare = {}, {}
+local function restoreQueued()
+    local queued = restoring
+    restoring, restoringSpare = restoringSpare, queued
+    for tooltip, token in pairs(queued) do
+        queued[tooltip] = nil
+        local panel = panels[tooltip]
+        if panel then restoreLater(tooltip, panel, token) end
+    end
+end
 
 -- Keep the previous panel across a clear while its native tooltip is still
 -- shown. Hides dismiss the panel immediately; native cleanup waits until no
@@ -259,14 +341,14 @@ local function scheduleRestore(tooltip)
     panel.restorePending = true
     panel.contentPending = nil
     panel.refreshToken = (panel.refreshToken or 0) + 1
-    local token = panel.refreshToken
-    C_Timer.After(0, function() restoreLater(tooltip, panel, token) end)
+    if next(restoring) == nil then C_Timer.After(0, restoreQueued) end
+    restoring[tooltip] = panel.refreshToken
 end
 
 local checkComparison = probe("timer comparison check", function(tooltip, panel)
     panel.comparisonCheckQueued = nil
     if panel.comparisonPending or panel.comparisonFitPending or (util.canModify(tooltip) and panel:IsShown()
-        and panel.fingerprint and panel.fingerprint ~= util.call(fingerprint, tooltip, panel.data)) then
+        and panel.fingerprint and not util.call(unchanged, tooltip, panel.data, panel)) then
         panel.comparisonPending = true
         finishComparison(tooltip, panel)
         panel.comparisonAnchorPending = true
@@ -313,7 +395,8 @@ local function onTooltipDataUnknown(dataType, tooltip, data)
     end)
 end
 
-function onTooltipData(dataType, tooltip, data)
+-- handedOver: called by the game's fill itself.
+function onTooltipData(dataType, tooltip, data, handedOver)
     if not util.canModify(tooltip) then return end
     if not isDisplayTooltip(tooltip) then return onTooltipDataUnknown(dataType, tooltip, data) end
     if isSecret(data) or type(data) ~= "table" or isSecret(data.lines) or type(data.lines) ~= "table" then
@@ -326,7 +409,8 @@ function onTooltipData(dataType, tooltip, data)
     dataType = claimantOf(dataType, tooltip, data)
     -- A native presentation needs no panel, geometry hooks, or restore work.
     -- Existing hooks stay installed across settings changes but become idle.
-    if not ns.restyles(TooltipTypes[dataType].option) then
+    -- Hidden in combat, it shows nothing either.
+    if native.stows(tooltip) or not ns.restyles(TooltipTypes[dataType].option) then
         local panel = panels[tooltip]
         if panel then
             if not panel.nativeOnly then
@@ -407,7 +491,17 @@ function onTooltipData(dataType, tooltip, data)
                 native.suppressChildMouse(shown, panel)
             end
         end
-        hooksecurefunc(tooltip, "Show", probe("hook Show", onNativeShown))
+        hooksecurefunc(tooltip, "Show", probe("hook Show", function(shown)
+            if panel.contentPending == "show" and not panel.nativeOnly and util.canModify(shown) then
+                if not pcall(finishTooltip, shown, panel, panel.data, panel.refreshToken) then
+                    restoreNative(shown)
+                    return
+                end
+                -- Cursor placement ran in the fill, before this panel had its height.
+                if ns.Cursor and ns.Cursor.drawn then ns.Cursor.drawn(shown) end
+            end
+            onNativeShown(shown)
+        end))
         -- The comparison manager re-shows its tooltips with SetShown, which
         -- resets them the same way but never goes through Show.
         hooksecurefunc(tooltip, "SetShown", probe("hook SetShown", function(shown, visible)
@@ -422,7 +516,7 @@ function onTooltipData(dataType, tooltip, data)
         end))
         if tooltip.SetAnchorType then
             hooksecurefunc(tooltip, "SetAnchorType", probe("hook SetAnchorType", function(moved)
-                if placement.owns(moved) then placement.moved(moved) end
+                if placement.owns(moved) then placement.moved(moved, true) end
             end))
         end
         hooksecurefunc(tooltip, "SetAlpha", probe("hook SetAlpha", function(faded, alpha)
@@ -472,17 +566,8 @@ function onTooltipData(dataType, tooltip, data)
             self.elapsed = (self.elapsed or 0) + elapsed
             if self.elapsed < .25 then return end
             self.elapsed = 0
-            -- Lines added, or rewritten in place, as the talent window does
-            -- after the game fills the tooltip.
-            local function changed()
-                return not self.comparisonPending and not self.restorePending and not self.contentPending
-                    and tooltip:IsShown() and self.data and (tooltip:NumLines() ~= self.lineCount
-                    or (self.fingerprint and self.fingerprint ~= fingerprint(tooltip, self.data)))
-            end
-            if changed() then
-                C_Timer.After(0, probe("timer content check", function()
-                    if showsDataType(tooltip, self) and changed() then update(tooltip, self.data) end
-                end))
+            if linesChanged(tooltip, self) then
+                C_Timer.After(0, function() contentCheck(tooltip, self) end)
             end
         end))
     end
@@ -517,7 +602,17 @@ function onTooltipData(dataType, tooltip, data)
     -- Other first renders show the new item promptly. On refresh, retain the
     -- complete old panel until other addons have appended their rows.
     elseif (not panel:IsShown() and not refill) or dataType ~= previousDataType or (key and key ~= previousKey) then
-        update(tooltip, data)
+        -- Post-calls registered after this one add rows (item counts, quest
+        -- notes); drawn now, the item would be read and drawn again next frame.
+        if handedOver and dataType == Enum.TooltipDataType.Item and not panel.fade and showFollows(tooltip, data) then
+            if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
+            if not panel.nativeAlpha then restoreNative(tooltip); return end
+            tooltip:SetAlpha(0)
+            panel.contentPending = "show"
+            tally("render at show")
+        else
+            update(tooltip, data)
+        end
     else
         if refill then
             native.followParent(tooltip, panel)
@@ -551,7 +646,7 @@ function hooks.install()
     for dataType, tooltipType in pairs(TooltipTypes) do
         if not tooltipType.linesOnly then
             ns.Processor.onData("panel", dataType, function(tooltip, data)
-                onTooltipData(dataType, tooltip, data)
+                onTooltipData(dataType, tooltip, data, true)
             end)
         end
     end
@@ -581,7 +676,7 @@ function hooks.install()
                         and panel.modelDetailsShown == ns.detailsKeyDown() then
                         local currentKey, valid = keyOf(TooltipTypes[panel.dataType], tooltip, panel.data)
                         if valid and currentKey and currentKey == panel.key
-                            and util.call(fingerprint, tooltip, panel.data) then
+                            and util.call(canFingerprint, tooltip, panel.data) then
                             model = panel.model
                         end
                     end
@@ -607,6 +702,16 @@ function hooks.renderLines(tooltip, dataType, id)
     onTooltipData(dataType, tooltip, { type = dataType, id = id, lines = {}, fromLines = true })
 end
 
+-- Draws a shown tooltip from its current data again.
+function hooks.handOver(tooltip)
+    if not (util.canModify(tooltip) and util.call(tooltip.IsShown, tooltip)) then return end
+    local data = util.call(tooltip.GetTooltipData, tooltip)
+    local dataType = type(data) == "table" and util.readable(data.type)
+    if dataType ~= nil and TooltipTypes[dataType] and not TooltipTypes[dataType].linesOnly then
+        onTooltipData(dataType, tooltip, data)
+    end
+end
+
 -- /ptip perf ab and /ptip bench measure the game's own tooltips with every
 -- stage idle; the hooks stay installed, as after a settings change. Resuming
 -- hands each shown tooltip its current data again.
@@ -622,12 +727,8 @@ function hooks.setSuspended(suspended)
                     native.unpark(tooltip)
                     restoreNative(tooltip)
                 end
-            elseif util.call(tooltip.IsShown, tooltip) then
-                local data = util.call(tooltip.GetTooltipData, tooltip)
-                local dataType = type(data) == "table" and util.readable(data.type)
-                if dataType ~= nil and TooltipTypes[dataType] and not TooltipTypes[dataType].linesOnly then
-                    onTooltipData(dataType, tooltip, data)
-                end
+            else
+                hooks.handOver(tooltip)
             end
         end
     end

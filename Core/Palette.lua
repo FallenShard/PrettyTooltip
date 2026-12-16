@@ -32,7 +32,12 @@ palette.SCHOOLS = {
     { key = "Holyfire", label = "Holyfire", color = { .99, .58, .165 } },
     -- Frostfire is picked by hand: blending frost and fire gives grey.
     { key = "Frostfire", label = "Frostfire", color = { .18, .78, .72 } },
+    -- No default: these spells stay untinted until the style editor gives a color.
+    { key = "Physical", label = "Physical" },
+    { key = "Bleed", label = "Bleed" },
 }
+-- Physical class spells by Data/Schools.lua; a school the description names wins.
+palette.PHYSICAL = { Physical = true, Bleed = true }
 palette.schools = {}
 local SCHOOL = {}
 for _, school in ipairs(palette.SCHOOLS) do
@@ -79,8 +84,8 @@ end
 -- Read settings when drawing; saved variables and picker changes arrive
 -- after these files load. Shared defaults are never changed by a picker.
 function palette.school(name)
-    local default = name and palette.schools[name]
-    if default then return customColor("schoolColor" .. name) or default end
+    local school = name and SCHOOL[name]
+    if school then return customColor("schoolColor" .. name) or school.color end
 end
 
 function palette.armorColor(key)
@@ -202,11 +207,12 @@ end
 -- Spell names may supply a leading school instead.
 function palette.detectSchool(description, name, spellID)
     local known = ns.spellSchool and ns.spellSchool(name, spellID)
-    if known then return known end
+    if known and not palette.PHYSICAL[known] then return known end
     for _, text in ipairs(description) do
         local found = palette.schoolIn(text, ns.Locale.descriptions.school)
         if found then return found end
     end
+    if known then return known end
     local lower = name and util.lower(name) or ""
     local leading, length
     for school, words in pairs(ns.Locale.schoolWords) do

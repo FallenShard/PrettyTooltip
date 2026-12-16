@@ -25,10 +25,22 @@ local CATEGORIES = {
 }
 local CATEGORY = {}
 for _, category in ipairs(CATEGORIES) do CATEGORY[category.key] = category end
+
+local function mod(name) return _G["ITEM_MOD_" .. name] end
+local function itemStat(name) return _G["TOOLTIP_ITEM_STAT_" .. name] end
+
+-- Each primary stat may have a color of its own; until it does, it keeps Primary's.
+local PRIMARY_STATS = {}
+for _, stat in ipairs({ "Strength", "Agility", "Stamina", "Intellect", "Spirit" }) do
+    local category = { key = stat, label = mod(stat:upper() .. "_SHORT"), follows = "Primary" }
+    PRIMARY_STATS[#PRIMARY_STATS + 1] = category
+    CATEGORY[stat] = category
+end
+
 -- A client's own stats and colors (retail's Retail/Data/Stats.lua): its
 -- categories, which the editor lists apart under the label given, and stats.
 local contributions = ns.contributions("stats")
-local CATEGORY_GROUPS = {}
+local CATEGORY_GROUPS = { { label = "Primary Stat Colors", categories = PRIMARY_STATS } }
 for _, extra in ipairs(contributions) do
     for _, category in ipairs(extra.categories or {}) do CATEGORY[category.key] = category end
     if extra.categories then CATEGORY_GROUPS[#CATEGORY_GROUPS + 1] = { label = extra.label, categories = extra.categories } end
@@ -46,9 +58,6 @@ function stats.tintedMarker(marker, color)
     local function byte(value) return math.floor(value * 255 + .5) end
     return string.format("%s:32:32:0:32:0:32:%d:%d:%d|t", opening, byte(color[1]), byte(color[2]), byte(color[3]))
 end
-
-local function mod(name) return _G["ITEM_MOD_" .. name] end
-local function itemStat(name) return _G["TOOLTIP_ITEM_STAT_" .. name] end
 
 -- The schools, by the client's names for them.
 local SCHOOL_NAMES = { Holy = DAMAGE_SCHOOL2, Fire = DAMAGE_SCHOOL3, Nature = DAMAGE_SCHOOL4,
@@ -69,15 +78,18 @@ local CREATURE_KEYS = { "BEAST", "DEMON", "DRAGONKIN", "ELEMENTAL", "GIANT", "HU
 -- is a percent; and its name, the game's or the addon's own. A stat of each
 -- school or creature type fills its name's %s with it.
 local STATS = {
-    STRENGTH = { category = "Primary", name = mod("STRENGTH_SHORT"), line = mod("STRENGTH") },
-    AGILITY = { category = "Primary", name = mod("AGILITY_SHORT"), line = mod("AGILITY") },
-    STAMINA = { category = "Primary", name = mod("STAMINA_SHORT"), line = mod("STAMINA") },
-    INTELLECT = { category = "Primary", name = mod("INTELLECT_SHORT"), line = mod("INTELLECT") },
-    SPIRIT = { category = "Primary", name = mod("SPIRIT_SHORT"), line = mod("SPIRIT") },
+    STRENGTH = { category = "Strength", name = mod("STRENGTH_SHORT"), line = mod("STRENGTH") },
+    AGILITY = { category = "Agility", name = mod("AGILITY_SHORT"), line = mod("AGILITY") },
+    STAMINA = { category = "Stamina", name = mod("STAMINA_SHORT"), line = mod("STAMINA") },
+    INTELLECT = { category = "Intellect", name = mod("INTELLECT_SHORT"), line = mod("INTELLECT") },
+    SPIRIT = { category = "Spirit", name = mod("SPIRIT_SHORT"), line = mod("SPIRIT") },
     ALL_STATS = { category = "Primary", name = L["All Stats"] },
 
     ATTACK_POWER = { category = "Attack", name = mod("ATTACK_POWER_SHORT") },
     RANGED_ATTACK_POWER = { category = "Attack", name = mod("RANGED_ATTACK_POWER_SHORT") },
+    FERAL_ATTACK_POWER = { category = "Attack", name = L["Feral Attack Power"] },
+    RANGED_ATTACK_SPEED = { category = "Attack", name = L["Ranged Attack Speed"], percent = true },
+    RANGED_HIT_CHANCE = { category = "Attack", name = L["Ranged Hit Chance"], percent = true },
     ATTACK_POWER_VS = { category = "Attack", name = L["Attack Power vs %s"], each = "creature" },
     HIT_CHANCE = { category = "Attack", name = L["Hit Chance"], percent = true },
     CRIT_CHANCE = { category = "Attack", name = L["Critical Strike Chance"], percent = true },
@@ -85,6 +97,9 @@ local STATS = {
     CRIT_RATING = { category = "Attack", name = L["Critical Strike Rating"] },
     HASTE_RATING = { category = "Attack", name = L["Haste Rating"] },
     EXPERTISE_RATING = { category = "Attack", name = L["Expertise Rating"] },
+    ENEMY_DODGE_PARRY = { category = "Attack", name = L["Enemy Dodge/Parry Reduction"], percent = true },
+    -- The same stat by the character sheet's name, which Forever shows in percent too.
+    EXPERTISE = { category = "Attack", name = mod("EXPERTISE_RATING_SHORT"), percent = true },
 
     ARMOR = { category = "Defense", name = RESISTANCE0_NAME },
     DEFENSE_SKILL = { category = "Defense", name = L["Defense Skill"] },
@@ -130,6 +145,8 @@ local function nameOf(stat)
     local filler = stat.school and SCHOOL_NAMES[stat.school] or stat.creature and CREATURES[stat.creature]
     return name and filler and fill(name, filler) or name
 end
+
+function stats.name(key) return nameOf({ key = key }) end
 
 -- Its value as printed: "+12", "+1%".
 local function valueOf(stat)
@@ -226,6 +243,7 @@ local function categoryColors(key)
         for index = 1, 3 do shade[index] = custom[index] + (1 - custom[index]) * .45 end
         return util.hex(custom), util.hex(shade)
     end
+    if category.follows then return categoryColors(category.follows) end
     return category.value, category.name or category.value
 end
 stats.categoryColors = categoryColors
@@ -260,6 +278,15 @@ local function colorizeStat(text, colors)
     local printed = stats.text(stat)
     local first, last = printed:find(valueOf(stat), 1, true)
     return colorValue(printed, first, last, value, name)
+end
+
+-- Text with an amount the stat rows do not read, as an item's mana from
+-- Spirit: the amount in a category's color and the rest in its name's shade.
+function stats.styleAmount(text, amount, category, colors)
+    local first, last = text:find(amount, 1, true)
+    if not (colors and first) then return text end
+    local value, name = categoryColors(category)
+    return colorValue(text, first, last, value, name)
 end
 
 -- Whether a stat row is a spell's: spell power and its schools, spell hit,
@@ -340,6 +367,8 @@ for _, entry in ipairs({
 }) do
     rule(itemStat(entry[1]), entry[2])
 end
+rule(itemStat("EXPERTISE_PCT_INCREASE"), "ENEMY_DODGE_PARRY")
+rule(itemStat("EXPERTISE_PCT_DECREASE"), "ENEMY_DODGE_PARRY", { sign = "-" })
 for _, school in ipairs(SCHOOLS) do
     rule(itemStat(school:upper() .. "_DAMAGE_INCREASE"), "SCHOOL_SPELL_DAMAGE", { school = school })
 end
@@ -375,7 +404,8 @@ for _, wording in ipairs(ns.Locale.statWordings) do
 end
 
 -- The stats one rule reads from what it found; nil when they are not stats.
-local function apply(entry, found)
+-- expertise names the enemy's dodge and parry reduction Expertise.
+local function apply(entry, found, expertise)
     local amounts, word = {}, nil
     for index = 1, found.n do
         local value = found[index]
@@ -386,8 +416,8 @@ local function apply(entry, found)
     local list = {}
     for index, key in ipairs(entry.keys) do
         if not amounts[index] then return end
-        local stat = { key = key, sign = "+", amount = amounts[index], school = entry.school,
-            creature = entry.creature }
+        local stat = { key = expertise and key == "ENEMY_DODGE_PARRY" and "EXPERTISE" or key,
+            sign = entry.sign or "+", amount = amounts[index], school = entry.school, creature = entry.creature }
         -- A word names the stat itself, or the creature type of a stat that has one.
         if named then
             if STATS[key].each == "creature" then stat.creature = named else stat.key = named end
@@ -407,26 +437,34 @@ end
 -- Increases healing done by up to 20 and damage done by up to 10 for all
 -- magical spells and effects." gives "+20 Healing Power", "+10 Spell Damage
 -- Power". nil for any other line.
-function stats.rewrite(text)
+function stats.rewrite(text, expertise)
     if type(text) ~= "string" then return end
     local line = normalized(text)
     for _, entry in ipairs(RULES) do
         if line:sub(1, #entry.opening) == entry.opening then
             local found = util.pack(unformat(line, entry.format))
             if found[1] ~= nil then
-                local list = apply(entry, found)
+                local list = apply(entry, found, expertise)
                 if list and #list > 0 then return list end
             end
         end
     end
 end
 
+-- An equip sentence's stats when it comes without "Equip:", as a set bonus
+-- does. Chinese puts no space after the label, so try both.
+function stats.rewriteEffect(text, expertise)
+    local label = ITEM_SPELL_TRIGGER_ONEQUIP
+    if type(text) ~= "string" or type(label) ~= "string" then return end
+    return stats.rewrite(label .. " " .. text, expertise) or stats.rewrite(label .. text, expertise)
+end
+
 -- An item line's two wordings, each stat on its own line: display for the
 -- panel, styled by colors and markers; lite for the game's own tooltip, in its
 -- colors but for magic, spell power and what a proc deals. proc marks a
 -- chance on hit line. nil when the line reads the same either way.
-function stats.itemWording(text, proc, colors, markers)
-    local replacements = stats.rewrite(text)
+function stats.itemWording(text, proc, colors, markers, expertise)
+    local replacements = stats.rewrite(text, expertise)
     local display = replacements or { text }
     local lite = {}
     local styled = false

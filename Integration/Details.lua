@@ -83,7 +83,7 @@ local function draw(state, rows)
     local y, width = GAP, 0
     for index, row in ipairs(rows) do
         local left, right = fontAt(state, "lefts", index), fontAt(state, "rights", index)
-        left:SetText(row.left)
+        left:SetText(util.drawnDots(left, row.left))
         left:SetTextColor(unpack(row.color or DETAIL_COLOR))
         left:ClearAllPoints()
         left:SetPoint("TOPLEFT", state.block, "TOPLEFT", 0, -y)
@@ -91,7 +91,7 @@ local function draw(state, rows)
         local rowWidth = left:GetStringWidth()
         local height = left:GetStringHeight()
         if row.right and row.right ~= "" then
-            right:SetText(row.right)
+            right:SetText(util.drawnDots(right, row.right))
             right:SetTextColor(unpack(row.rightColor or row.color or DETAIL_COLOR))
             right:ClearAllPoints()
             right:SetPoint("TOPRIGHT", state.block, "TOPRIGHT", 0, -y)

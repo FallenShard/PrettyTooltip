@@ -1568,7 +1568,10 @@ do
             end, function(value) setting.bind()(value / (factor or 1)) end, low, high, suffix), setting)
         end
 
-        section("Appearance", nil, true)
+        -- Under the page's title, outside any section, where players look for it.
+        buildingGroup = nil
+        boolean("Restyle", "restyle", nil, perType and RESTYLE_NOTE or nil)
+        section("Appearance")
         choice("Panel Style", "backdropStyle", function()
             if not perType then return BACKDROP_STYLES end
             return { { value = "automatic", text = "Default" }, { value = "native", text = "Blizzard Border" },
@@ -1629,8 +1632,20 @@ do
             return not perType or (KINDS[state.tooltipType] and KINDS[state.tooltipType].cursor ~= nil)
         end
         section("Behavior")
-        boolean("Restyle", "restyle")
         boolean("Follow Cursor", "followCursor", positionAvailable)
+        if perType then
+            local unitFrames = bind("unitFramesDefaultPosition")
+            unitFrames.resetLabel = nil
+            row("Default Position on Unit Frames", dropdown(FIELD_WIDTH, function()
+                return { { value = true, text = "On" }, { value = false, text = "Off" } }
+            end, function() return unitFrames.value() == true end, function(value)
+                unitFrames.bind()(value or nil)
+            end), unitFrames, function()
+                return state.tooltipType == "unit" and ns.option("followCursor", "unit") and true or false
+            end, "On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default "
+                .. "position, so they do not cover the frames around them. Units in the world still follow the "
+                .. "cursor.\n\nOff: Tooltips from unit frames follow the cursor too.")
+        end
     end
 end
 
@@ -1663,6 +1678,13 @@ toggles({
     { "Hide in Combat", "hideInCombat", "On: No tooltips show while you are in combat: units, objects, items, "
         .. "spells, and buffs alike. They show again once combat ends.\n\nOff: Tooltips show as usual." },
 })
+row("Mouse Anchor Direction", dropdown(FIELD_WIDTH, function()
+    return { { value = "TOPLEFT", text = "Top Left" }, { value = "TOPRIGHT", text = "Top Right" },
+        { value = "BOTTOMLEFT", text = "Bottom Left" }, { value = "BOTTOMRIGHT", text = "Bottom Right" } }
+end, ns.cursorAnchor, function(value)
+    ns.setOption("cursorAnchor", value ~= "TOPRIGHT" and value or nil)
+end), optionSetting("cursorAnchor"), nil, "The side of the cursor that tooltips following it grow toward. A "
+    .. "tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits.")
 for _, axis in ipairs({ { "X", "Mouse Anchor X", "Moves tooltips that follow the cursor, in screen "
     .. "pixels: right for positive values, left for negative." }, { "Y", "Mouse Anchor Y", "Moves tooltips "
     .. "that follow the cursor, in screen pixels: up for positive values, down for negative." } }) do
@@ -1859,13 +1881,26 @@ local function coefficients() return ns.Locale.features.coefficients == true end
 -- not), part a style part a client adds (retail's gems); the toggle is offered
 -- where it is.
 local DETAIL_TOGGLES = {
-    { "Quest Parchment", "questParchment", "DialogueUI's brown parchment for quest tooltips, Quest Items, "
-        .. "and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed.",
+    { "Quest Parchment", "questParchment", "DialogueUI's parchment for quest tooltips, Quest Items, and items "
+        .. "that begin a quest. Requires DialogueUI to be installed.",
         types = { "item", "quest" }, isAvailable = function() return ns.Game.addonInstalled("DialogueUI") end },
+    { "Dark Parchment", "questParchmentDark", "On: DialogueUI's dark paper, with light text.\n\nOff: Its brown "
+        .. "paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting.",
+        types = { "item", "quest" }, isAvailable = function()
+            return ns.Game.addonInstalled("DialogueUI") and ns.option("questParchment")
+        end },
     { "Level Badge", "itemLevelBadge", "The item level on a plate under the icon, for equipment.", types = { "item" } },
     { "Rarity", "itemRarity", "The item's rarity, as Epic, after its type and slot under its name.", types = { "item" } },
+    { "Appearance Collection", "appearanceStatus", "On: Equipment says in its footer whether you have collected its "
+        .. "appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not "
+        .. "collected.", types = { "item" } },
     { "Level Badge", "unitLevelBadge",
         "On: The level on a plate under the portrait.\n\nOff: The level stays in the info line.", types = { "unit" } },
+    { "Elite Background Art", "unitDragon", "On: Elite, rare, and boss NPCs show the dragon from the game's target frame "
+        .. "in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss.",
+        types = { "unit" } },
+    { "Faction Background Art", "unitFactionArt", "On: Players show their faction's crest, Alliance or Horde, in "
+        .. "their panel's top right corner.\n\nOff: No crest.", types = { "unit" } },
     { "Guild Realm", "unitRealm", "A guild from another realm has its realm beside its name, as the game "
         .. "writes Guild-Realm, styled apart from the guild.", types = { "unit" } },
     { "Name-Only Objects", "plainObjects", "On: Signs, path markers, mailboxes, and other objects that are only a "
@@ -1874,6 +1909,11 @@ local DETAIL_TOGGLES = {
     { "Guild Rank", "unitGuildRank", "A player's rank in their guild before the guild's name, as Member of <Guild>.",
         types = { "unit" } },
     { "Stat Markers", "statMarkers", "The small diamond before each stat; enchants use a green one.", types = { "item" } },
+    { "Use Expertise Label", "itemExpertise", "On: Equip effects that reduce your chance to be dodged or parried read "
+        .. "as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry "
+        .. "Reduction.", types = { "item" } },
+    { "Mana from Spirit", "spiritRegen", "For a paladin, items with Spirit show the mana theirs restores while not "
+        .. "casting and, with Reverence, which keeps 15% of it going per rank, while casting.", types = { "item" } },
     { "Abbreviated Equip Effects", "liteWording", "Where the game's own item tooltip shows, in the Blizzard layout or with "
         .. "items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's "
         .. "colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default "
@@ -1966,6 +2006,30 @@ row("Armor Colors", switchedSwatches("armorColors", ns.Palette.ARMOR, "armorColo
     checkbox("Armor Colors", "armorColors", "On: Cloth, leather, mail, and plate under the item's name, each in its "
         .. "color. A type you cannot wear stays red.\n\nOff: They take the quality color.")),
     ownSetting("item", switchSetting("armorColors", colorGroupSetting(ns.Palette.ARMOR, "armorColor"))), itemsPage)
+toggles({ { "Armor Texture", "armorTexture", "On: Cloth, leather, mail, and plate items show their material "
+    .. "over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items "
+    .. "show velvet with gold thread.\n\nOff: A plain background." } }, itemsPage)
+ownSetting("item", optionSetting("armorTexture"))
+row("Armor Texture Opacity", slider(FIELD_WIDTH, function()
+    return math.floor(ns.option("armorTextureAlpha") * 100 + .5)
+end, function(value)
+    ns.setOption("armorTextureAlpha", value ~= 50 and value / 100 or nil)
+end, 0, 100, "%"), ownSetting("item", optionSetting("armorTextureAlpha")), function()
+    return itemsPage() and ns.option("armorTexture")
+end, "How strongly the material shows over the background.")
+local spellsPage = forTypes("spell")
+toggles({ { "School Texture", "schoolTexture", "On: Fire, frost, nature, shadow, arcane, and holy spells show "
+    .. "their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier "
+    .. "ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain "
+    .. "background." } }, spellsPage)
+ownSetting("spell", optionSetting("schoolTexture"))
+row("School Texture Opacity", slider(FIELD_WIDTH, function()
+    return math.floor(ns.option("schoolTextureAlpha") * 100 + .5)
+end, function(value)
+    ns.setOption("schoolTextureAlpha", value ~= 50 and value / 100 or nil)
+end, 0, 100, "%"), ownSetting("spell", optionSetting("schoolTextureAlpha")), function()
+    return spellsPage() and ns.option("schoolTexture")
+end, "How strongly the element shows over the background.")
 row("Class Colors", colorSwatches(ns.Palette.CLASSES, "classColor", ns.Palette.classColor, function()
     if ns.Palette.addonClassColors() then
         return L["Your class colors addon sets these; the colors chosen here apply without it."]

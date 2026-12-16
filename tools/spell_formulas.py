@@ -28,7 +28,7 @@ EPSILON = 1e-9
 STATS = {
     'SPFI': 'spell:Fire', 'SPFR': 'spell:Frost', 'SPN': 'spell:Nature', 'SPS': 'spell:Shadow',
     'SPA': 'spell:Arcane', 'SPH': 'spell:Holy', 'SP': 'spell', 'sph': 'spell:Holy', 'sps': 'spell:Shadow',
-    'AP': 'ap', 'apm': 'ap', 'RAP': 'rap', 'rap': 'rap', 'bh': 'heal', 'mcrit': 'crit',
+    'AP': 'ap', 'apm': 'ap', 'RAP': 'rap', 'rap': 'rap', 'bh': 'heal', 'mcrit': 'crit', 'SPI': 'spirit',
     'MWS': 'weaponSpeed', 'MWB': 'weaponBaseMax', 'mwb': 'weaponBaseMin', 'MW': 'weaponMax', 'mw': 'weaponMin',
 }
 STAT_NAMES = sorted(STATS, key=len, reverse=True)

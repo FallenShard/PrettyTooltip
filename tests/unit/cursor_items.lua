@@ -219,7 +219,69 @@ return function(test)
         { placed()[2], math.abs(panelTop() - (y + 16 - 10 + panel:GetHeight())) < .01 }, { 21, true })
     ns.setOption("cursorOffsetX", 500)
     test.check("offsets stay within 100 pixels", { ns.cursorOffset() }, { 100, -20 })
+
+    -- A direction anchors the panel by the corner nearest the cursor, its top
+    -- still; the offsets move it right and up on either side. The panel is
+    -- 270 by 196 on a 1920 by 1080 screen.
+    local function corner()
+        follower:GetScript("OnUpdate")(follower)
+        local point, target, _, left, bottom = tooltip:GetPoint(1)
+        return { target == follower and point, left, bottom, (panel:GetPoint(1)) }
+    end
+    ns.setOption("cursorOffsetX", 10)
+    ns.setOption("cursorOffsetY", nil)
+    x, y = 500, 300
+    ns.setOption("cursorAnchor", "BOTTOMLEFT")
+    test.check("a bottom-left tooltip hangs its top right corner below and left of the cursor",
+        corner(), { "TOPRIGHT", -11, -16, "TOPRIGHT" })
+    y = 100
+    test.check("without room below it grows up instead", corner(), { "TOPRIGHT", -11, 212, "TOPRIGHT" })
+    x = 200
+    test.check("without room on the left it grows right instead", corner(), { "TOPLEFT", 21, 212, "TOPLEFT" })
+    ns.setOption("cursorAnchor", nil)
+    x, y = 1800, 1000
+    test.check("the default top right flips on both axes in the top right corner",
+        corner(), { "TOPRIGHT", -11, -16, "TOPRIGHT" })
+    x, y = 500, 100
+    test.check("and grows up and right again where it fits", corner(), { "TOPLEFT", 21, 212, "TOPLEFT" })
+    ns.setOption("cursorAnchor", "CENTER")
+    test.check("an unknown direction is the default", ns.cursorAnchor(), "TOPRIGHT")
+    ns.setOption("cursorAnchor", nil)
     ns.setOption("cursorOffsetX", nil)
     ns.setOption("cursorOffsetY", nil)
     rawset(_G, "GetPhysicalScreenSize", nil)
+
+    -- In the game's fill an item is drawn at Show, after the cursor stage
+    -- placed the tooltip without that panel's height.
+    local filling
+    tooltip.GetProcessingTooltipInfo = function() return filling end
+    local function showInFill(id, dataType)
+        GameTooltip_SetDefaultAnchor(tooltip, UIParent)
+        local data = { type = dataType or 0, id = id, lines = item.lines }
+        tooltip._data, filling = data, { tooltipData = data }
+        world.postCalls[data.type][1](tooltip, data)
+        tooltip:Show()
+    end
+    tooltip:Hide()
+    flush()
+    showInFill(1)
+    test.check("an item drawn at Show hangs at the cursor in its first frame",
+        { panel:IsShown(), panel.contentPending, atCursor() }, { true, nil, true })
+    showInFill(2)
+    test.check("so does the next item, entered while the first is shown", { panel:GetWidth(), atCursor() },
+        { 300, true })
+    showInFill(1, 1)
+    tooltip:Hide()
+    showInFill(2)
+    test.check("and an item entered from a spell", { panel:GetHeight(), atCursor() }, { 196, true })
+    local inFillSteady = true
+    for index = 1, 12 do
+        if index % 3 == 0 then tooltip:Hide() end
+        x, y = x + 3, y + 2
+        showInFill(index % 2 + 1, index % 4 == 0 and 1 or 0)
+        if not atCursor() then inFillSteady = false end
+        if index % 4 == 0 then flush() end
+    end
+    flush()
+    test.check("rapid hovers drawn at Show stay at the cursor", inFillSteady and atCursor(), true)
 end

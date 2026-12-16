@@ -112,6 +112,14 @@ local function castLands(entry)
     return true
 end
 
+-- Health turned into mana (Life Tap) is neither damage nor healing to rate.
+local function convertsOnly(entry)
+    for index = 3, #entry do
+        if entry[index][1] ~= "mana" then return false end
+    end
+    return true
+end
+
 -- What the parts of a rank read from text alone tell readAmounts and the
 -- rates: whether it lands at once, over time, and whether it heals.
 local function kindsOf(entry, game)
@@ -139,14 +147,20 @@ local function partRows(entry, spellID, part, text, school, bonusCode, game)
     for index = 3, #entry do
         local data = entry[index]
         if not data.hidden then printed = printed + 1 end
-        local healing = data.heal ~= nil
-        local share = resolve(healing and data.heal or data.sp, game)
+        local healing, spirit = data.heal ~= nil, data.spi ~= nil
+        local share = resolve(spirit and data.spi or healing and data.heal or data.sp, game)
         local slot = not data.hidden and (own and own[1 + printed] or resolve(data.slot, game))
-        local power = part.spellPower or playerPower(game, data.school or school, healing)
+        local power
+        if spirit then
+            power = game.spirit and game.spirit()
+        else
+            power = part.spellPower or playerPower(game, data.school or school, healing)
+        end
         -- Attack power and weapon damage alone are not shown yet.
         if share and power and (slot or data.hidden) then
             local bonus = math.floor(power * share + 1e-6)
-            local label = LABELS[data.label] or caption(healing, data.ticks or data.perTick)
+            local label = spirit and L["Spirit Coefficient"] or LABELS[data.label]
+                or caption(healing, data.ticks or data.perTick)
             if data.hidden or data.pct then
                 rows[#rows + 1] = row(label, share, bonusCode, data.est, bonus, nil, nil, data.ticks ~= nil)
             elseif numbers[slot] then
@@ -176,7 +190,8 @@ function ns.spellPowerRows(part, bonusCode, game)
     end
     -- The table holds every class spell; another class spell, as Dampen
     -- Magic, gains nothing, however its text reads.
-    if not entry and ns.spellSchool and ns.spellSchool(part.name, part.spellID) then return end
+    local listed = ns.spellSchool and ns.spellSchool(part.name, part.spellID)
+    if not entry and listed and not ns.Palette.PHYSICAL[listed] then return end
     local school = ns.Palette.schoolIn(text, words.damageSchool or { words.school[1] }, SCHOOLS)
     -- Some translations name the school only in the spell's name (Chinese
     -- Arcane Missiles). A class spell has a school in our data.
@@ -185,6 +200,11 @@ function ns.spellPowerRows(part, bonusCode, game)
         if SCHOOLS[known] then school = known end
     end
 
+    if entry and convertsOnly(entry) then
+        local rows = partRows(entry, spellID, part, text, school, bonusCode, game)
+        if rows and #rows > 0 then return rows end
+        return
+    end
     local kinds = entry and kindsOf(entry, game)
     if kinds and not (kinds[2] or kinds[3]) then kinds = nil end
     -- Heals, healing, or healed; not health, as a totem's.

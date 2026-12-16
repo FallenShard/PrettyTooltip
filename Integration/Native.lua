@@ -98,6 +98,29 @@ local function cancelFade(panel)
     panel:SetAlpha(1)
 end
 
+-- The tooltip's points other than the parked one; nil when they cannot be read.
+local function anchorsOf(tooltip)
+    local points = util.framePoints(tooltip)
+    if not points then return end
+    local kept = {}
+    for _, point in ipairs(points) do
+        if not isParkedPoint(point) then kept[#kept + 1] = point end
+    end
+    return kept, #kept < #points
+end
+
+-- Takes the parked point away, back to the saved anchors if nothing else is left.
+local function leaveParking(tooltip, saved)
+    local kept, parked = anchorsOf(tooltip)
+    if not kept then return false end
+    if not parked then return true end
+    if #kept == 0 then kept = saved end
+    return pcall(function()
+        tooltip:ClearAllPoints()
+        for _, anchor in ipairs(kept) do tooltip:SetPoint(unpack(anchor)) end
+    end)
+end
+
 -- An owner or content refresh can reuse the parked anchor. Restore ours only
 -- while it is still parked; the game or another addon may already have moved it.
 -- A shown tooltip keeps its points through SetOwner, so the game's own anchor
@@ -107,20 +130,7 @@ local function unpark(tooltip)
     local parked = panel and panel.parked
     if panel then cancelFade(panel) end
     if not parked or not util.canModify(tooltip) then return end
-    local points = util.framePoints(tooltip)
-    if not points then return end
-    local kept = {}
-    for _, point in ipairs(points) do
-        if not isParkedPoint(point) then kept[#kept + 1] = point end
-    end
-    if #kept < #points then
-        if #kept == 0 then kept = parked.points end
-        local restored = pcall(function()
-            tooltip:ClearAllPoints()
-            for _, anchor in ipairs(kept) do tooltip:SetPoint(unpack(anchor)) end
-        end)
-        if not restored then return end
-    end
+    if not leaveParking(tooltip, parked.points) then return end
     panel.parked = nil
     if parked.clamped then pcall(tooltip.SetClampedToScreen, tooltip, true) end
     pcall(ui.alignPanel, panel, tooltip)
@@ -189,6 +199,68 @@ local function updateFade(tooltip, panel, elapsed)
         panel:SetAlpha(1 - (fade.elapsed - fade.delay) / fade.duration)
     end
     return true
+end
+
+-- Hide in Combat (Integration/Cursor.lua) keeps the game's tooltip and its
+-- comparisons shown, parked as a fading tooltip is, with no panel. Hiding them
+-- would run their OnHide under the addon's taint, in combat.
+local stowed = setmetatable({}, { __mode = "k" })
+native.hidingInCombat = false
+
+function native.comparisonsOf(tooltip)
+    local tooltips = util.readable(tooltip.shoppingTooltips)
+    return type(tooltips) == "table" and tooltips or {}
+end
+
+function native.stows(tooltip)
+    if not native.hidingInCombat or isSecret(tooltip) then return false end
+    if tooltip == GameTooltip then return true end
+    for _, comparison in ipairs(native.comparisonsOf(GameTooltip)) do
+        if comparison == tooltip then return true end
+    end
+    return false
+end
+
+-- Parks the tooltip again whenever the game anchors it anew, keeping the
+-- game's last anchors for when it comes back.
+function native.stow(tooltip)
+    if not util.canModify(tooltip) then return end
+    local panel = panels[tooltip]
+    if panel and not panel.nativeOnly then
+        panel.nativeOnly = true
+        unpark(tooltip)
+        restoreNative(tooltip)
+    end
+    local anchors, parked = anchorsOf(tooltip)
+    if not anchors then return end
+    local state = stowed[tooltip]
+    if state and parked and #anchors == 0 then return end
+    if not state then
+        local clamped = util.call(tooltip.IsClampedToScreen, tooltip)
+        if type(clamped) ~= "boolean" then return end
+        state = { clamped = clamped, points = {} }
+        stowed[tooltip] = state
+    end
+    if #anchors > 0 then state.points = anchors end
+    -- A cursor anchor would be followed past the parked point.
+    if tooltip.SetAnchorType then pcall(tooltip.SetAnchorType, tooltip, "ANCHOR_NONE") end
+    pcall(function()
+        tooltip:SetClampedToScreen(false)
+        tooltip:ClearAllPoints()
+        tooltip:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", PARKED, PARKED)
+    end)
+end
+
+function native.unstow(tooltip)
+    local state = stowed[tooltip]
+    if not state or not util.canModify(tooltip) then return end
+    if not leaveParking(tooltip, state.points) then return end
+    stowed[tooltip] = nil
+    pcall(tooltip.SetClampedToScreen, tooltip, state.clamped)
+end
+
+function native.isStowed(tooltip)
+    return stowed[tooltip] ~= nil
 end
 
 native.cancelFade = cancelFade

@@ -939,3 +939,68 @@ function ns.perfBench(count, label)
     print(("PrettyTooltip: timing %d refreshes of %s with PrettyTooltip off and on; keep the mouse still."):format(
         (WARMUP + size) * rounds * 3, target.label))
 end
+
+-- /ptip bench calls: what one call of each helper a refresh runs many times
+-- costs, timed in a loop on the hovered tooltip with the probes off. Reads,
+-- and draws the same item again on its own panel.
+local CALLS = 2000
+function ns.benchCalls()
+    if busy() then return end
+    if InCombatLockdown() then
+        print("PrettyTooltip: /ptip bench calls runs outside combat; try again once it ends.")
+        return
+    end
+    local tooltip = GameTooltip
+    local panel = panels[tooltip]
+    local item = Enum.TooltipDataType.Item
+    if not (util.canModify(tooltip) and util.call(tooltip.IsShown, tooltip) == true and panel and panel:IsShown()
+        and panel.data and panel.dataType == item and ns.Hooks and ns.Hooks.unchanged) then
+        print("PrettyTooltip: hover an item, with its panel showing, then run /ptip bench calls.")
+        return
+    end
+    local texts = {}
+    for index = 1, util.number(util.call(tooltip.NumLines, tooltip)) or 0 do
+        local line = util.call(tooltip.GetLeftLine, tooltip, index)
+        local text = line and util.call(line.GetText, line)
+        if type(text) == "string" and text ~= "" then texts[#texts + 1] = text end
+    end
+    local style = { size = 12, font = ui.bodyFont("item"), flags = "" }
+    local measured = 0
+    local function measureNext()
+        measured = measured % #texts + 1
+        return ui.measureStyled(panel, texts[measured], style)
+    end
+    local tooltipType = ns.TooltipTypes[item]
+    local model
+    local function read() model = tooltipType.read(tooltip, panel.data, ns.Game) end
+    local rows = {}
+    local function time(name, count, fn, ...)
+        local start = debugprofilestop()
+        for _ = 1, count do fn(...) end
+        rows[#rows + 1] = { name, (debugprofilestop() - start) * 1000 / count, count }
+    end
+    local wasOn = profiler.on
+    profiler.on = false
+    time("an empty Lua function", CALLS, function() end)
+    time("IsShown, the game's", CALLS, tooltip.IsShown, tooltip)
+    time("IsForbidden, the game's", CALLS, tooltip.IsForbidden, tooltip)
+    time("IsProtected, the game's", CALLS, tooltip.IsProtected, tooltip)
+    time("GetWidth, the game's", CALLS, tooltip.GetWidth, tooltip)
+    time("util.isSecret", CALLS, util.isSecret, tooltip)
+    time("util.call IsShown", CALLS, util.call, tooltip.IsShown, tooltip)
+    time("util.canModify", CALLS, util.canModify, tooltip)
+    time("ui.isComparison", CALLS, ui.isComparison, tooltip)
+    time("util.framePoints", CALLS, util.framePoints, tooltip)
+    if #texts > 0 then time("measure a line's width", CALLS, measureNext) end
+    time("the next frame's check", 500, ns.Hooks.unchanged, tooltip)
+    time("placement refresh", 500, placement.refresh, tooltip)
+    time("read item, warm caches", 50, read)
+    if model then time("render item", 50, tooltipType.render, panel, tooltip, model) end
+    profiler.on = wasOn
+    local lines = {
+        ("PrettyTooltip bench calls: %s, %d lines, each call in a loop, probes off."):format(nameOf(tooltip), #texts),
+        ("  %-30s %8s %12s"):format("call", "count", "us per call"),
+    }
+    for _, row in ipairs(rows) do lines[#lines + 1] = ("  %-30s %8d %12.2f"):format(row[1], row[3], row[2]) end
+    ns.showReport("bench", lines)
+end

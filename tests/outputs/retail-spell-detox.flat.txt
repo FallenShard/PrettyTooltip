@@ -74,3 +74,4 @@ texture at 19,124 270x1 rgb=0.35,0.56,0.196,0.45 WHITE8X8
 text at 19,133 w=270 size=12 rgb=0.92,0.87,0.76 "Removes all Poison and Disease effects from the target."
 texture at 19,168 270x1 rgb=0.5,0.5,0.54,0.45 WHITE8X8
 text at 19,177 w=270 size=11 rgb=0.6,0.6,0.63 "Spell ID: 218164"
+texture at 0,0 0x0 rgb=0.5,0.8,0.28,0.5 school-nature

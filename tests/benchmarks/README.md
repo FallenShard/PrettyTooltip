@@ -31,6 +31,18 @@ in-game parity. Use historical checkouts when comparing implementations; this ru
 the current Pretty backend. Blizzard layout renders different content and is
 not an equivalent placement benchmark.
 
+`python tests/benchmarks/refresh.py` replays a bag item's .2 s refresh with
+every addon file loaded, in the client's order: the comparison fill inside
+`SetBagItem`, the main post-calls and `Show`, then the button's second
+comparison fill, and the frames until the next refresh. It reports the Lua time
+and allocation the addon adds per refresh and per frame. `--switch` makes each
+refresh another item never read before, as a sweep across bags does;
+`--appended N` adds N rows from a later addon's post-call, as item counts are; `--scopes`
+adds the profiler's scopes in time and KB; `--sample N` shows the hottest Lua
+functions. `--comparisons 0|1|2` and `--fixture` pick the content. The harness's
+frames are Lua, so frame calls cost far more here than in the game; compare
+the same workload before and after a change.
+
 For in-game captures, use `/ptip perf 10` and repeat the same workload, items,
 location, addons and frame-rate limit. Compare against captures from the
 baseline build. Do not run `/ptip trace` during performance captures. For the

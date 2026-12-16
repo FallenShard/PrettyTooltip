@@ -23,6 +23,7 @@ formats.rareElite = "稀有精英"
 -- SpellItemEnchantment joins bonuses with full-width commas or slashes.
 -- Do not split 和, which belongs in names such as 治疗和法术伤害.
 locale.listSeparators = { " / ", "/", "，", "、", ", " }
+locale.enchantStats = { { "治疗和法术伤害", "SPELL_POWER" } }
 locale.schoolBoundaries = false
 locale.descriptions.school = { "%s伤害", "%s法术" }
 locale.schoolWords = { Arcane = "奥术", Fire = "火焰", Frost = "冰霜", Holy = "神圣", Nature = "自然",
@@ -127,6 +128,9 @@ L["Macro: %s"] = "宏：%s"
 L["Autocast"] = "自动施法"
 L["Autocast off"] = "自动施法已关闭"
 L["Active"] = "已激活"
+L["Mount"] = "坐骑"
+L["Toy"] = "玩具"
+L["Pet"] = "宠物"
 L["Herb"] = "草药"
 L["Mining node"] = "矿脉"
 L["Fishing pool"] = "鱼群"
@@ -147,7 +151,10 @@ L["DND"] = "勿扰"
 L["Healing per Second"] = "每秒治疗量"
 L["Healing per Mana"] = "每点法力治疗量"
 L["Damage per Mana"] = "每点法力伤害"
+L["Damage per Cast Time"] = "每施法秒伤害"
+L["Healing per Cast Time"] = "每施法秒治疗量"
 L["Spell Power Coefficient"] = "法术强度系数"
+L["Spirit Coefficient"] = "精神系数"
 L["Spell Power Coefficient over time"] = "持续伤害法术强度系数"
 L["Healing Power Coefficient"] = "治疗强度系数"
 L["Healing Power Coefficient over time"] = "持续治疗强度系数"
@@ -169,6 +176,10 @@ L["Hit Rating"] = "命中等级"
 L["Critical Strike Rating"] = "爆击等级"
 L["Haste Rating"] = "急速等级"
 L["Expertise Rating"] = "精准等级"
+L["Enemy Dodge/Parry Reduction"] = "敌人躲闪/招架降低"
+L["Feral Attack Power"] = "野性攻击强度"
+L["Ranged Attack Speed"] = "远程攻击速度"
+L["Ranged Hit Chance"] = "远程命中几率"
 L["Defense Skill"] = "防御技能"
 L["Defense Rating"] = "防御等级"
 L["Dodge Chance"] = "躲闪几率"
@@ -216,6 +227,8 @@ L["Nature"] = "自然"
 L["Shadow"] = "暗影"
 L["Holyfire"] = "神圣火焰"
 L["Frostfire"] = "霜火"
+L["Physical"] = "物理"
+L["Bleed"] = "流血"
 L["Warrior"] = "战士"
 L["Paladin"] = "圣骑士"
 L["Hunter"] = "猎人"
@@ -276,6 +289,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "开启：战斗中不显示任何鼠标提示，包括单位、物体、物品、法术和增益效果。战斗结束后恢复显示。\n\n关闭：鼠标提示照常显示。"
 L["Mouse Anchor X"] = "鼠标锚点 X"
 L["Mouse Anchor Y"] = "鼠标锚点 Y"
+L["Mouse Anchor Direction"] = "鼠标锚点方向"
+L["Top Left"] = "左上"
+L["Top Right"] = "右上"
+L["Bottom Left"] = "左下"
+L["Bottom Right"] = "右下"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "跟随光标的鼠标提示朝光标哪一侧展开。会超出屏幕的鼠标提示会翻转到另一侧（左右或上下）有空间的地方。"
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "以屏幕像素移动跟随光标的鼠标提示：正值向右，负值向左。"
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
@@ -316,22 +336,54 @@ L["Unit Details"] = "单位详情"
 L["Object Details"] = "物体详情"
 L["Quest Details"] = "任务详情"
 L["Quest Parchment"] = "任务羊皮纸"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "为任务提示、任务物品及触发任务的物品使用DialogueUI的棕色羊皮纸背景和易读的深色文字。需要安装DialogueUI。"
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "为任务提示、任务物品及触发任务的物品使用DialogueUI的羊皮纸背景。需要安装DialogueUI。"
+L["Dark Parchment"] = "深色羊皮纸"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "开启：使用DialogueUI的深色纸张和浅色文字。\n\n关闭：使用其棕色纸张和易读的深色文字。\n\n在你做出选择前，跟随DialogueUI的“主题”设置。"
 L["Level Badge"] = "等级徽标"
 L["The item level on a plate under the icon, for equipment."] = "在装备图标下方的徽标中显示物品等级。"
 L["Rarity"] = "稀有度"
+L["Appearance Collection"] = "外观收藏"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "开启：装备的底部显示你是否已收藏其外观，来自此物品或其他物品。\n\n关闭：只显示游戏自己对未收藏外观的提示。"
+L["You've collected this appearance"] = "你已收藏过此外观"
+L["You've collected this appearance, but not from this item"] = "你已收藏过此外观，但不是来自此物品"
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "在名称下方的类型和部位之后显示物品稀有度，如“史诗”。"
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] = "开启：在头像下方的徽标中显示等级。\n\n关闭：等级仍显示在信息行中。"
+L["Elite Background Art"] = "精英背景图案"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "开启：精英、稀有和首领NPC的面板右上角显示游戏目标框体中的龙纹。\n\n关闭：不显示龙纹；徽标仍会标明精英、稀有或首领。"
+L["Faction Background Art"] = "阵营背景图案"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "开启：玩家的面板右上角显示其阵营徽记，联盟或部落。\n\n关闭：不显示徽记。"
 L["Stat Markers"] = "属性标记"
 L["The small diamond before each stat; enchants use a green one."] = "每项属性前的小菱形，附魔使用绿色标记。"
+L["Use Expertise Label"] = "使用精准标签"
+L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] = "开启：降低攻击被躲闪或招架几率的装备效果按角色面板的名称显示为精准，如 +1.0% 精准。\n\n关闭：显示为 +1.0% 敌人躲闪/招架降低。"
+L["+%s mana per 5 sec while not casting"] = "非施法时每5秒恢复+%s法力值"
+L["+%s mana per 5 sec while casting"] = "施法时每5秒恢复+%s法力值"
+L["Mana from Spirit"] = "精神法力"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "圣骑士的带有精神的物品会显示其精神在非施法时恢复的法力，拥有每级保留其中15%的天赋时，也显示施法时的恢复量。"
 L["Stat Colors"] = "属性颜色"
+L["Primary Stat Colors"] = "主要属性颜色"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =
     "开启：使用各属性分类的颜色和法术学派颜色。\n\n关闭：所有属性均为米白色。"
 L["Armor Colors"] = "护甲颜色"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "开启：物品名称下方的布甲、皮甲、锁甲和板甲各使用其颜色。无法穿戴的类型仍显示为红色。\n\n关闭：使用品质颜色。"
+L["Armor Texture"] = "护甲纹理"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items show velvet with gold thread.\n\nOff: A plain background."] =
+    "开启：布甲、皮甲、锁甲和板甲物品在面板背景上以柔和的斑块显示其材质；项链、戒指、饰品、圣物和副手物品显示带金线的天鹅绒。\n\n关闭：纯色背景。"
+L["Armor Texture Opacity"] = "护甲纹理不透明度"
+L["How strongly the material shows over the background."] = "材质在背景上显示的强度。"
+L["School Texture"] = "法术学派纹理"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "开启：火焰、冰霜、自然、暗影、奥术和神圣法术会在面板背景上以柔和的斑块、按其学派颜色显示其元素：灼热的烟雾、冷光中的冰川、斑驳的阳光、翻涌的烟雾、星光法印或光束。\n\n关闭：纯色背景。"
+L["School Texture Opacity"] = "法术学派纹理不透明度"
+L["How strongly the element shows over the background."] = "元素在背景上显示的强度。"
 L["Abbreviated Equip Effects"] = "简化装备效果"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "在显示游戏物品提示时（暴雪布局或未重绘的物品），将装备效果缩短为+1%爆击几率等简短文字。保留游戏颜色，法术强度和击中时触发的效果则使用属性颜色。按住原版提示修饰键可查看完整文字。"
@@ -509,6 +561,9 @@ L["Restyle"] = "重绘"
 L["Follow Cursor"] = "跟随鼠标"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "开启：战斗中鼠标提示仍跟随鼠标。\n\n关闭：战斗中鼠标提示使用默认位置，战斗结束后恢复跟随鼠标。"
+L["Default Position on Unit Frames"] = "单位框体使用默认位置"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "开启：来自单位框体（如团队、小队、玩家和目标框体）的鼠标提示使用默认位置，不会遮挡周围的框体。世界中的单位仍跟随鼠标。\n\n关闭：来自单位框体的鼠标提示也跟随鼠标。"
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "开启：显示PrettyTooltip面板。\n\n关闭：此类提示保留游戏原有外观，并追加提示详情修饰键的内容。"
 L["Not restyled yet; this kind keeps the game's own tooltip."] = "尚未支持重绘，此类提示保留游戏原有外观。"

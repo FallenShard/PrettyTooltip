@@ -3,9 +3,16 @@ armor: {}
 disenchant:
   rows:
     1:
-      chance: 100
+      chance: 33.3
       count:
         1: 1
+        2: 1
+      id: 20725
+      name: "Nexus Crystal"
+    2:
+      chance: 66.6
+      count:
+        1: 2
         2: 2
       id: 20725
       name: "Nexus Crystal"
@@ -78,7 +85,7 @@ weaponDamage: "153 - 256 Damage"
 weaponDps: "53.8"
 weaponSpeed: "Speed 3.80"
 == sample render
-panel 330 x 421
+panel 330 x 436
 texture at -16,-16 0x0 rgb=0.72,0.4,0.94,0.55 glow
 texture TOPLEFT Center TOPLEFT 0,0 0x0 rgb=1,1,1,1 color
 texture at 4,4 0x91 rgb=1,1,1,1 WHITE8X8
@@ -121,8 +128,10 @@ texture TOPRIGHT panel TOPRIGHT -19,-316 137x1 rgb=0.4056,0.3068,0.1664,0.8 WHIT
 texture TOP panel TOP 0,-311 10x10 rgb=0.9,0.76,0.48,0.9 stat-marker
 text at 19,329 w=151.5 size=11 rgb=0.86,0.74,0.45 "Disenchant"
 text at 182.5,329 w=128.5 size=11 rgb=0.55,0.53,0.5 "Requires Enchanting 225"
-text at 19,346 w=256 size=11 rgb=0.88,0.84,0.76 "1–2 Nexus Crystal"
-text at 287,346 w=24 size=11 rgb=0.88,0.84,0.76 "100%"
-text at 237.5,370 w=73.5 size=11 rgb=0.88,0.78,0.6 "6|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 42|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 18|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
-text at 19,370 w=206.5 size=11 rgb=0.82,0.78,0.71 "Durability |cffF0C24D61 / 120|r"
-text at 19,387 w=280 size=11 rgb=0.86,0.74,0.45 "Made by Lorelei"
+text at 19,346 w=250.5 size=11 rgb=0.88,0.84,0.76 "Nexus Crystal"
+text at 281.5,346 w=29.5 size=11 rgb=0.88,0.84,0.76 "33.3%"
+text at 19,361 w=250.5 size=11 rgb=0.88,0.84,0.76 "2 Nexus Crystal"
+text at 281.5,361 w=29.5 size=11 rgb=0.88,0.84,0.76 "66.6%"
+text at 237.5,385 w=73.5 size=11 rgb=0.88,0.78,0.6 "6|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 42|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 18|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t"
+text at 19,385 w=206.5 size=11 rgb=0.82,0.78,0.71 "Durability |cffF0C24D61 / 120|r"
+text at 19,402 w=280 size=11 rgb=0.86,0.74,0.45 "Made by Lorelei"

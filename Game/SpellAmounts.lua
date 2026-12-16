@@ -197,6 +197,12 @@ local function rateRows(part, direct, periodic, healing, game)
         rows[#rows + 1] = { left = healing and L["Healing per Second"] or DAMAGE_PER_SECOND, right = decimal(perSecond, 1) }
     end
     local total = directTotal + periodicTotal
+    -- What the cast's time earns, its ticks counted in full: a DoT next to a
+    -- nuke. A channel's execute time is its duration, the rate above.
+    if periodic and seconds and seconds > 0 and not isChanneled(part.cast) then
+        rows[#rows + 1] = { left = healing and L["Healing per Cast Time"] or L["Damage per Cast Time"],
+            right = decimal(total / seconds, 1) }
+    end
     -- A cost in mana; a share of base mana as the game works it out, where it can
     -- (Game/Game.lua's spellManaCost, which only retail's answers); not another power.
     local cost = part.cost and part.cost[2] == MANA and util.parseNumber(part.cost[1], LARGE_NUMBER_SEPERATOR)

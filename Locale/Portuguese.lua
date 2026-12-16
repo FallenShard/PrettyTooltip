@@ -136,6 +136,9 @@ L["Macro: %s"] = "Macro: %s"
 L["Autocast"] = "Auto"
 L["Autocast off"] = "Auto desligado"
 L["Active"] = "Ativo"
+L["Mount"] = "Montaria"
+L["Toy"] = "Brinquedo"
+L["Pet"] = "Mascote"
 
 -- World objects.
 L["Herb"] = "Planta"
@@ -162,7 +165,10 @@ L["DND"] = "Ocupado"
 L["Healing per Second"] = "Cura por segundo"
 L["Healing per Mana"] = "Cura por ponto de mana"
 L["Damage per Mana"] = "Dano por ponto de mana"
+L["Damage per Cast Time"] = "Dano por tempo de lançamento"
+L["Healing per Cast Time"] = "Cura por tempo de lançamento"
 L["Spell Power Coefficient"] = "Coeficiente de poder mágico"
+L["Spirit Coefficient"] = "Coeficiente de espírito"
 L["Spell Power Coefficient over time"] = "Coeficiente de poder mágico ao longo do tempo"
 L["Healing Power Coefficient"] = "Coeficiente de poder de cura"
 L["Healing Power Coefficient over time"] = "Coeficiente de poder de cura ao longo do tempo"
@@ -184,6 +190,10 @@ L["Hit Rating"] = "Índice de acerto"
 L["Critical Strike Rating"] = "Índice de acerto crítico"
 L["Haste Rating"] = "Índice de aceleração"
 L["Expertise Rating"] = "Índice de aptidão"
+L["Enemy Dodge/Parry Reduction"] = "Redução de esquiva/aparo do inimigo"
+L["Feral Attack Power"] = "Poder de ataque feral"
+L["Ranged Attack Speed"] = "Velocidade de ataque à distância"
+L["Ranged Hit Chance"] = "Chance de acerto à distância"
 L["Defense Skill"] = "Perícia em defesa"
 L["Defense Rating"] = "Índice de defesa"
 L["Dodge Chance"] = "Chance de esquiva"
@@ -234,6 +244,8 @@ L["Nature"] = "Natureza"
 L["Shadow"] = "Sombra"
 L["Holyfire"] = "Fogo Sagrado"
 L["Frostfire"] = "Fogofrio"
+L["Physical"] = "Físico"
+L["Bleed"] = "Sangramento"
 L["Warrior"] = "Guerreiro"
 L["Paladin"] = "Paladino"
 L["Hunter"] = "Caçador"
@@ -297,6 +309,13 @@ L["On: No tooltips show while you are in combat: units, objects, items, spells, 
     "Ligado: Nenhuma dica aparece enquanto você está em combate: unidades, objetos, itens, feitiços e bônus. Elas voltam quando o combate termina.\n\nDesligado: As dicas aparecem normalmente."
 L["Mouse Anchor X"] = "Âncora do mouse X"
 L["Mouse Anchor Y"] = "Âncora do mouse Y"
+L["Mouse Anchor Direction"] = "Direção da âncora do mouse"
+L["Top Left"] = "Superior esquerdo"
+L["Top Right"] = "Superior direito"
+L["Bottom Left"] = "Inferior esquerdo"
+L["Bottom Right"] = "Inferior direito"
+L["The side of the cursor that tooltips following it grow toward. A tooltip that would run off the screen flips to the other side, left or right, or up or down, where it fits."] =
+    "O lado do cursor para o qual crescem as dicas que o seguem. Uma dica que sairia da tela passa para o outro lado, esquerda ou direita, ou cima ou baixo, onde couber."
 L["Moves tooltips that follow the cursor, in screen pixels: right for positive values, left for negative."] =
     "Move as dicas que seguem o cursor, em pixels da tela: para a direita com valores positivos, para a esquerda com negativos."
 L["Moves tooltips that follow the cursor, in screen pixels: up for positive values, down for negative."] =
@@ -339,25 +358,59 @@ L["Unit Details"] = "Detalhes de unidades"
 L["Object Details"] = "Detalhes de objetos"
 L["Quest Details"] = "Detalhes de missões"
 L["Quest Parchment"] = "Pergaminho de missão"
-L["DialogueUI's brown parchment for quest tooltips, Quest Items, and items that begin a quest, with darker ink for readability. Requires DialogueUI to be installed."] =
-    "O pergaminho marrom do DialogueUI para dicas de missão, itens de missão e itens que iniciam uma missão, com tinta mais escura para facilitar a leitura. Requer o DialogueUI."
+L["DialogueUI's parchment for quest tooltips, Quest Items, and items that begin a quest. Requires DialogueUI to be installed."] =
+    "O pergaminho do DialogueUI para dicas de missão, itens de missão e itens que iniciam uma missão. Requer o DialogueUI."
+L["Dark Parchment"] = "Pergaminho escuro"
+L["On: DialogueUI's dark paper, with light text.\n\nOff: Its brown paper, with darker ink for readability.\n\nUntil you choose, it follows DialogueUI's Theme setting."] =
+    "Ligado: O papel escuro do DialogueUI, com texto claro.\n\nDesligado: O papel marrom, com tinta mais escura para facilitar a leitura.\n\nAté você escolher, segue a configuração Tema do DialogueUI."
 L["Level Badge"] = "Placa de nível"
 L["The item level on a plate under the icon, for equipment."] =
     "O nível do item em uma placa abaixo do ícone, para equipamentos."
 L["Rarity"] = "Raridade"
+L["Appearance Collection"] = "Coleção de aparências"
+L["On: Equipment says in its footer whether you have collected its appearance, from this item or another.\n\nOff: Only the game's own line for an appearance you have not collected."] =
+    "Ligado: O equipamento indica no rodapé se você coletou a aparência dele, deste item ou de outro.\n\nDesligado: Só a linha do próprio jogo para uma aparência que você não coletou."
+L["You've collected this appearance"] = "Você coletou esta aparência"
+L["You've collected this appearance, but not from this item"] = "Você coletou esta aparência, mas não deste item"
 L["The item's rarity, as Epic, after its type and slot under its name."] =
     "A raridade do item, como Épico, depois do tipo e do espaço sob o nome."
 L["On: The level on a plate under the portrait.\n\nOff: The level stays in the info line."] =
     "Ativado: O nível em uma placa abaixo do retrato.\n\nDesativado: O nível fica na linha de informações."
+L["Elite Background Art"] = "Arte de fundo de elite"
+L["On: Elite, rare, and boss NPCs show the dragon from the game's target frame in their panel's top right corner.\n\nOff: No dragon; their badges still name them elite, rare, or boss."] =
+    "Ativado: PNJs de elite, raros e chefes mostram o dragão do quadro de alvo do jogo no canto superior direito do painel.\n\nDesativado: Sem dragão; os distintivos ainda os indicam como elite, raro ou chefe."
+L["Faction Background Art"] = "Arte de fundo de facção"
+L["On: Players show their faction's crest, Alliance or Horde, in their panel's top right corner.\n\nOff: No crest."] =
+    "Ativado: Jogadores mostram o brasão da sua facção, Aliança ou Horda, no canto superior direito do painel.\n\nDesativado: Sem brasão."
 L["Stat Markers"] = "Marcadores de atributos"
 L["The small diamond before each stat; enchants use a green one."] =
     "O pequeno losango antes de cada atributo; encantamentos usam um verde."
+L["Use Expertise Label"] = "Usar o rótulo Aptidão"
+L["On: Equip effects that reduce your chance to be dodged or parried read as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry Reduction."] =
+    "Ligado: efeitos de equipar que reduzem a chance de seus ataques serem esquivados ou aparados aparecem como aptidão, como +1.0% Aptidão, o nome da ficha do personagem.\n\nDesligado: como +1.0% Redução de esquiva/aparo do inimigo."
+L["+%s mana per 5 sec while not casting"] = "+%s de mana a cada 5 s fora da conjuração"
+L["+%s mana per 5 sec while casting"] = "+%s de mana a cada 5 s durante a conjuração"
+L["Mana from Spirit"] = "Mana do Espírito"
+L["For a paladin, items with Spirit show the mana theirs restores while not casting and, with Reverence, which keeps 15% of it going per rank, while casting."] =
+    "Para paladinos, itens com Espírito mostram quanta mana o deles restaura fora da conjuração e, com o talento que mantém 15% disso por grau, durante a conjuração."
 L["Stat Colors"] = "Cores dos atributos"
+L["Primary Stat Colors"] = "Cores dos atributos primários"
 L["On: Each kind of stat in its color, and the school colors.\n\nOff: Every stat is off-white."] =
     "Ativado: Cada tipo de atributo na sua cor, e as cores das escolas.\n\nDesativado: Todo atributo fica branco-amarelado."
 L["Armor Colors"] = "Cores de armadura"
 L["On: Cloth, leather, mail, and plate under the item's name, each in its color. A type you cannot wear stays red.\n\nOff: They take the quality color."] =
     "Ativado: Tecido, couro, malha e placas sob o nome do item, cada um na sua cor. Um tipo que você não pode usar continua vermelho.\n\nDesativado: Assumem a cor da qualidade."
+L["Armor Texture"] = "Textura de armadura"
+L["On: Cloth, leather, mail, and plate items show their material over the panel's background, in soft patches; necks, rings, trinkets, relics, and off-hand items show velvet with gold thread.\n\nOff: A plain background."] =
+    "Ativado: Itens de tecido, couro, malha e placa mostram seu material sobre o fundo do painel, em manchas suaves; colares, anéis, berloques, relíquias e itens da mão secundária mostram veludo com fio de ouro.\n\nDesativado: Um fundo liso."
+L["Armor Texture Opacity"] = "Opacidade da textura de armadura"
+L["How strongly the material shows over the background."] =
+    "Com que intensidade o material aparece sobre o fundo."
+L["School Texture"] = "Textura da escola"
+L["On: Fire, frost, nature, shadow, arcane, and holy spells show their element over the panel's background, in soft patches and their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light.\n\nOff: A plain background."] =
+    "Ativado: Feitiços de Fogo, Gelo, Natureza, Sombra, Arcano e Sagrado mostram seu elemento sobre o fundo do painel, em manchas suaves e na cor da sua escola: fumaça incandescente, gelo glacial sob luz fria, luz do sol salpicada, fumaça rodopiante, um selo estrelado ou feixes de luz.\n\nDesativado: Um fundo liso."
+L["School Texture Opacity"] = "Opacidade da textura da escola"
+L["How strongly the element shows over the background."] = "Com que intensidade o elemento aparece sobre o fundo."
 L["Abbreviated Equip Effects"] = "Efeitos de Equipado abreviados"
 L["Where the game's own item tooltip shows, in the Blizzard layout or with items not restyled, its Equip effects are shortened, as +1% Critical Strike Chance, and the game's colors kept, but for spell power and chance on hit effects in their stat colors. Hold the default tooltip modifier for the full wording."] =
     "Onde a dica de item do jogo aparece, no layout Blizzard ou com itens não redesenhados, os efeitos de Equipado são encurtados, como +1% Chance de acerto crítico, e as cores do jogo mantidas, exceto o poder mágico e os efeitos de chance ao acertar, nas cores de atributo. Segure a tecla para a dica do jogo para ver o texto completo."
@@ -550,6 +603,9 @@ L["Restyle"] = "Redesenhar"
 L["Follow Cursor"] = "Seguir o cursor"
 L["On: Tooltips keep following the cursor in combat.\n\nOff: In combat, tooltips take their default position, and follow the cursor again afterward."] =
     "Ativado: As dicas seguem o cursor também em combate.\n\nDesativado: Em combate, as dicas usam a posição padrão e voltam a seguir o cursor depois."
+L["Default Position on Unit Frames"] = "Posição padrão nos quadros de unidade"
+L["On: Tooltips from unit frames, such as raid, party, player, and target frames, take their default position, so they do not cover the frames around them. Units in the world still follow the cursor.\n\nOff: Tooltips from unit frames follow the cursor too."] =
+    "Ativado: As dicas de quadros de unidade, como os de raide, grupo, jogador e alvo, usam a posição padrão, para não cobrir os quadros ao redor. Unidades no mundo continuam seguindo o cursor.\n\nDesativado: As dicas de quadros de unidade também seguem o cursor."
 L["On: Draws the PrettyTooltip panel.\n\nOff: This kind keeps the game's own tooltip, with the details modifier's rows added to it."] =
     "Ativado: Desenha o painel do PrettyTooltip.\n\nDesativado: Este tipo mantém a dica do jogo, com as linhas da tecla para os detalhes adicionadas."
 L["Not restyled yet; this kind keeps the game's own tooltip."] =

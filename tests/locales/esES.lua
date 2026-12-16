@@ -429,6 +429,7 @@ return {
     ["SPELL_ON_NEXT_SWING"] = "Siguiente cuerpo a cuerpo",
     ["SPELL_PASSIVE"] = "Pasivo",
     ["SPELL_RANGE"] = "Alcance de %s m",
+    ["SPELL_RANGE_DUAL"] = "%1$s: alcance de %2$s m",
     ["SPELL_REAGENTS"] = "Componentes: |n",
     ["SPELL_RECAST_TIME_CHARGES_DAYS"] = "%.2g días de recarga",
     ["SPELL_RECAST_TIME_CHARGES_HOURS"] = "%.2g horas de recarga",

@@ -139,13 +139,9 @@ return function(test)
         owner:Hide()
         owner:GetScript("OnHide")(owner)
     end
+    -- The engine's own anchor update: no Lua SetPoint, as in the client.
     owner.SetAnchorType = function(self)
-        if self._anchorTypePoint then
-            self._points = { self._anchorTypePoint }
-            return
-        end
-        self:ClearAllPoints()
-        self:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 100, 600)
+        self._points = { self._anchorTypePoint or { "TOPLEFT", UIParent, "BOTTOMLEFT", 100, 600 } }
     end
     owner._prettyWidth, primary._prettyWidth, secondary._prettyWidth = 240, 310, 190
     ns.TooltipTypes[0] = {
@@ -260,14 +256,42 @@ return function(test)
     ns.Profiler.on = true
     for _ = 1, 80 do ns.Placement.refresh(owner) end
     ns.Profiler.on = false
-    test.check("profiling measures completed placement work even when geometry is unchanged",
-        { ns.Profiler.calls["placement refresh"], ns.Profiler.calls["placement plan"],
+    test.check("unchanged geometry reuses its plan and still checks every anchor",
+        { ns.Profiler.calls["placement refresh"], ns.Profiler.calls["placement plan"] or 0,
             ns.Profiler.calls["placement anchors kept"], ns.Profiler.calls["placement anchor writes"] or 0 },
-        { 80, 80, 240, 0 })
+        { 80, 0, 240, 0 })
     test.check("subpixel GetPoint readback noise never rewrites stable main or comparison anchors", anchorWrites, { 0, 0, 0 })
     for index, panel in ipairs({ main, first, second }) do
         panel.GetPoint, panel.SetPoint = unpack(originalMethods[index])
     end
+    local firstWidth, firstHeight = first:GetWidth(), first:GetHeight()
+    local reserved = main:GetClampRectInsets()
+    ns.Profiler.reset()
+    ns.Profiler.on = true
+    first:SetSize(firstWidth + 40, firstHeight)
+    ns.Placement.refresh(owner)
+    local widened = main:GetClampRectInsets()
+    first:SetSize(firstWidth, firstHeight)
+    ns.Placement.refresh(owner)
+    ns.Profiler.on = false
+    test.check("a comparison's new size plans its group again, and its old size once more",
+        { ns.Profiler.calls["placement plan"] or 0, widened - reserved, main:GetClampRectInsets() - reserved },
+        { 2, -40, 0 })
+    -- A bag's refresh owns its tooltip again, which forgets the side, and anchors it where it was.
+    local function reowned()
+        ns.Placement.ownerChanged(owner)
+        owner:ClearAllPoints()
+        owner:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 650, 600)
+        ns.Placement.shown(owner)
+        ns.Placement.refresh(owner)
+    end
+    reowned()
+    ns.Profiler.reset()
+    ns.Profiler.on = true
+    for _ = 1, 4 do reowned() end
+    ns.Profiler.on = false
+    test.check("a refresh's SetOwner, which forgets the side, keeps the same plan",
+        { ns.Profiler.calls["placement plan"] or 0, bounds(main) }, { 0, { 650, 600, 240, 70 } })
     local beforeOffsetOverwrite = bounds(main)
     main._points[1][4] = main._points[1][4] + 2
     ns.Placement.refresh(owner)
@@ -284,6 +308,17 @@ return function(test)
     test.check("repeated sticky clears retain completed positions", positioned, true)
     test.check("identical refills reuse completed models", renders, completedRenders)
     test.check("native sliding never replaces the original Pretty source anchor", bounds(main), { 650, 600, 240, 70 })
+
+    -- Cached manager callbacks leave the comparisons filling while another
+    -- addon re-anchors the tooltip, as EllesmereUI's character slots do.
+    refresh(true)
+    owner:ClearAllPoints()
+    owner:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 600, 500)
+    flush()
+    test.check("an addon's anchor while comparisons fill is the one followed", bounds(main), { 600, 500, 240, 70 })
+    owner:ClearAllPoints()
+    owner:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", 650, 600)
+    flush()
 
     probePartialPoll = true
     refresh()

@@ -103,6 +103,22 @@ function game.isEquipped(link)
 end
 
 -- Auctionator's last seen price, in copper.
+-- Whether the player has an item's appearance: "collected", "otherSource" (the
+-- appearance, from another item), "missing", or nil for an item without one.
+function game.appearanceStatus(item)
+    local collection = C_TransmogCollection
+    if not (item and collection and collection.GetItemInfo and collection.GetAppearanceInfoBySource) then return end
+    local _, source = call(collection.GetItemInfo, item)
+    source = number(source)
+    if not source then return end
+    local info = readable(call(collection.GetAppearanceInfoBySource, source))
+    if type(info) ~= "table" then return end
+    local sourceCollected = readable(info.sourceIsCollected)
+    if sourceCollected == true then return "collected" end
+    if readable(info.appearanceIsCollected) == true then return "otherSource" end
+    if sourceCollected == false then return "missing" end
+end
+
 function game.auctionPrice(itemID)
     if isSecret(itemID) then return end
     local api = Auctionator and Auctionator.API and Auctionator.API.v1
@@ -285,6 +301,17 @@ function game.petAction(name)
     end
 end
 
+-- The pet journal -------------------------------------------------------------
+
+-- Not in the generated docs: the icon is the ninth return, as the journal reads it.
+function game.companionPetIcon(petID)
+    local journal = C_PetJournal
+    if isSecret(petID) or type(petID) ~= "string" or not (journal and journal.GetPetInfoByPetID) then return end
+    local results = { pcall(journal.GetPetInfoByPetID, petID) }
+    local icon = results[1] and results[10]
+    if not isSecret(icon) and icon then return icon end
+end
+
 -- The player ------------------------------------------------------------------
 
 function game.playerLevel()
@@ -309,6 +336,12 @@ function game.spellHealing()
     return number((call(GetSpellBonusHealing)))
 end
 
+-- The player's Spirit with buffs, as the character sheet shows it.
+function game.spirit()
+    if not UnitStat then return end
+    return number((select(2, call(UnitStat, "player", 5))))
+end
+
 function game.knowsSpell(spellID)
     if not IsPlayerSpell then return false end
     return call(IsPlayerSpell, spellID) == true
@@ -319,6 +352,19 @@ function game.hasAura(spellID)
     local getter = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
     if not getter then return false end
     return call(getter, spellID) ~= nil
+end
+
+-- Whether the player has the aura, and its effect's value by index from 1:
+-- nil when the game hides it.
+function game.auraPoints(spellID, index)
+    local getter = C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID
+    if not getter then return false end
+    local aura = call(getter, spellID)
+    if aura == nil then return false end
+    if isSecret(aura) or type(aura) ~= "table" or isSecret(aura.points) or type(aura.points) ~= "table" then
+        return true
+    end
+    return true, number(aura.points[index])
 end
 
 -- The player's rank in a talent, by its trait node; 0 when not taken.
@@ -493,6 +539,15 @@ function game.addonInstalled(addon)
     if not (C_AddOns and C_AddOns.GetAddOnInfo) then return false end
     local ok, name, _, _, _, reason = pcall(C_AddOns.GetAddOnInfo, addon)
     return ok and not isSecret(name) and not isSecret(reason) and name ~= nil and reason ~= "MISSING"
+end
+
+-- Whether DialogueUI's Theme is Dark (2). Its theme code is private to it,
+-- but its saved settings are a global.
+function game.dialogueDarkTheme()
+    local db = DialogueUI_DB
+    if isSecret(db) or type(db) ~= "table" then return false end
+    local theme = db.Theme
+    return not isSecret(theme) and theme == 2
 end
 
 -- One of Questie's phrases as its tooltips print it, in the language Questie

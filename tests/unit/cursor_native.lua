@@ -36,4 +36,16 @@ return function(test)
     panel = nil
     follower:GetScript("OnUpdate")(follower)
     test.check("and by its bottom once the panel goes", point(), { "BOTTOMLEFT", true, "BOTTOMLEFT", 16, 16 })
+
+    -- Growing down, it is placed by its top; a hidden size keeps the chosen side.
+    ns.setOption("cursorAnchor", "BOTTOMLEFT")
+    GameTooltip.GetWidth = function() return world.secret end
+    follower:GetScript("OnUpdate")(follower)
+    test.check("a bottom-left tooltip of hidden size is placed by its top right", point(),
+        { "TOPRIGHT", true, "BOTTOMLEFT", -16, -16 })
+    GameTooltip.GetWidth = function() return 300 end
+    follower:GetScript("OnUpdate")(follower)
+    test.check("one too wide for the left of the cursor grows right", point(),
+        { "TOPLEFT", true, "BOTTOMLEFT", 16, -16 })
+    ns.setOption("cursorAnchor", nil)
 end

@@ -56,7 +56,11 @@ locale.schoolWords = { Arcane = "Arcane", Fire = "Fire", Frost = "Frost", Holy =
 
 -- What joins the parts of a list, as an enchant's name lists its stats:
 -- "Stamina +2 and Armor +16". The longer first.
-locale.listSeparators = { ", and ", " and ", ", " }
+locale.listSeparators = { ", and ", " and ", ", ", " / ", "/" }
+-- Renamed in order, so the joint wordings go before their halves.
+locale.enchantStats = { { "Healing and Spell Damage", "SPELL_POWER" }, { "Spell Damage and Healing", "SPELL_POWER" },
+    { "Damage and Healing Spells", "SPELL_POWER" }, { "Healing Spells", "HEALING_POWER" },
+    { "Damage Spells", "SPELL_DAMAGE" } }
 
 -- Older items' equip wordings. A wording with no stat takes it from its word.
 locale.statWordings = {
@@ -76,6 +80,9 @@ locale.statWordings = {
     { "Equip: Increases your %s by %d.", nil, "attribute" },
     { "Equip: Increases %s by %d.", nil, "attribute" },
     { "Equip: Increases your chance to hit by %s%%.", "HIT_CHANCE" },
+    { "Equip: Improves your chance to hit with ranged weapons by %s%%.", "RANGED_HIT_CHANCE" },
+    { "Equip: Increases ranged attack speed by %s%%.", "RANGED_ATTACK_SPEED" },
+    { "Equip: +%d Attack Power in Cat, Bear, and Dire Bear forms only.", "FERAL_ATTACK_POWER" },
     { "Equip: Improves your chance to hit with spells by %s%%.", "SPELL_HIT_CHANCE" },
     { "Equip: Increases your chance to hit with spells by %s%%.", "SPELL_HIT_CHANCE" },
     { "Equip: Improves your chance to get a critical strike with spells by %s%%.", "SPELL_CRIT_CHANCE" },

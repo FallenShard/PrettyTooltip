@@ -1,3 +1,101 @@
+# PrettyTooltip 1.5.6
+
+## Tooltips
+
+- Item tooltips on EllesmereUI's character sheet should no longer jump up when Shift shows the comparisons.
+
+## Items
+
+- "Equip: Reduces chance to be Dodged or Parried by 1.0%." now shows as a stat, **+1.0% Enemy Dodge/Parry Reduction**, in the attack colors.New option **Tooltips > Items > Item Details > Use Expertise Label** shows that stat as **+1.0% Expertise** instead. Off by default.
+- Feral attack power ("+N Attack Power in Cat, Bear, and Dire Bear forms only."), ranged attack speed on quivers and ammo pouches, and ranged hit chance now show as stats: **Feral Attack Power**, **Ranged Attack Speed**, and **Ranged Hit Chance**. This works on English clients.
+- New option **Tooltips > Items > Item Details > Mana from Spirit** shows how much mana per 5 seconds an item's Spirit restores while not casting, and, with Reverence, while casting. Off by default. Currently only supports Paladin's Reverence talent for in-combat option.
+
+## Spells
+
+- New option **Tooltips > Spells > Spell Details > School Texture** shows fire, frost, nature, shadow, arcane, and holy spells over a soft procedural texture in their school's color: glowing smoke, glacier ice in cold light, dappled sunlight, coiling smoke, a starry sigil, or shafts of light. It follows the school colors you set. **School Texture Opacity** sets its strength. On by default.
+
+# PrettyTooltip 1.5.5
+
+## Tooltips
+
+- Tooltips that the game or another addon, such as Forever Mouse Tooltip or MouseTip, anchors to the cursor no longer lag. **Follow Cursor** now stands aside while the game moves the tooltip, and the panel moves with it. ([#70](https://github.com/FallenShard/PrettyTooltip/issues/70))
+- Moving the mouse from one item to another is faster.
+- On the Russian client, the "·" between words, as in "Кольчуга · Голова", no longer shows as an empty box in Friz Quadrata, whose Cyrillic font has no such dot. A "∙" is drawn in its place. ([#78](https://github.com/FallenShard/PrettyTooltip/issues/78))
+
+## Items
+
+- **Armor Texture** now also covers necks, rings, trinkets, relics, and off-hand items, with velvet and gold thread.
+- Disenchant results are corrected. Green weapons of item level 21–30 give Greater Magic Essence, and green weapons from item level 51 give a shard 5% of the time. Epic weapons from item level 61 give one Nexus Crystal 33.3% of the time and two 66.6% of the time. Blue items below item level 11 and green weapons below 6 no longer list results. The expected value now adds up the results that have an auction price, even when another one has none. ([#79](https://github.com/FallenShard/PrettyTooltip/issues/79))
+
+## Spells
+
+- Spells that deal or heal damage over time now show **Damage per Cast Time** or **Healing per Cast Time** under **Rates**. This is everything one cast deals with every tick counted, divided by its cast time (for an instant spell, the global cooldown), so a damage-over-time spell compares with a direct-damage one. Channeled spells don't show it. ([#71](https://github.com/FallenShard/PrettyTooltip/issues/71))
+- Life Tap and Dark Sacrifice show a **Spirit Coefficient** row, splitting the health they convert into its base and the part from your Spirit. Improved Life Tap is counted. ([#13](https://github.com/FallenShard/PrettyTooltip/issues/13))
+
+## Units
+
+- New option **Tooltips > Units > Unit Details > Faction Background Art** can be turned off to drop the Alliance or Horde crest from player panels. ([#68](https://github.com/FallenShard/PrettyTooltip/issues/68))
+
+# PrettyTooltip 1.5.4
+
+## Tooltips
+
+- **Restyle** is now the first option on the Tooltips page and on each tooltip type's page, above **Appearance**, instead of under **Behavior**.
+- New option **Tooltips > Behavior > Mouse Anchor Direction** picks the side of the cursor that tooltips following it grow toward: top left, top right, bottom left, or bottom right. A tooltip that would clip against the screen is reflowed in the opposite direction. Top right by default, as before. ([#67](https://github.com/FallenShard/PrettyTooltip/issues/67))
+
+## Items
+
+- New option **Tooltips > Items > Item Details > Armor Texture** shows cloth, leather, mail, or plate over the panel's background, in soft patches, for items of that armor type. On by default.
+
+## Units
+
+- New option **Tooltips > Units > Unit Details > Elite Background Art** can be turned off to drop the dragon from elite, rare, and boss NPC panels. ([#68](https://github.com/FallenShard/PrettyTooltip/issues/68))
+
+## Quests
+
+- New option **Tooltips > Quests > Quest Details > Dark Parchment** shows quest tooltips, Quest Items, and items that begin a quest on DialogueUI's dark paper with light text. It is also under **Tooltips > Items > Item Details**, and shows while **Quest Parchment** is on.
+
+# PrettyTooltip 1.5.3
+
+## Tooltips
+
+- **Hide in Combat** now moves the game's tooltip off the screen in combat instead of hiding it, so it no longer runs the game's own tooltip code under PrettyTooltip's taint. A tooltip still open when combat ends comes back.
+
+## Mounts, toys, and pets
+
+- Mounts, toys, and companion pets now get panels. Mounts and pets show as the spell that summons them, labeled **Mount** or **Pet**; a pet in the Pet Journal shows its own icon. Toys show as their item, with **Toy** under the name. Turn this off under **Tooltips > Other Tooltips > Mounts, Toys, and Pets > Restyle**.
+
+## Items
+
+- New option **Tooltips > Items > Item Details > Appearance Collection** says in an item's footer whether you have collected its appearance, from this item or another. Off by default: only the game's own line for an appearance you have not collected shows.
+- Set bonuses now use the same stat wording as the item's own stats, as **+18 Spell Power**; a bonus with two stats gets a row for each.
+- Enchants that list healing and damage spells separately, such as "Healing Spells +11, Damage Spells +4", now show a row for each stat, worded as the item's own stats.
+- Recipe tooltips for set items no longer list the set's bonuses among the reagents.
+- Recipes at a trainer now show whether the item they create binds when picked up or when equipped, as recipes at a vendor already did.
+
+## Spells
+
+- Spells with a range for each kind of target, such as Holy Shock's "Enemy: 20 yd range" and "Friendly: 40 yd range", show both in one range cell, as **20 / 40 yd** under **Enemy / Friendly**.
+
+## Units
+
+- New option **Tooltips > Units > Behavior > Default Position on Unit Frames** keeps tooltips from raid, party, player, and target frames at their default position, so they do not cover the frames around them, while units in the world still follow the cursor. It shows while **Follow Cursor** is on for units; off by default.
+
+## World objects
+
+- A locked chest no longer says **Locked** twice; the word under its name takes the game's lockpicking color.
+
+# PrettyTooltip 1.5.2
+
+## Items
+
+- New option **Tooltips > Items > Item Details > Primary Stat Colors** gives Strength, Agility, Stamina, Intellect, and Spirit each a color of their own. Until you choose one, a stat keeps the Primary color.
+- Enchants that add healing and spell damage, such as "Healing and Spell Damage +8", now show as **Spell Power**, the same as the item's own stats. Enchants that separate their bonuses with slashes, such as "Healing and Spell Damage +13/Intellect +15", now show one row per stat.
+
+## Spells
+
+- **Tooltips > Appearance > School Colors** now has Physical and Bleed swatches. Physical class attacks, such as Ambush and Sinister Strike, and bleeds, such as Garrote, Rip, and Rupture, stay untinted until you choose a color for them. Once you do, they take that color and a school badge. A school named in the spell's description still takes priority.
+
 # PrettyTooltip 1.5.1
 
 ## Tooltips

@@ -9,9 +9,14 @@ return function(test)
     test.check("the table wins over the wording", detect({ "Causes 102 to 128 Fire damage." }, "Holy Fire"), "Holy")
     test.check("a name the table lacks falls back to the wording",
         detect({ "Increases the critical strike damage bonus of your Frost spells by 40%." }, "Ice Shards"), "Frost")
-    test.check("a physical ability stays without a school",
-        detect({ "An instant strike that causes 3 damage in addition to your normal weapon damage." }, "Sinister Strike"),
-        nil)
+    local strike = { "An instant strike that causes 3 damage in addition to your normal weapon damage." }
+    test.check("a physical attack is Physical", detect(strike, "Sinister Strike"), "Physical")
+    test.check("and stays untinted until it has a color", ns.Palette.school("Physical"), nil)
+    test.check("a bleed is Bleed", detect({ "Garrote the enemy, causing 144 damage over 18 sec." }, "Garrote", 703),
+        "Bleed")
+    test.check("a school its wording names wins over Physical",
+        detect({ "Causes 40 Nature damage." }, "Sinister Strike"), "Nature")
+    test.check("a physical spell that deals no damage stays without one", ns.spellSchool("Battle Stance"), nil)
     test.check("every rank shares its name's entry", ns.spellSchool("Frostbolt"), "Frost")
     test.check("a spell of two schools has its own", ns.spellSchool("Frostfire Bolt"), "Frostfire")
     test.check("and its own color", ns.util.hex(ns.Palette.schools.Frostfire), "2EC7B8")

@@ -21,6 +21,8 @@ return function(test)
         end
         local function click(button) button:GetScript("OnClick")(button) end
         local shared = field("Restyle")
+        local function firstRow(control) return select(5, control:GetParent():GetPoint(1)) == 0 end
+        check("Restyle is the shared page's first row", firstRow(shared), true)
         local widget = shared.nativeControl
         check("uses the actual settings combo template", widget._template, "SettingsDropdownWithButtonsTemplate")
         check("the native value is selected", widget.Dropdown.Text:GetText(), "On")
@@ -31,6 +33,7 @@ return function(test)
 
         pages.open("item")
         local own = field("Restyle")
+        check("Restyle is a type page's first row", firstRow(own), true)
         widget = own.nativeControl
         check("a type initially follows its shared value", { own.current(), ns.option("itemPanels") }, { nil, false })
         click(widget.IncrementButton)

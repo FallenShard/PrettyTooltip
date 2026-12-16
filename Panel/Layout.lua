@@ -92,6 +92,7 @@ local BAND_MARGIN = 16
 -- Another author's art: used from DialogueUI's folder, never copied here.
 local DIALOGUE_BACKDROP = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Dark\\TooltipBackground-Temp.png"
 local QUEST_PARCHMENT = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Brown\\GenericFrame-Tiled-Large.png"
+local DARK_PARCHMENT = "Interface\\AddOns\\DialogueUI\\Art\\Theme_Dark\\GenericFrame-Tiled-Large.png"
 local panels = setmetatable({}, { __mode = "k" })
 
 local probe, tally = ns.Profiler.probe, ns.Profiler.tally
@@ -120,6 +121,10 @@ local ENCHANT_VALUE, ENCHANT_LABEL = "4CE64C", "A6EBA6"
 -- each printed as the game prints a stat.
 local function enchantRows(text)
     local list = text
+    for _, renamed in ipairs(ns.Locale.enchantStats) do
+        local name = ns.Stats.name(renamed[2])
+        if name then list = list:gsub((renamed[1]:gsub("%p", "%%%0")), (name:gsub("%%", "%%%%"))) end
+    end
     for _, separator in ipairs(ns.Locale.listSeparators) do
         local following = type(separator) == "table" and separator[2] or ""
         separator = type(separator) == "table" and separator[1] or separator
@@ -179,6 +184,22 @@ local function backdropStyle(tooltipType)
     end
     if chosen == "flat" or chosen == "native" then return chosen end
     return ellesmereInstalled() and "flat" or "native"
+end
+
+-- A tooltip type's styles from build(), kept while settings, the default
+-- fonts (other addons can change the game's) and registered fonts stay the
+-- same. Nothing changes a style once built.
+local styleCaches = {}
+local function stylesFor(tooltipType, build)
+    local version, body, title, media = ns.settingsVersion or 0, bodyFont(tooltipType), titleFont(tooltipType),
+        ns.mediaVersion()
+    local cache = styleCaches[tooltipType]
+    if cache and cache.version == version and cache.body == body and cache.title == title and cache.media == media then
+        return cache.styles
+    end
+    local styles = build()
+    styleCaches[tooltipType] = { styles = styles, version = version, body = body, title = title, media = media }
+    return styles
 end
 
 local function styleOf(key, tooltipType)
@@ -391,17 +412,21 @@ end
 
 -- Chosen per render so the option applies without a reload.
 local function applyBackdrop(panel, chrome)
-    local parchment = chrome.quest and ns.option("questParchment") and hasDialogueBackdrop()
+    local paper = chrome.quest and ns.option("questParchment") and hasDialogueBackdrop()
         and panel.background.SetTextureSliceMargins ~= nil
-    local style = parchment and "parchment" or backdropStyle(chrome.tooltipType)
+    local dark = paper and ns.option("questParchmentDark") and true or false
+    local style = paper and "parchment" or backdropStyle(chrome.tooltipType)
     local textured = style == "dialogue" and panel.glow ~= nil
     local border = style == "native" and nativeBorder(panel) or nil
-    local mode = parchment and "parchment" or textured and "dialogue" or border and "native" or "flat"
+    local mode = paper and (dark and "darkParchment" or "parchment") or textured and "dialogue"
+        or border and "native" or "flat"
     if panel.backdropMode == mode then return end
     panel.backdropMode = mode
     panel.textured = textured
-    panel.parchment = parchment and true or false
-    panel.halo:SetShown(not parchment)
+    panel.paper = paper and true or false
+    -- Only brown paper needs dark ink; dark paper keeps the usual light text.
+    panel.parchment = paper and not dark
+    panel.halo:SetShown(not paper)
     if panel.nativeBorder then panel.nativeBorder:SetShown(mode == "native") end
     -- Inside the game's border, the backdrop takes the place of the game's own
     -- background, so none of it shows past the border's rounded corners.
@@ -411,11 +436,11 @@ local function applyBackdrop(panel, chrome)
     else
         panel.background:SetAllPoints()
     end
-    if textured or parchment then
-        panel.background:SetTexture(parchment and QUEST_PARCHMENT or DIALOGUE_BACKDROP)
+    if textured or paper then
+        panel.background:SetTexture(not paper and DIALOGUE_BACKDROP or dark and DARK_PARCHMENT or QUEST_PARCHMENT)
         panel.background:SetTextureSliceMargins(32, 32, 32, 32)
         panel.background:SetTextureSliceMode(1)
-        if parchment and panel.glow then panel.glow:Hide() end
+        if paper and panel.glow then panel.glow:Hide() end
     else
         if panel.background.SetTextureSliceMargins then
             panel.background:SetTextureSliceMargins(0, 0, 0, 0)
@@ -425,7 +450,7 @@ local function applyBackdrop(panel, chrome)
         if panel.glow then panel.glow:Hide() end
     end
     local band = panel.header
-    band:SetShown(not parchment)
+    band:SetShown(not paper)
     if textured then
         band:SetTexture(ART .. "band")
         band:SetTextureSliceMargins(BAND_MARGIN, BAND_MARGIN, BAND_MARGIN, BAND_MARGIN)
@@ -435,7 +460,7 @@ local function applyBackdrop(panel, chrome)
     end
     for _, region in ipairs(panel.shades) do region:SetShown(mode == "flat") end
     for _, region in ipairs(panel.edges) do region:SetShown(mode == "flat") end
-    panel.inset = (textured or parchment) and 6 or border and NATIVE_INSET or 1
+    panel.inset = (textured or paper) and 6 or border and NATIVE_INSET or 1
     local inset = panel.inset
     panel.header:ClearAllPoints()
     panel.header:SetPoint("TOPLEFT", panel, "TOPLEFT", inset, -inset)
@@ -475,7 +500,7 @@ local function textAt(panel, content, x, y, width, size, color, fontPath, align,
         font:SetTextColor(r, g, b)
         font.prettyTooltipR, font.prettyTooltipG, font.prettyTooltipB = r, g, b
     end
-    font:SetText(content)
+    font:SetText(util.drawnDots(font, content))
     font:Show()
     return math.max(size + 2, font:GetStringHeight() or 0)
 end
@@ -491,11 +516,30 @@ local function inkColor(color)
     return { r * scale, g * scale, b * scale }
 end
 
+local MARKER_INK = { 28, 52, 120 }
+-- A red marker (an inactive effect) stays red. Must match the red DialogueUI's
+-- Brown theme prints in place of red text.
+local RED_MARKER_INK = { 155, 32, 32 }
+
+-- Only the escape's full form, path and 13 numbers, ends in a tint; a shorter
+-- one (a coin's) ends in offsets.
+local function inkTexture(body)
+    local fields = {}
+    for field in (body .. ":"):gmatch("([^:]*):") do fields[#fields + 1] = field end
+    local r, g, b = tonumber(fields[12]), tonumber(fields[13]), tonumber(fields[14])
+    if #fields ~= 14 or not (r and g and b) then return end
+    local ink = (r > 230 and g < 100 and b < 100) and RED_MARKER_INK or MARKER_INK
+    fields[12], fields[13], fields[14] = ink[1], ink[2], ink[3]
+    return "|T" .. table.concat(fields, ":") .. "|t"
+end
+
+-- Inline colors, and the markers' tints, which stay bright on paper otherwise.
 local function inkText(content)
-    return (content:gsub("|c(%x%x)(%x%x)(%x%x)(%x%x)", function(alpha, r, g, b)
+    content = content:gsub("|c(%x%x)(%x%x)(%x%x)(%x%x)", function(alpha, r, g, b)
         local color = inkColor({ tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255 })
         return "|c" .. alpha .. util.hex(color)
-    end))
+    end)
+    return (content:gsub("|T([^|]*)|t", inkTexture))
 end
 
 -- A custom color replaces every color, inline codes included.
@@ -567,7 +611,7 @@ local function hiddenBlockAt(panel, content, x, y, width, font, color)
 end
 
 local function textWidth(font, text)
-    font:SetText(text)
+    font:SetText(util.drawnDots(font, text))
     return (font.GetUnboundedStringWidth and font:GetUnboundedStringWidth() or font:GetStringWidth()) or 0
 end
 
@@ -786,6 +830,7 @@ local function drawChrome(panel, tooltip, style)
     panel.badgeFill:SetPoint("BOTTOMRIGHT", panel.badge, "BOTTOMRIGHT", -px, px)
     -- Panels are shared across tooltip types; the one that wants a watermark shows it.
     if panel.watermark then panel.watermark:Hide() end
+    if panel.material then panel.material:Hide() end
     local color = style.color
     panel:SetFrameLevel(tooltip:GetFrameLevel() + 5)
     local tinted = style.tint and ns.option("qualityTint", style.tooltipType)
@@ -793,7 +838,7 @@ local function drawChrome(panel, tooltip, style)
     local strength = tinted and (style.strength or 1) or 0
     local body = ns.option("backdropAlpha", style.tooltipType)
     local glow = ns.option("glowAlpha", style.tooltipType)
-    if panel.parchment then
+    if panel.paper then
         panel.background:SetVertexColor(1, 1, 1, body)
     elseif panel.textured then
         panel.background:SetVertexColor(1 - .45 * strength + .45 * strength * tint[1],
@@ -935,6 +980,52 @@ local function pinPanel(panel, left, top)
     return true
 end
 
+-- Armor materials by item armor type, with their noise patches baked in: the
+-- texels of a tile, as the addon draws a texel per unit. Must match NOISE_SIZE
+-- in art/make_armor.py.
+local MATERIAL_TILE = 512
+-- Must match EDGE_MARGIN in art/make_armor.py.
+local EDGE_MARGIN = 24
+-- Each name's file in art/: an armor type's material, jewellery's velvet, or a
+-- spell school's element (art/make_schools.py).
+local MATERIALS = {
+    Cloth = "armor-cloth", Leather = "armor-leather", Mail = "armor-mail", Plate = "armor-plate",
+    Jewelry = "armor-jewelry", Fire = "school-fire", Frost = "school-frost", Nature = "school-nature",
+    Shadow = "school-shadow", Arcane = "school-arcane", Holy = "school-holy",
+}
+
+-- The material tiled over the panel under a 9-sliced edge fade; tint colors a
+-- white one, as a school's element.
+local function drawMaterial(panel, materialName, alpha, tint)
+    local width, height = util.number(panel:GetWidth()), util.number(panel:GetHeight())
+    local file = materialName and MATERIALS[materialName]
+    if not (file and width and height) then return end
+    local material = panel.material
+    if not material then
+        material = panel:CreateTexture(nil, "BORDER", nil, -8)
+        material:SetAllPoints(panel)
+        local edge = panel:CreateMaskTexture()
+        edge:SetTexture(ART .. "armor-edge", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+        if edge.SetTextureSliceMargins then
+            edge:SetTextureSliceMargins(EDGE_MARGIN, EDGE_MARGIN, EDGE_MARGIN, EDGE_MARGIN)
+            edge:SetTextureSliceMode(0)
+        end
+        edge:SetAllPoints(panel)
+        material:AddMaskTexture(edge)
+        panel.material = material
+    end
+    material:SetTexture(ART .. file, "REPEAT", "REPEAT")
+    material:SetTexCoord(0, width / MATERIAL_TILE, 0, height / MATERIAL_TILE)
+    if tint then
+        material:SetVertexColor(tint[1], tint[2], tint[3], alpha)
+    else
+        material:SetVertexColor(1, 1, 1, alpha)
+    end
+    material:Show()
+end
+
+drawMaterial = probe("material", drawMaterial)
+
 local function finishPanel(panel, tooltip, y)
     panel:SetHeight(snap(panel, y + pad(panel) - 2))
     alignPanel(panel, tooltip)
@@ -1000,6 +1091,7 @@ ns.ui = {
     renderPreview = renderPreview,
     defaultHeaderAlpha = defaultHeaderAlpha,
     styleOf = styleOf,
+    stylesFor = stylesFor,
     alignPanel = alignPanel,
     pinPanel = pinPanel,
     shownPanel = function(tooltip)
@@ -1025,6 +1117,7 @@ ns.ui = {
     drawChrome = drawChrome,
     clampInsets = clampInsets,
     finishPanel = finishPanel,
+    drawMaterial = drawMaterial,
     caption = caption,
     pad = pad,
     pixel = pixel,

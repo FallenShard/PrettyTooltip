@@ -29,7 +29,7 @@ rank: "Rank 1"
 requirements: {}
 spellPower: 10
 == sample render
-panel 308 x 238
+panel 308 x 253
 texture at -16,-16 0x0 rgb=1,0.43,0.11,0.385 glow
 texture TOPLEFT Center TOPLEFT 0,0 0x0 rgb=1,1,1,1 color
 texture at 4,4 0x67 rgb=1,1,1,1 WHITE8X8
@@ -64,5 +64,8 @@ text at 19,133 w=270 size=12 rgb=0.92,0.87,0.76 "Hurls a fiery ball that causes 
 texture at 19,182 270x1 rgb=0.7,0.301,0.077,0.45 WHITE8X8
 text at 19,191 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Second"
 text at 265,191 w=24 size=11 rgb=0.82,0.78,0.71 "14.2"
-text at 19,206 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Mana"
-text at 265,206 w=24 size=11 rgb=0.82,0.78,0.71 "0.75"
+text at 19,206 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Cast Time"
+text at 265,206 w=24 size=11 rgb=0.82,0.78,0.71 "15.0"
+text at 19,221 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Mana"
+text at 265,221 w=24 size=11 rgb=0.82,0.78,0.71 "0.75"
+texture at 0,0 0x0 rgb=1,0.43,0.11,0.5 school-fire

@@ -25,6 +25,7 @@ local DEFAULTS = {
     questPanels = true,
     macroPanels = true,
     petPanels = true,
+    collectionPanels = true,
     minimapPanels = true,
     taxiPanels = true,
     mailPanels = true,
@@ -40,22 +41,41 @@ local DEFAULTS = {
     cursorDisableInCombat = true,
     -- The game's tooltip, and its panel, do not show in combat.
     hideInCombat = false,
-    -- Screen pixels added to the gap between the cursor and a tooltip following it; up is positive.
+    -- The side of the cursor a tooltip following it grows toward, flipped where it would leave the screen.
+    cursorAnchor = "TOPRIGHT",
+    -- Screen pixels a tooltip following the cursor is moved by; right and up are positive.
     cursorOffsetX = 0,
     cursorOffsetY = 0,
     statColors = true,
     -- Cloth, leather, mail, and plate in their own colors in the item's subtitle.
     armorColors = false,
+    -- The armor type's material over item panels, and its opacity.
+    armorTexture = true,
+    armorTextureAlpha = .5,
+    -- The spell school's element over spell panels, and its opacity.
+    schoolTexture = true,
+    schoolTextureAlpha = .5,
     -- The item's rarity, "Epic", last in its subtitle.
     itemRarity = false,
+    -- Whether the item's appearance is collected, in the footer. Off, only the
+    -- game's own "You haven't collected this appearance" shows.
+    appearanceStatus = false,
     -- An anvil in place of the word Durability in the footer.
     durabilityAsIcon = false,
     qualityTint = true,
     statMarkers = true,
+    -- Less chance to be dodged or parried as +1.0% Expertise, not Enemy Dodge/Parry Reduction.
+    itemExpertise = false,
+    -- The mana an item's Spirit restores, for a paladin: out of casting, and while casting with Reverence.
+    spiritRegen = false,
     -- A weapon's damage on the large line, its DPS and speed under it.
     swapDamage = false,
     itemLevelBadge = true,
     unitLevelBadge = true,
+    -- The target frame's dragon on elite, rare, and boss NPC panels.
+    unitDragon = true,
+    -- The Alliance or Horde crest on player panels.
+    unitFactionArt = true,
     -- A guild's realm beside its name, when it is another realm's.
     unitRealm = true,
     -- A player's guild rank before the guild: "Member of <Guild>".
@@ -82,6 +102,8 @@ local DEFAULTS = {
     dialogueBackdrop = true,
     -- DialogueUI's brown paper for quests and quest items, when installed.
     questParchment = false,
+    -- Dark paper in its place; unset, it follows DialogueUI's Theme (FOLLOWED).
+    questParchmentDark = nil,
     -- nil chooses: DialogueUI's art when installed, flat with EllesmereUI, else
     -- the game's own tooltip border. "native", "flat", or "dialogue" to pick one.
     backdropStyle = nil,
@@ -108,6 +130,11 @@ local DEFAULTS = {
     backdropAlpha = .9,
     glowAlpha = 1,
     restyle = true,
+}
+
+-- Defaults another addon's setting decides until the player chooses.
+local FOLLOWED = {
+    questParchmentDark = function() return ns.Game ~= nil and ns.Game.dialogueDarkTheme() end,
 }
 
 -- Existing per-type keys remain readable. New overrides are kept together;
@@ -137,6 +164,7 @@ function ns.option(key, tooltipType)
         if oldKey and DEFAULTS[oldKey] ~= nil then return DEFAULTS[oldKey] end
         if key == "followCursor" then return false end
     end
+    if FOLLOWED[key] then return FOLLOWED[key]() end
     return DEFAULTS[key]
 end
 
@@ -148,6 +176,7 @@ function ns.optionChanged(key)
     local db = PrettyTooltipDB
     if type(db) ~= "table" or db[key] == nil then return false end
     -- A switch with no default listed is off.
+    if FOLLOWED[key] then return true end
     if db[key] == false and DEFAULTS[key] == nil then return false end
     return db[key] ~= DEFAULTS[key]
 end
@@ -168,6 +197,12 @@ function ns.cursorOffset()
         return math.max(-100, math.min(100, math.floor(value + .5)))
     end
     return pixels("cursorOffsetX"), pixels("cursorOffsetY")
+end
+
+local CURSOR_ANCHORS = { TOPLEFT = true, TOPRIGHT = true, BOTTOMLEFT = true, BOTTOMRIGHT = true }
+function ns.cursorAnchor()
+    local value = ns.option("cursorAnchor")
+    return CURSOR_ANCHORS[value] and value or "TOPRIGHT"
 end
 
 function ns.spacing(key, tooltipType)
@@ -385,7 +420,7 @@ ns.TOOLTIP_TYPES = {
     { label = "Dungeon and Raid Lockouts", cursor = "cursorLockouts", types = { "InstanceLock" } },
     { label = "Pet Abilities", restyle = "petPanels", cursor = "cursorPetActions", types = { "PetAction" } },
     { label = "Minimap", restyle = "minimapPanels", cursor = "cursorMinimap", types = { "MinimapMouseover" } },
-    { label = "Mounts, Toys, and Pets", cursor = "cursorCollections",
+    { label = "Mounts, Toys, and Pets", restyle = "collectionPanels", cursor = "cursorCollections",
         types = { "Mount", "Toy", "CompanionPet", "BattlePet" } },
     { label = "Achievements", cursor = "cursorAchievements", types = { "Achievement" } },
     { label = "Totems", cursor = "cursorTotems", types = { "Totem" } },
@@ -457,6 +492,21 @@ function ns.fontNames()
         for _, font in ipairs(GAME_FONTS) do names[#names + 1] = font[1] end
     end
     return names
+end
+
+-- Counts the fonts other addons register, for styles kept between draws.
+local mediaVersion, watchingMedia = 0, false
+function ns.mediaVersion()
+    if not watchingMedia then
+        local media = sharedMedia()
+        if not media then return mediaVersion end
+        watchingMedia = pcall(media.RegisterCallback, "PrettyTooltip", "LibSharedMedia_Registered", function(_, kind)
+            if kind == "font" then mediaVersion = mediaVersion + 1 end
+        end)
+        -- Unwatched, every draw builds its styles again.
+        mediaVersion = mediaVersion + 1
+    end
+    return mediaVersion
 end
 
 function ns.fontPath(name)

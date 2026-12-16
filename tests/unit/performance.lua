@@ -264,4 +264,34 @@ return function(test)
     SlashCmdList.PRETTYTOOLTIP("bench")
     test.check("the bench needs the game's profiler", messages[#messages],
         "PrettyTooltip: the game's profiler (C_AddOnProfiler) is not available on this client.")
+
+    -- /ptip bench calls: each helper in a loop on the hovered item. A read
+    -- takes 1 ms here, and nothing else any time.
+    ns, world = load()
+    local itemReads, itemRenders = 0, 0
+    ns.TooltipTypes[0] = {
+        option = "itemPanels", key = function(_, item) return item.id end,
+        read = function() itemReads, now = itemReads + 1, now + 1; return { id = 1 } end,
+        render = function(drawn) itemRenders = itemRenders + 1; drawn:SetSize(200, 50); drawn:Show() end,
+    }
+    ns.Hooks.install()
+    report = nil
+    SlashCmdList.PRETTYTOOLTIP("bench calls")
+    test.check("bench calls needs a hovered item's panel", { report, messages[#messages] },
+        { nil, "PrettyTooltip: hover an item, with its panel showing, then run /ptip bench calls." })
+    GameTooltip:AddLine("Ring", 1, 1, 1)
+    world.postCalls[0][1](GameTooltip, { type = 0, id = 1, lines = { { lineIndex = 1, leftText = "Ring" } } })
+    GameTooltip:Show()
+    itemReads, itemRenders = 0, 0
+    ns.Profiler.on = true
+    SlashCmdList.PRETTYTOOLTIP("bench calls")
+    test.check("bench calls reads and draws the item fifty times each", { itemReads, itemRenders }, { 50, 50 })
+    test.check("bench calls reports the time of one call", {
+        has("PrettyTooltip bench calls: GameTooltip, 1 lines, each call in a loop, probes off."),
+        has("  read item, warm caches               50      1000.00"),
+        has("  util.canModify                     2000         0.00"),
+        has("  measure a line's width             2000         0.00"),
+        has("  placement refresh                   500         0.00") }, { true, true, true, true, true })
+    test.check("bench calls leaves the probes as they were", ns.Profiler.on, true)
+    ns.Profiler.on = false
 end

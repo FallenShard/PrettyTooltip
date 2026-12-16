@@ -48,29 +48,62 @@ local function moveTracker()
     return true
 end
 
+-- Whether the tooltip grows right and up from the cursor: the chosen side, on
+-- each axis, unless it would leave the screen there and the other side has
+-- room. Sizes and offsets are in the tooltip's units; an unknown size keeps
+-- the chosen side.
+local function growth(width, height, offsetX, offsetY, scale)
+    local anchor = ns.cursorAnchor()
+    local right, up = anchor:find("RIGHT") ~= nil, anchor:find("TOP") ~= nil
+    local uiScale = util.number(UIParent:GetEffectiveScale())
+    local screenWidth, screenHeight = util.number(UIParent:GetWidth()), util.number(UIParent:GetHeight())
+    if not (scale and scale > 0 and uiScale and screenWidth and screenHeight and trackedX and trackedY) then
+        return right, up
+    end
+    -- In the cursor's coordinates, which UIParent spans at its effective scale.
+    local function fits(cursor, forward, size, offset, screen)
+        if forward then return cursor + (OFFSET + offset + size) * scale <= screen * uiScale end
+        return cursor + (offset - OFFSET - size) * scale >= 0
+    end
+    if width and not fits(trackedX, right, width, offsetX, screenWidth)
+        and fits(trackedX, not right, width, offsetX, screenWidth) then right = not right end
+    if height and not fits(trackedY, up, height, offsetY, screenHeight)
+        and fits(trackedY, not up, height, offsetY, screenHeight) then up = not up end
+    return right, up
+end
+
 -- The panel hangs from the hidden tooltip's top, and refreshes briefly resize
--- that tooltip; anchoring its top the panel's height above the cursor keeps the
--- panel still. Anchored again only when that height changes. The game's own
--- tooltip is placed by its bottom instead, as its height can be hidden from
--- addons (a secret value) when its text is.
+-- that tooltip; anchoring its top (the panel's height above the cursor when it
+-- grows up) keeps the panel still. Anchored again only when that height
+-- changes. The game's own tooltip is placed by its corner nearest the cursor
+-- instead, as its height can be hidden from addons (a secret value) when its
+-- text is.
 local function place()
     if not util.canModify(GameTooltip) then return false end
     local panel = ns.ui and ns.ui.shownPanel(GameTooltip)
-    local point, height, scale, panelScale = "BOTTOMLEFT", 0, nil, nil
+    local scale = util.number(GameTooltip:GetEffectiveScale())
+    local width, height, panelScale
     if panel then
-        scale = util.number(GameTooltip:GetEffectiveScale())
-        local panelHeight = util.number(panel:GetHeight())
+        local panelWidth, panelHeight = util.number(panel:GetWidth()), util.number(panel:GetHeight())
         panelScale = util.number(panel:GetEffectiveScale())
         if not (scale and scale > 0 and panelHeight and panelScale and panelScale > 0) then return false end
-        point, height = "TOPLEFT", panelHeight * panelScale / scale
+        width, height = panelWidth and panelWidth * panelScale / scale, panelHeight * panelScale / scale
         unclamp()
     else
         reclamp()
+        -- Unknown while hidden; clamping keeps the game's tooltip on screen then.
+        width = util.number((util.call(GameTooltip.GetWidth, GameTooltip)))
+        height = util.number((util.call(GameTooltip.GetHeight, GameTooltip)))
     end
     local offsetX, offsetY = ns.cursorOffset()
     local pixel = ns.ui and ns.ui.pixel and ns.ui.pixel(GameTooltip) or 1
-    local x, y = snap(GameTooltip, OFFSET + offsetX * pixel), snap(GameTooltip, OFFSET + offsetY * pixel + height)
-    if anchoredPoint == point and anchoredHeight and math.abs(height - anchoredHeight) < .01
+    offsetX, offsetY = offsetX * pixel, offsetY * pixel
+    local right, up = growth(width, height, offsetX, offsetY, scale)
+    local held = panel and height or 0
+    local point = ((panel or not up) and "TOP" or "BOTTOM") .. (right and "LEFT" or "RIGHT")
+    local x = snap(GameTooltip, (right and OFFSET or -OFFSET) + offsetX)
+    local y = snap(GameTooltip, (up and OFFSET + held or -OFFSET) + offsetY)
+    if anchoredPoint == point and anchoredHeight and math.abs(held - anchoredHeight) < .01
         and x == anchoredX and y == anchoredY then
         return true
     end
@@ -84,7 +117,7 @@ local function place()
         anchoredPoint, anchoredHeight = nil, nil
         return false
     end
-    anchoredPoint, anchoredHeight, anchoredX, anchoredY = point, height, x, y
+    anchoredPoint, anchoredHeight, anchoredX, anchoredY = point, held, x, y
     -- Cursor placement replaces the default anchor. Release the old panel
     -- hold's geometry immediately, while Native can still defer its size fit.
     if panel then
@@ -96,7 +129,7 @@ local function place()
             local ratio = scale / panelScale
             pcall(function()
                 panel:ClearAllPoints()
-                panel:SetPoint("TOPLEFT", tracker, "BOTTOMLEFT", snap(panel, x * ratio), snap(panel, y * ratio))
+                panel:SetPoint(point, tracker, "BOTTOMLEFT", snap(panel, x * ratio), snap(panel, y * ratio))
             end)
         end
     end
@@ -119,7 +152,7 @@ function ns.Cursor.register()
 
     -- Only default-anchored tooltips follow, as with EllesmereUI; bags re-anchor
     -- theirs on every refresh.
-    local defaultAnchored = false
+    local defaultAnchored, onUnitFrame = false, false
     local cursorKey, originalPoints
     local function stop()
         follower:Hide()
@@ -131,7 +164,13 @@ function ns.Cursor.register()
     -- there, shown, after its fade; moving or clamping it would bring it back
     -- into view. Native restores its saved anchors when it is reused.
     local function parked()
-        return ns.Native ~= nil and ns.Native.isParked(GameTooltip)
+        return ns.Native ~= nil and (ns.Native.isParked(GameTooltip) or ns.Native.isStowed(GameTooltip))
+    end
+    -- Another addon (Forever Mouse Tooltip, MouseTip) or the game's own world
+    -- cursor setting can anchor the tooltip to the cursor; the engine then
+    -- moves it every frame, and following too would fight it.
+    local function cursorAnchored()
+        return ns.Placement ~= nil and ns.Placement.cursorPoint(GameTooltip) ~= nil
     end
     local function restoreAnchor(keepPanel)
         follower:Hide()
@@ -168,6 +207,8 @@ function ns.Cursor.register()
         local follows = not ns.suspended and (allowHidden or util.call(GameTooltip.IsShown, GameTooltip))
             and defaultAnchored and cursorKey and ns.option(cursorKey)
             and not (ns.option("cursorDisableInCombat") and InCombatLockdown())
+            and not (onUnitFrame and cursorKey == "cursorUnits" and ns.option("unitFramesDefaultPosition", "unit"))
+            and not cursorAnchored()
         if follows then
             if not follower:IsShown() and not originalPoints then
                 originalPoints = util.framePoints(GameTooltip)
@@ -182,34 +223,83 @@ function ns.Cursor.register()
         end
     end
     follower:SetScript("OnUpdate", probe("cursor follow", function() refresh() end))
-
-    -- Hide in Combat. Kept from the events: InCombatLockdown is still false
-    -- while PLAYER_REGEN_DISABLED runs.
-    local inCombat = InCombatLockdown() and true or false
-    local function hideForCombat()
-        if not (inCombat and ns.option("hideInCombat")) or not util.canModify(GameTooltip) then return end
-        if util.call(GameTooltip.IsShown, GameTooltip) then pcall(GameTooltip.Hide, GameTooltip) end
+    -- An item panel drawn when the game shows the tooltip, after this stage.
+    function ns.Cursor.drawn(tooltip)
+        if tooltip == GameTooltip and cursorKey then refresh() end
     end
-    GameTooltip:HookScript("OnShow", probe("combat OnShow", hideForCombat))
+
+    -- Hide in Combat parks the game's tooltip and its comparisons off the
+    -- screen, again on every anchor, show, and fill (Integration/Native.lua).
+    -- Kept from the events: InCombatLockdown is still false while
+    -- PLAYER_REGEN_DISABLED runs.
+    local native = ns.Native
+    local inCombat = InCombatLockdown() and true or false
+    local stowing, managerHooked = false, false
+    -- A tooltip that faded out stays shown; brought back, it would show stale.
+    local fadedWhileStowed = false
+    local function stowAll()
+        if stowing then return end
+        stowing = true
+        native.stow(GameTooltip)
+        for _, comparison in ipairs(native.comparisonsOf(GameTooltip)) do native.stow(comparison) end
+        stowing = false
+    end
+    -- Combat's end draws a tooltip still shown; any other release comes before
+    -- the game fills it anew.
+    local function release(redraw)
+        if not native.isStowed(GameTooltip) then return end
+        if fadedWhileStowed and util.call(GameTooltip.IsShown, GameTooltip) then return end
+        fadedWhileStowed = false
+        local tooltips = { GameTooltip }
+        for _, comparison in ipairs(native.comparisonsOf(GameTooltip)) do tooltips[#tooltips + 1] = comparison end
+        for _, tooltip in ipairs(tooltips) do native.unstow(tooltip) end
+        if redraw and ns.Hooks then
+            for _, tooltip in ipairs(tooltips) do ns.Hooks.handOver(tooltip) end
+        end
+    end
+    local function hideForCombat(redraw)
+        if not native or stowing then return end
+        native.hidingInCombat = inCombat and ns.option("hideInCombat") and true or false
+        if not native.hidingInCombat then return release(redraw) end
+        -- Saved for combat's end, the tracker's anchor would be stale.
+        if follower:IsShown() then restoreAnchor() end
+        local manager = util.readable(_G.TooltipComparisonManager)
+        if not managerHooked and type(manager) == "table" and type(manager.AnchorShoppingTooltips) == "function" then
+            managerHooked = true
+            hooksecurefunc(manager, "AnchorShoppingTooltips", probe("combat comparisons", function(self)
+                if native.hidingInCombat and self.tooltip == GameTooltip then stowAll() end
+            end))
+        end
+        stowAll()
+    end
+    GameTooltip:HookScript("OnShow", probe("combat OnShow", function() hideForCombat() end))
 
     follower:RegisterEvent("PLAYER_REGEN_DISABLED")
     follower:RegisterEvent("PLAYER_REGEN_ENABLED")
     follower:SetScript("OnEvent", probe("cursor combat", function(_, event)
         inCombat = event == "PLAYER_REGEN_DISABLED"
-        hideForCombat()
+        hideForCombat(true)
         refresh()
     end))
 
     hooksecurefunc(GameTooltip, "SetOwner", probe("cursor SetOwner", function()
-        defaultAnchored = false
+        defaultAnchored, onUnitFrame = false, false
         stop()
+        fadedWhileStowed = false
+        hideForCombat()
     end))
-    hooksecurefunc("GameTooltip_SetDefaultAnchor", probe("cursor SetDefaultAnchor", function(tooltip)
-        if tooltip == GameTooltip then defaultAnchored = true end
+    -- A unit hovered in the world is anchored to UIParent; any other owner of a
+    -- unit tooltip is a unit frame: raid, party, player, or target.
+    hooksecurefunc("GameTooltip_SetDefaultAnchor", probe("cursor SetDefaultAnchor", function(tooltip, parent)
+        if tooltip ~= GameTooltip then return end
+        defaultAnchored = true
+        local owner = util.readable(parent)
+        onUnitFrame = owner ~= nil and owner ~= UIParent
     end))
 
     -- The game re-places a default tooltip when it refreshes; undone at once.
     hooksecurefunc(GameTooltip, "SetPoint", probe("cursor SetPoint", function()
+        if native and native.hidingInCombat then hideForCombat() end
         if follower:IsShown() and not placing then
             anchoredHeight = nil
             refresh()
@@ -220,6 +310,7 @@ function ns.Cursor.register()
     -- our tracker instead would lose the default position on the next hover.
     if GameTooltip.FadeOut then
         hooksecurefunc(GameTooltip, "FadeOut", probe("cursor FadeOut", function(self)
+            if native and native.isStowed(self) then fadedWhileStowed = true end
             if util.canModify(self) and follower:IsShown() then restoreAnchor(true) end
         end))
     end
@@ -234,7 +325,11 @@ function ns.Cursor.register()
         restoreAnchor(true)
         stop()
     end))
-    GameTooltip:HookScript("OnHide", probe("cursor OnHide", stop))
+    GameTooltip:HookScript("OnHide", probe("cursor OnHide", function()
+        stop()
+        fadedWhileStowed = false
+        hideForCombat()
+    end))
 
     for _, tooltipType in ipairs(ns.TOOLTIP_TYPES) do
         for _, typeName in ipairs(tooltipType.types) do
@@ -242,6 +337,7 @@ function ns.Cursor.register()
             if dataType then
                 ns.Processor.onData("cursor", dataType, function(tooltip)
                     if tooltip == GameTooltip then
+                        hideForCombat()
                         cursorKey = tooltipType.cursor
                         refresh(true)
                     end
