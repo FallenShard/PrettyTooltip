@@ -26,7 +26,7 @@ class PackageChecks(unittest.TestCase):
             for entry in toc.entries(text):
                 name = toc.split(entry)[0]
                 cls.files[name] = (root / name).read_bytes()
-        for path in (root / "art").glob("*.tga"):
+        for path in [*(root / "art").glob("*.tga"), *(root / "art").glob("*.blp")]:
             cls.files[path.relative_to(root).as_posix()] = path.read_bytes()
 
     def check_archive(self, files):

@@ -17,10 +17,14 @@ DEFAULT_ADDONS_DIR = Path(r"D:\Programs\World of Warcraft\_forever_\Interface\Ad
 RETAIL_ADDONS_DIR = Path(r"D:\Programs\World of Warcraft\_retail_\Interface\AddOns")
 
 
+def textures(folder: Path) -> list[Path]:
+    return sorted(path for pattern in ("*.tga", "*.blp") for path in folder.glob(pattern))
+
+
 def game_files(source: Path) -> list[str]:
     """Each .toc, every Lua file either loads in any language, and every texture."""
     files = list(toc.TOCS) + toc.every_addon_file(source)
-    files += sorted(path.relative_to(source).as_posix() for path in (source / "art").glob("*.tga"))
+    files += sorted(path.relative_to(source).as_posix() for path in textures(source / "art"))
     return files
 
 
@@ -46,6 +50,11 @@ def main() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         copy2(source / name, target)
         print(f"Installed {target}")
+    # A texture left from an older build, as a TGA since made a BLP, could be
+    # the one the client loads.
+    for stale in set(textures(destination / "art")) - {destination / name for name in game_files(source)}:
+        stale.unlink()
+        print(f"Removed {stale}")
 
 
 if __name__ == "__main__":

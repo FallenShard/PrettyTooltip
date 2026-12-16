@@ -1,6 +1,6 @@
 """Generate the armor materials drawn on item panels over the DialogueUI paper.
 
-armor-cloth.tga, armor-leather.tga, armor-mail.tga, and armor-plate.tga are
+armor-cloth.blp, armor-leather.blp, armor-mail.blp, and armor-plate.blp are
 tileable textures baked from CC0 PBR materials by ambientCG (ambientcg.com):
 Fabric062, Leather034C, Chainmail004, and MetalPlates004. Each material's
 color, normal, roughness, metalness, and ambient occlusion maps are lit from the
@@ -11,7 +11,7 @@ Soft noise patches, which keep the material from reading as an even fill,
 are baked into each material's alpha. A material smaller than NOISE_SIZE is
 repeated up to it first, so the patches keep one size on every material. As
 a tiled mask texture, the client drew the noise with hard straight steps.
-armor-jewelry.tga, for necks, rings, and trinkets, is crushed velvet
+armor-jewelry.blp, for necks, rings, and trinkets, is crushed velvet
 (Carpet016, recolored midnight blue) with sweeping arcs of gold thread, colored
 from Metal042A, each casting a thin shadow down and left.
 
@@ -22,7 +22,9 @@ size.
 Download each material's 1K-JPG zip from ambientCG and extract each into a
 folder named after it, then:
 python make_armor.py path/to/materials
---only jewelry (or any names) bakes just those.
+--only jewelry (or any names) bakes just those; --format tga writes TGA
+instead of BLP (see blp.py). The edge is always TGA: DXT would band its
+falloff, and uncompressed it is 16 KB.
 """
 
 from argparse import ArgumentParser
@@ -30,6 +32,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
+
+from blp import FORMATS, save
 
 # Asset, tile size (sets the detail scale, as the addon draws a texel per
 # unit), mean brightness after baking, recolor (None keeps the asset's own),
@@ -210,16 +214,17 @@ def main() -> None:
     parser.add_argument("materials", type=Path, help="folder with each ambientCG material extracted by name")
     parser.add_argument("--out", type=Path, default=Path(__file__).parent)
     parser.add_argument("--only", nargs="+", help="bake only these (cloth, leather, mail, plate, jewelry, edge)")
+    parser.add_argument("--format", choices=FORMATS, default="blp")
     args = parser.parse_args()
     wanted = set(args.only or [*MATERIALS, "jewelry", "edge"])
     patches = noise()
     for name, settings in MATERIALS.items():
         if name in wanted:
-            with_noise(bake(args.materials, *settings), patches).save(args.out / f"armor-{name}.tga")
+            save(with_noise(bake(args.materials, *settings), patches), args.out / f"armor-{name}", args.format)
     if "jewelry" in wanted:
-        jewelry(args.materials, patches).save(args.out / "armor-jewelry.tga")
+        save(jewelry(args.materials, patches), args.out / "armor-jewelry", args.format)
     if "edge" in wanted:
-        edge().save(args.out / "armor-edge.tga")
+        save(edge(), args.out / "armor-edge", "tga")
 
 
 if __name__ == "__main__":

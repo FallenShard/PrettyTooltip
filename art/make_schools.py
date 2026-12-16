@@ -1,7 +1,7 @@
 """Generate the spell school backgrounds drawn on spell panels.
 
-school-fire.tga, school-frost.tga, school-nature.tga, school-shadow.tga,
-school-arcane.tga, and school-holy.tga are procedural, seamless 512 x 512
+school-fire.blp, school-frost.blp, school-nature.blp, school-shadow.blp,
+school-arcane.blp, and school-holy.blp are procedural, seamless 512 x 512
 tiles, each its school's element, after shadow's coiling smoke and holy's
 shafts of light with motes: glowing smoke with sparks, glacier ice with cold
 light through it, sunlight dappled through a canopy with pollen, and a
@@ -11,7 +11,8 @@ darkened so text stays legible, carry the same noise patches in their alpha,
 and fade out under armor-edge.tga.
 
 python make_schools.py
---only fire frost (or any names) bakes just those.
+--only fire frost (or any names) bakes just those; --format tga writes TGA
+instead of BLP (see blp.py).
 """
 
 from argparse import ArgumentParser
@@ -20,6 +21,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from blp import FORMATS, save
 from make_armor import NOISE_SIZE, noise, smoothstep, wrapped_blur
 
 SIZE = NOISE_SIZE
@@ -296,10 +298,11 @@ def main() -> None:
     parser = ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=Path(__file__).parent)
     parser.add_argument("--only", nargs="+", choices=list(SCHOOLS), help="bake only these")
+    parser.add_argument("--format", choices=FORMATS, default="blp")
     args = parser.parse_args()
     patches = noise()
     for name in args.only or SCHOOLS:
-        white(SCHOOLS[name](patches), name).save(args.out / f"school-{name}.tga")
+        save(white(SCHOOLS[name](patches), name), args.out / f"school-{name}", args.format)
 
 
 if __name__ == "__main__":
