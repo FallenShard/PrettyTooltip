@@ -80,6 +80,8 @@ local DEFAULTS = {
     unitRealm = true,
     -- A player's guild rank before the guild: "Member of <Guild>".
     unitGuildRank = false,
+    -- A player's title in their name, as the game writes it: "Somebody the Explorer".
+    unitPlayerTitle = true,
     separators = true,
     spellPanels = true,
     disenchant = true,

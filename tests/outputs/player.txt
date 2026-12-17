@@ -22,10 +22,12 @@ lineIndices:
   3: true
   4: true
 name: "Somebody Lollo"
+plainName: "Somebody"
 pvp: false
 quests: {}
 race: "Night Elf"
 reaction: 5
+realm: "Lollo"
 tapped: false
 unit: "nameplate4"
 == tooltip render

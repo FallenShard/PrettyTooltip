@@ -208,6 +208,9 @@ local function completeModel(model, unit, game, tooltip, data)
         model.isPlayer = game.unitIsPlayer(unit)
         model.level = game.unitLevel(unit)
         if model.isPlayer then
+            local name, realm = game.unitNameRealm(unit)
+            model.plainName = type(name) == "string" and name ~= "" and name or nil
+            model.realm = type(realm) == "string" and realm ~= "" and realm or nil
             model.className, model.classFile, model.classID = game.unitClass(unit)
             model.race = game.unitRace(unit)
             model.guild, model.guildRank = game.unitGuild(unit)
@@ -346,6 +349,49 @@ local function readUnit(tooltip, data, game)
     if not appended then return end
     tooltipData.addExtras(model.extras, appended)
     return completeModel(model, unit, game, tooltip, data)
+end
+
+-- A player's name line without the title before or after the name, keeping
+-- the realm as the line writes it: "Somebody-Realm", Forever's "Somebody
+-- Realm", "Somebody (*)". Chinese titles join the name with no space.
+local SPACED_BEFORE, SPACED_AFTER, LOOSE = "^%s$", "^[%s,%-%(]", "^[^%w]"
+local function untitledName(line, name, realm)
+    if type(line) ~= "string" or type(name) ~= "string" or name == "" then return end
+    local function at(before, after)
+        local from = 1
+        while true do
+            local first, last = line:find(name, from, true)
+            if not first then return end
+            local rest = line:sub(last + 1)
+            if (first == 1 or line:sub(first - 1, first - 1):find(before))
+                and (rest == "" or rest:find(after)) then
+                return line:sub(first, last), rest
+            end
+            from = first + 1
+        end
+    end
+    local found, rest = at(SPACED_BEFORE, SPACED_AFTER)
+    if not found then found, rest = at(LOOSE, LOOSE) end
+    if not (found and rest) then return end
+    local separator = rest:match("^%s*%-%s*") or rest:match("^%s+") or ""
+    for _, written in ipairs(realm and { realm, (realm:gsub("%s", "")) } or {}) do
+        if rest:sub(#separator + 1, #separator + #written) == written then
+            return found .. separator .. written
+        end
+        -- After a title: "Somebody the Explorer-Realm".
+        local before = #rest > #written and rest:sub(-#written) == written
+            and rest:sub(1, -#written - 1):match("[%s%-]+$")
+        if before then return found .. before .. written end
+    end
+    if rest:find("%(%*%)$") then return found .. " (*)" end
+    return found
+end
+
+local function displayName(model)
+    if model.isPlayer and not ns.option("unitPlayerTitle") then
+        return untitledName(model.name, model.plainName, model.realm) or model.name
+    end
+    return model.name
 end
 
 -- The level on a plate under the portrait, as the game's target frame shows
@@ -490,7 +536,7 @@ local function unitView(panel, model, healthBar)
     local hasIcon = ns.option("iconUnits") and (model.unit or model.iconPath) and true or false
     local plate = levelBadge(model, hasIcon)
 
-    local header = { { text = model.name, style = styles.unitName, color = color, gap = 2 } }
+    local header = { { text = displayName(model), style = styles.unitName, color = color, gap = 2 } }
     local guild = guildText(model)
     if guild then
         local realm = model.guild and model.guildRealm and ns.option("unitRealm")

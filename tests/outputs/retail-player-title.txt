@@ -57,6 +57,7 @@ lineIndices:
   4: true
   5: true
 name: "Somebody the Storm-Eater"
+plainName: "Somebody"
 pvp: false
 quests: {}
 race: "Orc"

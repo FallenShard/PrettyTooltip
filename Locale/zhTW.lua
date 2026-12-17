@@ -524,6 +524,7 @@ L["Class color for players, reaction color for NPCs, unless set."] = "未指定�
 L["Guild or Role"] = "公會或身分"
 L["%s of %s"] = "%2$s的%1$s"
 L["Officer"] = "幹部"
+L["%s the Explorer"] = "探索者%s"
 L["Guild Realm"] = "公會伺服器"
 L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
     "來自其他伺服器的公會會在名稱旁顯示伺服器，如遊戲所寫的「公會-伺服器」，並單獨設定樣式。"
@@ -535,6 +536,9 @@ L["On: Signs, path markers, mailboxes, and other objects that are only a name ge
 L["Guild Rank"] = "公會階級"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "在公會名稱旁顯示玩家的公會階級，如「<公會>的成員」。"
+L["Player Titles"] = "玩家頭銜"
+L["On: A player's name shows their title, as the game writes it.\n\nOff: Their name alone, with their realm when they are from another."] =
+    "開啟：玩家名字顯示其頭銜，與遊戲中寫法一致。\n\n關閉：只顯示名字，來自其他伺服器的玩家會附上伺服器名稱。"
 L["Level, Race, and Class"] = "等級、種族和職業"
 L["The level in its difficulty color, unless set."] = "未指定顏色時，等級使用難度顏色。"
 L["Badges"] = "徽章"

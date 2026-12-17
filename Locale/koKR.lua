@@ -525,6 +525,7 @@ L["Class color for players, reaction color for NPCs, unless set."] = "색상을 
 L["Guild or Role"] = "길드 또는 역할"
 L["%s of %s"] = "%2$s의 %1$s"
 L["Officer"] = "관리자"
+L["%s the Explorer"] = "탐험가 %s"
 L["Guild Realm"] = "길드 서버"
 L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
     "다른 서버의 길드는 게임이 길드-서버로 쓰는 것처럼 이름 옆에 서버를 따로 꾸며 표시합니다."
@@ -536,6 +537,9 @@ L["On: Signs, path markers, mailboxes, and other objects that are only a name ge
 L["Guild Rank"] = "길드 등급"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "길드 이름과 함께 플레이어의 길드 등급을 표시합니다(예: <길드>의 회원)."
+L["Player Titles"] = "플레이어 칭호"
+L["On: A player's name shows their title, as the game writes it.\n\nOff: Their name alone, with their realm when they are from another."] =
+    "켜기: 플레이어 이름에 게임에 표시되는 칭호를 함께 표시합니다.\n\n끄기: 이름만 표시하며, 다른 서버의 플레이어는 서버 이름을 함께 표시합니다."
 L["Level, Race, and Class"] = "레벨, 종족 및 직업"
 L["The level in its difficulty color, unless set."] = "색상을 지정하지 않으면 레벨에 난이도 색상을 사용합니다."
 L["Badges"] = "배지"

@@ -208,7 +208,8 @@ local TYPES = {
             {
                 label = "Player",
                 fields = {
-                    name = "Somniferie", iconPath = "Interface\\Icons\\INV_Misc_Head_Human_02",
+                    name = fill(L["%s the Explorer"], "Somniferie"), plainName = "Somniferie",
+                    iconPath = "Interface\\Icons\\INV_Misc_Head_Human_02",
                     isPlayer = true, level = 60, race = L["Human"],
                     className = LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE.WARRIOR or "Warrior",
                     classFile = "WARRIOR", guild = "Dawnbreakers", guildRank = L["Officer"], guildRealm = "Argent Dawn",

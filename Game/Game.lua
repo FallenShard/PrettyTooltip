@@ -418,6 +418,8 @@ function game.unitExists(unit) return call(UnitExists, unit) end
 function game.unitGUID(unit) return call(UnitGUID, unit) end
 function game.unitToken(guid) return UnitTokenFromGUID and call(UnitTokenFromGUID, guid) or nil end
 function game.unitName(unit) return (call(UnitName, unit)) end
+-- The name, then the realm of a player from another realm.
+function game.unitNameRealm(unit) return call(UnitName, unit) end
 function game.unitIsUnit(unit, other) return call(UnitIsUnit, unit, other) end
 function game.unitIsPlayer(unit) return call(UnitIsPlayer, unit) end
 function game.unitLevel(unit) return call(UnitEffectiveLevel or UnitLevel, unit) end

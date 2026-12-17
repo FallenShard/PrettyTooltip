@@ -1908,6 +1908,8 @@ local DETAIL_TOGGLES = {
         .. "get panels.", types = { "object" } },
     { "Guild Rank", "unitGuildRank", "A player's rank in their guild before the guild's name, as Member of <Guild>.",
         types = { "unit" } },
+    { "Player Titles", "unitPlayerTitle", "On: A player's name shows their title, as the game writes it.\n\nOff: "
+        .. "Their name alone, with their realm when they are from another.", types = { "unit" } },
     { "Stat Markers", "statMarkers", "The small diamond before each stat; enchants use a green one.", types = { "item" } },
     { "Use Expertise Label", "itemExpertise", "On: Equip effects that reduce your chance to be dodged or parried read "
         .. "as Expertise, as +1.0% Expertise, the character sheet's name for it.\n\nOff: As +1.0% Enemy Dodge/Parry "

@@ -512,6 +512,7 @@ L["Class color for players, reaction color for NPCs, unless set."] = "Цвет �
 L["Guild or Role"] = "Гильдия или роль"
 L["%s of %s"] = "%s гильдии %s"
 L["Officer"] = "Офицер"
+L["%s the Explorer"] = "%s Исследователь"
 L["Guild Realm"] = "Сервер гильдии"
 L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
     "У гильдии с другого сервера сервер показан рядом с названием, как игра пишет «Гильдия-Сервер», в отдельном стиле."
@@ -523,6 +524,9 @@ L["On: Signs, path markers, mailboxes, and other objects that are only a name ge
 L["Guild Rank"] = "Звание в гильдии"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "Звание игрока в гильдии перед её названием, например «Участник гильдии <Гильдия>»."
+L["Player Titles"] = "Звания игроков"
+L["On: A player's name shows their title, as the game writes it.\n\nOff: Their name alone, with their realm when they are from another."] =
+    "Вкл.: Имя игрока показывается со званием, как его пишет игра.\n\nВыкл.: Только имя, с игровым миром, если игрок из другого."
 L["Level, Race, and Class"] = "Уровень, раса и класс"
 L["The level in its difficulty color, unless set."] = "Уровень в цвете сложности, если не задан другой."
 L["Badges"] = "Метки"

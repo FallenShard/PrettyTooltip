@@ -560,6 +560,7 @@ L["Class color for players, reaction color for NPCs, unless set."] =
 L["Guild or Role"] = "Guilda ou função"
 L["%s of %s"] = "%s de %s"
 L["Officer"] = "Oficial"
+L["%s the Explorer"] = "%s, o Explorador"
 L["Guild Realm"] = "Reino da guilda"
 L["A guild from another realm has its realm beside its name, as the game writes Guild-Realm, styled apart from the guild."] =
     "Uma guilda de outro reino mostra o reino ao lado do nome, como o jogo escreve Guilda-Reino, com estilo próprio."
@@ -571,6 +572,9 @@ L["On: Signs, path markers, mailboxes, and other objects that are only a name ge
 L["Guild Rank"] = "Patente na guilda"
 L["A player's rank in their guild before the guild's name, as Member of <Guild>."] =
     "A patente do jogador na guilda antes do nome dela, como Membro de <Guilda>."
+L["Player Titles"] = "Títulos de jogadores"
+L["On: A player's name shows their title, as the game writes it.\n\nOff: Their name alone, with their realm when they are from another."] =
+    "Ligado: O nome do jogador mostra o título dele, como o jogo o escreve.\n\nDesligado: Só o nome, com o reino quando ele é de outro."
 L["Level, Race, and Class"] = "Nível, raça e classe"
 L["The level in its difficulty color, unless set."] = "O nível na cor de dificuldade, a menos que definido."
 L["Badges"] = "Placas"
