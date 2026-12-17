@@ -1,3 +1,13 @@
+# PrettyTooltip 1.5.7
+
+## Tooltips
+
+- Added compressed versions for armor and spell school textures to reduce overall addon size.
+
+## Units
+
+- New option **Tooltips > Units > Unit Details > Player Titles** can be turned off to show a player's name without their title. ([#53](https://github.com/FallenShard/PrettyTooltip/issues/53))
+
 # PrettyTooltip 1.5.6
 
 ## Tooltips
