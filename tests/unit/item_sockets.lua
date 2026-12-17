@@ -31,6 +31,7 @@ return function(test)
     local ns, world = test.load(test.retail({ "Core/Util.lua", "Core/Palette.lua", "Core/Settings.lua",
         "Locale/Locale.lua", "Locale/English.lua", "Game/Game.lua", "Game/TooltipData.lua", "Data/Stats.lua",
         "Panel/Layout.lua", "Panel/Render.lua", "Tooltips/Item.lua" }), capture)
+    test.check("Retail item extension loaded", type(ns.Retail.Item.newFields), "function")
     PrettyTooltipDB = {}
     local model = ns.TooltipTypes[ITEM].read(world.main, capture.data, ns.Game)
 
