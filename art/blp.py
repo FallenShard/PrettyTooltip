@@ -1,6 +1,7 @@
-"""Write the art scripts' images as TGA or as BLP, the client's own format.
+"""Write the art scripts' images as PNG, TGA, or BLP, the client's own format.
 
-A BLP here is DXT5 with a full mip chain, encoded by quicktex
+PNG is lossless and the smallest installed for smooth images; the addon must
+name its extension. A BLP here is DXT5 with a full mip chain, encoded by quicktex
 (pip install quicktex) at its best quality: about a third of a TGA's size on
 disk and in video memory, and half of it zipped. DXT5 loses a little; for the
 panel textures, drawn at half opacity, it does not show.
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image
 
-FORMATS = ("tga", "blp")
+FORMATS = ("png", "tga", "blp")
 
 # BLP2 header: magic, type 1 (direct), encoding 2 (DXT), 8-bit alpha, alpha
 # type 7 (DXT5), mips, size, 16 mip offsets and sizes, an unused palette.
@@ -51,6 +52,8 @@ def save(image: Image.Image, path: Path, file_format: str = "tga") -> Path:
     path = Path(path).with_suffix("." + file_format)
     if file_format == "blp":
         path.write_bytes(to_blp(image))
+    elif file_format == "png":
+        image.save(path, optimize=True)
     else:
         image.save(path)
     return path

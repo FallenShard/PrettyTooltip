@@ -92,4 +92,4 @@ text at 267,207 w=24 size=11 rgb=0.82,0.78,0.71 "1,43"
 texture at 19,227 272x1 rgb=0.5,0.5,0.54,0.45 WHITE8X8
 text at 19,236 w=272 size=11 rgb=0.85,0.7,0 "|c0042b1fePress F6 to submit an issue for this Spell"
 text at 19,251 w=272 size=11 rgb=0.6,0.6,0.63 "Zauber-ID: 19939"
-texture at 0,0 0x0 rgb=0.98,0.73,0.22,0.5 school-holy
+texture at 0,0 0x0 rgb=0.98,0.73,0.22,0.5 school-holy.png

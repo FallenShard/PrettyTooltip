@@ -17,12 +17,12 @@ return function(test)
     end
 
     local texture, color = draw("Frostbolt", "Launches a bolt of frost at the enemy, causing 20 Frost damage.")
-    test.check("a frost spell shows frost", texture and texture:match("school%-frost$") ~= nil, true)
+    test.check("a frost spell shows frost", texture and texture:match("school%-frost%.png$") ~= nil, true)
     test.check("at the default opacity", color and color[4], .5)
     local frost = ns.Palette.schools.Frost
     test.check("tinted by the school's color", color and { color[1], color[2], color[3] }, { frost[1], frost[2], frost[3] })
     texture = draw("Shadow Bolt", "Sends a shadowy bolt at the enemy, causing 13 Shadow damage.")
-    test.check("a shadow spell shows shadow", texture and texture:match("school%-shadow$") ~= nil, true)
+    test.check("a shadow spell shows shadow", texture and texture:match("school%-shadow%.png$") ~= nil, true)
     test.check("a dual school shows none", draw("Frostfire Bolt", "Deals 40 Frostfire damage."), nil)
     test.check("a spell without a school shows none", draw("Hearthstone", "Returns you home."), nil)
 

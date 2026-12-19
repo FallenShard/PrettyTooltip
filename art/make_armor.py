@@ -1,6 +1,6 @@
 """Generate the armor materials drawn on item panels over the DialogueUI paper.
 
-armor-cloth.blp, armor-leather.blp, armor-mail.blp, and armor-plate.blp are
+armor-cloth.png, armor-leather.png, armor-mail.png, and armor-plate.png are
 tileable textures baked from CC0 PBR materials by ambientCG (ambientcg.com):
 Fabric062, Leather034C, Chainmail004, and MetalPlates004. Each material's
 color, normal, roughness, metalness, and ambient occlusion maps are lit from the
@@ -11,7 +11,7 @@ Soft noise patches, which keep the material from reading as an even fill,
 are baked into each material's alpha. A material smaller than NOISE_SIZE is
 repeated up to it first, so the patches keep one size on every material. As
 a tiled mask texture, the client drew the noise with hard straight steps.
-armor-jewelry.blp, for necks, rings, and trinkets, is crushed velvet
+armor-jewelry.png, for necks, rings, and trinkets, is crushed velvet
 (Carpet016, recolored midnight blue) with sweeping arcs of gold thread, colored
 from Metal042A, each casting a thin shadow down and left.
 
@@ -22,9 +22,9 @@ size.
 Download each material's 1K-JPG zip from ambientCG and extract each into a
 folder named after it, then:
 python make_armor.py path/to/materials
---only jewelry (or any names) bakes just those; --format tga writes TGA
-instead of BLP (see blp.py). The edge is always TGA: DXT would band its
-falloff, and uncompressed it is 16 KB.
+--only jewelry (or any names) bakes just those; --format tga or blp writes
+that instead of PNG (see blp.py). The edge is always TGA, so its path needs no
+extension; it is 16 KB.
 """
 
 from argparse import ArgumentParser
@@ -214,7 +214,7 @@ def main() -> None:
     parser.add_argument("materials", type=Path, help="folder with each ambientCG material extracted by name")
     parser.add_argument("--out", type=Path, default=Path(__file__).parent)
     parser.add_argument("--only", nargs="+", help="bake only these (cloth, leather, mail, plate, jewelry, edge)")
-    parser.add_argument("--format", choices=FORMATS, default="blp")
+    parser.add_argument("--format", choices=FORMATS, default="png")
     args = parser.parse_args()
     wanted = set(args.only or [*MATERIALS, "jewelry", "edge"])
     patches = noise()

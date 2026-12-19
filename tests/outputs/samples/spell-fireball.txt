@@ -72,4 +72,4 @@ text at 19,236 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Cast Time"
 text at 265,236 w=24 size=11 rgb=0.82,0.78,0.71 "15.0"
 text at 19,251 w=234 size=11 rgb=0.82,0.78,0.71 "Damage per Mana"
 text at 265,251 w=24 size=11 rgb=0.82,0.78,0.71 "0.75"
-texture at 0,0 0x0 rgb=1,0.43,0.11,0.5 school-fire
+texture at 0,0 0x0 rgb=1,0.43,0.11,0.5 school-fire.png

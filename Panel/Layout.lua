@@ -987,11 +987,13 @@ local MATERIAL_TILE = 512
 -- Must match EDGE_MARGIN in art/make_armor.py.
 local EDGE_MARGIN = 24
 -- Each name's file in art/: an armor type's material, jewellery's velvet, or a
--- spell school's element (art/make_schools.py).
+-- spell school's element (art/make_schools.py). PNG needs its extension: the
+-- client finds only BLP and TGA without one.
 local MATERIALS = {
-    Cloth = "armor-cloth", Leather = "armor-leather", Mail = "armor-mail", Plate = "armor-plate",
-    Jewelry = "armor-jewelry", Fire = "school-fire", Frost = "school-frost", Nature = "school-nature",
-    Shadow = "school-shadow", Arcane = "school-arcane", Holy = "school-holy",
+    Cloth = "armor-cloth.png", Leather = "armor-leather.png", Mail = "armor-mail.png", Plate = "armor-plate.png",
+    Jewelry = "armor-jewelry.png", Fire = "school-fire.png", Frost = "school-frost.png",
+    Nature = "school-nature.png", Shadow = "school-shadow.png", Arcane = "school-arcane.png",
+    Holy = "school-holy.png",
 }
 
 -- The material tiled over the panel under a 9-sliced edge fade; tint colors a

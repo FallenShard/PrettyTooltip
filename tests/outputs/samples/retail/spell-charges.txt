@@ -79,4 +79,4 @@ text at 19,171 w=246 size=12 rgb=0.92,0.87,0.76 "Blasts the enemy for |cffFF9960
 texture at 19,192 246x1 rgb=0.7,0.301,0.077,0.45 WHITE8X8
 text at 19,201 w=204.5 size=11 rgb=0.82,0.78,0.71 "Damage per Second"
 text at 235.5,201 w=29.5 size=11 rgb=0.82,0.78,0.71 "633.3"
-texture at 0,0 0x0 rgb=1,0.43,0.11,0.5 school-fire
+texture at 0,0 0x0 rgb=1,0.43,0.11,0.5 school-fire.png

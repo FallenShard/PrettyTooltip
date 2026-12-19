@@ -31,4 +31,4 @@ text at 19,122 w=270 size=12 rgb=0.92,0.87,0.76 "Hammer down your enemy with the
 text at 19,169 w=270 size=12 rgb=0.92,0.87,0.76 "Additionally, calls down Empyrean Hammers from the sky to strike |cffFBCF743|r nearby enemies for |cffFBCF74466|r Holy damage each."
 text at 19,216 w=270 size=12 rgb=0.92,0.87,0.76 "|cFFFFFFFFCosts |cffFBCF745|r Holy Power."
 text at 19,235 w=270 size=11 rgb=0.6,0.6,0.63 "Spell ID: 427445"
-texture at 0,0 0x0 rgb=0.98,0.73,0.22,0.5 school-holy
+texture at 0,0 0x0 rgb=0.98,0.73,0.22,0.5 school-holy.png

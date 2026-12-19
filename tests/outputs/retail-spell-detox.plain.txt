@@ -59,4 +59,4 @@ text at 221.5,87 w=67.5 size=9 rgb=0.6,0.57,0.52 "RANGE"
 texture at 222,72 1x26 rgb=0.3,0.48,0.168,0.5 WHITE8X8
 text at 19,106 w=270 size=12 rgb=0.92,0.87,0.76 "Removes all Poison and Disease effects from the target."
 text at 19,139 w=270 size=11 rgb=0.6,0.6,0.63 "Spell ID: 218164"
-texture at 0,0 0x0 rgb=0.5,0.8,0.28,0.5 school-nature
+texture at 0,0 0x0 rgb=0.5,0.8,0.28,0.5 school-nature.png

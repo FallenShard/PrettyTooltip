@@ -83,3 +83,14 @@ def every_addon_file(root: Path = ROOT) -> list[str]:
     for name in TOCS:
         files += [path for path in every_file(entries(read(name, root)), root) if path not in files]
     return files
+
+
+TEXTURE_PATTERNS = ("*.tga", "*.blp", "*.png")
+# Must match .pkgmeta's ignore list: the CurseForge avatar.
+UNPACKAGED_ART = {"logo-400.png"}
+
+
+def every_texture(root: Path = ROOT) -> list[str]:
+    """Every texture in art/ that the package carries, as a path from root."""
+    return sorted(path.relative_to(root).as_posix() for pattern in TEXTURE_PATTERNS
+                  for path in (root / "art").glob(pattern) if path.name not in UNPACKAGED_ART)

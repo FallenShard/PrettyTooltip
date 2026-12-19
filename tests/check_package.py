@@ -62,7 +62,7 @@ def check_contents(archive: ZipFile) -> tuple[dict[str, list[str]], dict[str, st
         entries_by_toc[name] = entries
     required = set(TOCS) | {"LICENSE"}
     required |= {toc.split(entry)[0] for entries in entries_by_toc.values() for entry in entries}
-    required |= {path.relative_to(ROOT).as_posix() for pattern in ("*.tga", "*.blp") for path in (ROOT / "art").glob(pattern)}
+    required |= set(toc.every_texture(ROOT))
     missing = sorted(required - files)
     if missing:
         raise ValueError("missing packaged files (case-sensitive): " + ", ".join(missing))
