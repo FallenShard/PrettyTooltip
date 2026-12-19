@@ -24,6 +24,13 @@ return function(test)
         { "+15% Ranged Attack Speed" })
     test.check("enUS: ranged hit chance",
         stats.rewrite("Equip: Improves your chance to hit with ranged weapons by 1.0%."), { "+1.0% Ranged Hit Chance" })
+    test.check("enUS: haste in percent",
+        stats.rewrite("Equip: Increases your attack speed and casting speed by 1.0%."), { "+1.0% Haste" })
+    test.check("enUS: haste lost, a negative stat",
+        stats.rewrite("Equip: Decreases your attack speed and casting speed by 2.5%."), { "-2.5% Haste" })
+    test.check("enUS: haste read back as a stat", key(stats.read("+1.0% Haste")), { "HASTE", "+", "1.0" })
+    test.check("enUS: haste colored as attack", select(2, stats.styleStat("+1.0% Haste", true, false)),
+        "|cffFAA365+1.0%|r |cffF7C5A5Haste|r")
     test.check("enUS: feral attack power colored as attack",
         select(2, stats.styleStat("+420 Feral Attack Power", true, false)), "|cffFAA365+420|r |cffF7C5A5Feral Attack Power|r")
     test.check("enUS: a resistance line", key(stats.read("+5 Fire Resistance")), { "RESISTANCE", "+", "5", "Fire" })
@@ -44,6 +51,8 @@ return function(test)
     test.check("deDE: healing and damage, in their order", stats.rewrite("Anlegen: Erh\195\182ht durch s\195\164mtliche"
         .. " Zauber und magische Effekte verursachte Heilung um bis zu 20 und den verursachten Schaden um bis zu 10."),
         { "+20 Healing Power", "+10 Spell Damage Power" })
+    test.check("deDE: haste in percent",
+        stats.rewrite("Anlegen: Erh\195\182ht Euer Angriffs- und Zaubertempo um 1.0%."), { "+1.0% Tempo" })
     test.check("deDE: a decimal comma, not a group", key(stats.read("+1,5% Ausdauer")), { "STAMINA", "+", "1,5" })
     test.check("deDE: school damage colored", stats.styleDamage("64 - 120 Schattenschaden", true),
         "|cffC174FF64 - 120|r |cffC9A2EESchattenschaden|r")

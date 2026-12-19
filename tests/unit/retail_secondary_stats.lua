@@ -1,4 +1,4 @@
--- Retail prints its secondary stats by their short names, "+120 Haste", which
+-- Retail prints its secondary stats by their short names, "+120 Mastery", which
 -- Classic's stat names never read. Each is a stat of its own on retail, in a
 -- color the style editor sets, under a style part of its own.
 return function(test)
@@ -56,5 +56,5 @@ return function(test)
 
     -- Forever keeps Classic's stats alone.
     ns = test.load(files(false), capture)
-    test.check("Forever reads no retail rating", ns.Stats.read("+70 Haste"), nil)
+    test.check("Forever reads no retail rating", ns.Stats.read("+70 Mastery"), nil)
 end

@@ -96,6 +96,8 @@ local STATS = {
     HIT_RATING = { category = "Attack", name = L["Hit Rating"] },
     CRIT_RATING = { category = "Attack", name = L["Critical Strike Rating"] },
     HASTE_RATING = { category = "Attack", name = L["Haste Rating"] },
+    -- Forever's attack and casting speed; retail's rating replaces it.
+    HASTE = { category = "Attack", name = mod("HASTE_RATING_SHORT"), percent = true },
     EXPERTISE_RATING = { category = "Attack", name = L["Expertise Rating"] },
     ENEMY_DODGE_PARRY = { category = "Attack", name = L["Enemy Dodge/Parry Reduction"], percent = true },
     -- The same stat by the character sheet's name, which Forever shows in percent too.
@@ -369,6 +371,8 @@ for _, entry in ipairs({
 end
 rule(itemStat("EXPERTISE_PCT_INCREASE"), "ENEMY_DODGE_PARRY")
 rule(itemStat("EXPERTISE_PCT_DECREASE"), "ENEMY_DODGE_PARRY", { sign = "-" })
+rule(itemStat("HASTE_PCT_INCREASE"), "HASTE")
+rule(itemStat("HASTE_PCT_DECREASE"), "HASTE", { sign = "-" })
 for _, school in ipairs(SCHOOLS) do
     rule(itemStat(school:upper() .. "_DAMAGE_INCREASE"), "SCHOOL_SPELL_DAMAGE", { school = school })
 end
