@@ -11,6 +11,7 @@ Soft noise patches, which keep the material from reading as an even fill,
 are baked into each material's alpha. A material smaller than NOISE_SIZE is
 repeated up to it first, so the patches keep one size on every material. As
 a tiled mask texture, the client drew the noise with hard straight steps.
+Mail is also dimmed unevenly, its glints most, so its rings don't all shine alike.
 armor-jewelry.png, for necks, rings, and trinkets, is crushed velvet
 (Carpet016, recolored midnight blue) with sweeping arcs of gold thread, colored
 from Metal042A, each casting a thin shadow down and left.
@@ -48,6 +49,8 @@ MIDNIGHT = (.20, .24, .55)
 # The texels the noise repeats over, a unit each in the addon (MATERIAL_TILE
 # in Panel/Layout.lua must match).
 NOISE_SIZE = 512
+# Mail brighter than this counts as a glint, which uneven_light dims on its own.
+GLINT_LEVEL = .25
 # The edge mask's size, and the texels it fades over; the addon's slice margins must match.
 EDGE_SIZE, EDGE_MARGIN = 64, 24
 
@@ -164,6 +167,17 @@ def with_noise(image, patches):
     return Image.fromarray((pixels * 255 + .5).astype(np.uint8), "RGBA")
 
 
+def uneven_light(image):
+    """Dim the mail in broad patches, its glints most, so the rings don't all shine alike."""
+    pixels = np.asarray(image, float) / 255
+    base = smoothstep((perlin(NOISE_SIZE, 3, 41, octaves=3) + .5) / 1.0)[..., None]
+    shine = smoothstep((perlin(NOISE_SIZE, 4, 57, octaves=3) + .3) / .9)[..., None]
+    color = pixels[..., :3]
+    glint = np.maximum(color - GLINT_LEVEL, 0)
+    pixels[..., :3] = (color - glint) * (.7 + .35 * base) + glint * (.15 + .85 * shine)
+    return Image.fromarray((pixels * 255 + .5).astype(np.uint8), "RGBA")
+
+
 def wrapped_blur(values, radius):
     """A Gaussian blur that wraps around the edges, so a tile stays a tile."""
     size = values.shape[0]
@@ -220,7 +234,10 @@ def main() -> None:
     patches = noise()
     for name, settings in MATERIALS.items():
         if name in wanted:
-            save(with_noise(bake(args.materials, *settings), patches), args.out / f"armor-{name}", args.format)
+            image = with_noise(bake(args.materials, *settings), patches)
+            if name == "mail":
+                image = uneven_light(image)
+            save(image, args.out / f"armor-{name}", args.format)
     if "jewelry" in wanted:
         save(jewelry(args.materials, patches), args.out / "armor-jewelry", args.format)
     if "edge" in wanted:
