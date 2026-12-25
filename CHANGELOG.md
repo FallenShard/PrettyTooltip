@@ -1,3 +1,15 @@
+# PrettyTooltip 1.5.8
+
+## Tooltips
+
+- Armor and spell school textures are now lossless, and smaller.
+
+## Items
+
+- Active set bonuses now always show the number of pieces they need, as **(2)**. Forever only.
+- Attack and casting speed on items now shows as a stat, **+1.0% Haste**.
+- The mail **Armor Texture** is a bit darker and less uniform.
+
 # PrettyTooltip 1.5.7
 
 ## Tooltips
