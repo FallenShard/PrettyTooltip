@@ -51,6 +51,7 @@ local dataSets = {
     nodeNames = false, -- Data/NodeNames.lua
     nodeSkills = false, -- Data/NodeSkills.lua
     skinningLoot = false, -- Data/Skinning.lua
+    setBonuses = false, -- Data/SetBonuses.lua
 }
 function ns.provideData(name)
     assert(dataSets[name] ~= nil, "no data set named " .. tostring(name))

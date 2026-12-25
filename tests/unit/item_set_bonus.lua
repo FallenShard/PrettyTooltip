@@ -1,6 +1,6 @@
 -- A set's bonuses stay with the set: the game drops an active bonus's count
--- ("Set: +8 All Resistances."), which is known again when the pieces worn
--- leave no doubt, and left out when they do. Lightforge Gauntlets as the game
+-- ("Set: +8 All Resistances."), which is known again from the set's data, or
+-- without it when the pieces worn leave no doubt, and left out when they do. Lightforge Gauntlets as the game
 -- shows them, from /ptip dump.
 return function(test)
     local LINE = { None = 0, ItemName = 1, DisabledLine = 2 }
@@ -8,11 +8,15 @@ return function(test)
     local SET, GREEN, BLUE = { r = 1, g = 1, b = .59, a = 1 }, { r = 0, g = 1, b = 0, a = 1 }, { r = 0, g = .44, b = .87, a = 1 }
 
     -- Each line { text, color, type }.
-    local function read(lines)
+    local function read(lines, setID)
         local capture = { client = { locale = "enUS" },
             enums = { TooltipDataType = { Item = 0 }, TooltipDataLineType = LINE },
             calls = { UnitLevel = { player = { n = 1, 60 } } },
             data = { type = 0, id = 16724, quality = 3, lines = {} }, lines = {} }
+        if setID then
+            capture.calls["C_Item.GetItemInfo"] = { ["16724"] = { n = 18, "Lightforge Gauntlets", nil, 3, 63, 54, "Armor",
+                "Plate", 1, "INVTYPE_HAND", 132938, 9000, 4, 4, 1, 0, setID, false, "" } }
+        end
         for index, line in ipairs(lines) do
             capture.data.lines[index] = { type = line[3] or (index == 1 and LINE.ItemName or LINE.None), lineIndex = index,
                 leftText = line[1], leftColor = line[2] }
@@ -20,7 +24,7 @@ return function(test)
         end
         local ns, world = test.load({ "Core/Util.lua", "Core/Palette.lua", "Core/Settings.lua",
             "Locale/Locale.lua", "Locale/English.lua", "Game/Game.lua",
-            "Game/TooltipData.lua", "Data/Stats.lua", "Panel/Layout.lua", "Tooltips/Item.lua" }, capture)
+            "Game/TooltipData.lua", "Data/Stats.lua", "Data/SetBonuses.lua", "Panel/Layout.lua", "Tooltips/Item.lua" }, capture)
         return ns.TooltipTypes[0].read(world.main, capture.data, ns.Game), ns
     end
 
@@ -86,4 +90,21 @@ return function(test)
         { 3, "Reduces the cooldown of your Hammer of Justice by 10 sec.", true },
         { 6, "+20 Stamina.", false },
     })
+
+    -- Lieutenant Commander's Aegis (401) has bonuses for 2, 4, and 6 pieces: three worn alone would not say
+    -- whether the active one needs two or three.
+    local AEGIS = { "Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects.",
+        "Reduces the cooldown of your Hammer of Justice by 10 sec.", "+20 Stamina." }
+    model, ns = read(gauntlets(3, { AEGIS[1] }, { { 4, AEGIS[2] }, { 6, AEGIS[3] } }), 401)
+    test.check("an active bonus's count comes from the set's data", bonuses(ns, model), {
+        { 2, "+44 Healing Power", true },
+        { 2, "+15 Spell Damage Power", true },
+        { 4, AEGIS[2], false },
+        { 6, AEGIS[3], false },
+    })
+    model, ns = read(gauntlets(6, AEGIS, {}), 401)
+    test.check("a complete set has every count",
+        { bonuses(ns, model)[1][1], bonuses(ns, model)[3][1], bonuses(ns, model)[4][1] }, { 2, 4, 6 })
+    model, ns = read(gauntlets(3, { AEGIS[1] }, { { 5, AEGIS[2] }, { 6, AEGIS[3] } }), 401)
+    test.check("data that doesn't fit the tooltip is not used", bonuses(ns, model)[1][1], false)
 end

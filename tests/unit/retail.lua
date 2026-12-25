@@ -10,8 +10,8 @@ return function(test)
     -- The files only Forever's .toc loads; the first two have retail stand-ins.
     local FOREVER_ONLY = { "Data/Schools.lua", "Data/Imbues.lua", "Data/Disenchant.lua", "Data/Nodes.lua",
         "Data/NodeNames.lua", "Data/NodeSkills.lua", "Data/Skinning.lua", "Data/SpellParts.lua",
-        "Data/Coefficients.lua" }
-    local DATA_SETS = { "disenchant", "coefficients", "nodeLoot", "nodeNames", "nodeSkills", "skinningLoot" }
+        "Data/Coefficients.lua", "Data/SetBonuses.lua" }
+    local DATA_SETS = { "disenchant", "coefficients", "nodeLoot", "nodeNames", "nodeSkills", "skinningLoot", "setBonuses" }
 
     local fromRetail = {}
     for _, file in ipairs(test.tocs.forever) do
@@ -63,7 +63,7 @@ return function(test)
     local ns, world = start(test.tocs.retail)
     test.check("retail is flagged", ns.IsRetail(), true)
     test.check("retail starts the addon", #world.postCalls[0] > 0, true)
-    test.check("retail has none of Forever's data", dataSets(ns), { false, false, false, false, false, false })
+    test.check("retail has none of Forever's data", dataSets(ns), { false, false, false, false, false, false, false })
     test.check("an unknown data set stops the load", pcall(ns.hasData, "nodeLot"), false)
     -- Retail's IDs and names, not Forever's: Frostbolt is 116 on retail, a rank
     -- of it on Forever is 7322; Chaos Bolt, of every school, has none.
@@ -83,7 +83,7 @@ return function(test)
 
     ns = start(test.tocs.forever)
     test.check("Forever is not flagged", { ns.IsRetail(), ns.Retail }, { false })
-    test.check("Forever has its data", dataSets(ns), { true, true, true, true, true, true })
+    test.check("Forever has its data", dataSets(ns), { true, true, true, true, true, true, true })
     test.check("Forever's spell schools", { ns.spellSchool(nil, 7322), ns.spellSchool(nil, 116) }, { "Frost", "Frost" })
     test.check("Forever's imbues", { ns.imbues[1] ~= nil, ns.imbues[5401] }, { true, nil })
     test.check("Forever knows Classic nodes", ns.objectYield("Copper Vein"), 2770)

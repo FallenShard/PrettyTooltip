@@ -1025,16 +1025,39 @@ local function addSellPrice(read, itemInfo)
     end
 end
 
--- Bonuses come in count order, active ones first, and a set's first bonus needs
--- two pieces. When the counts from two to the pieces worn are as many as the
--- active bonuses without one, each of those counts is known.
-local function countActiveBonuses(item)
+-- The pieces each listed bonus needs, from the set's own data; nil when that
+-- doesn't fit what the tooltip shows, as after a hotfix.
+local function setBonusCounts(item, game)
+    if not ns.hasData("setBonuses") then return end
+    local info = game.itemInfo(item.link)
+    local known = info and info.setID and ns.setBonusPieces[info.setID]
+    if not known then return end
+    local counts = {}
+    for pieces in known:gmatch("%d+") do counts[#counts + 1] = tonumber(pieces) end
+    if #counts ~= #item.setBonuses then return end
+    for index, bonus in ipairs(item.setBonuses) do
+        if bonus.pieces and bonus.pieces ~= counts[index]
+            or bonus.active and counts[index] > item.setWorn then return end
+    end
+    return counts
+end
+
+-- Bonuses come in count order, active ones first. Without the set's data, its
+-- first bonus is taken to need two pieces: when the counts from two to the
+-- pieces worn are as many as the active bonuses without one, each is known.
+local function countActiveBonuses(item, game)
     if not item or not item.setWorn then return end
     local uncounted = {}
     for _, bonus in ipairs(item.setBonuses) do
         if not bonus.pieces and bonus.active then uncounted[#uncounted + 1] = bonus end
     end
-    if #uncounted == 0 or #uncounted ~= item.setWorn - 1 then return end
+    if #uncounted == 0 then return end
+    local counts = setBonusCounts(item, game)
+    if counts then
+        for index, bonus in ipairs(item.setBonuses) do bonus.pieces = counts[index] end
+        return
+    end
+    if #uncounted ~= item.setWorn - 1 then return end
     for index, bonus in ipairs(uncounted) do bonus.pieces = index + 1 end
 end
 
@@ -1085,8 +1108,8 @@ local function readModel(tooltip, data, game)
     if not model.name or model.name == "" then return end
     if not readAppended(read) then return end
     findPair(read)
-    countActiveBonuses(model)
-    countActiveBonuses(model.created)
+    countActiveBonuses(model, game)
+    countActiveBonuses(model.created, game)
     rewordBonuses(model)
     rewordBonuses(model.created)
     -- Crafted gear can need a profession too; only a recipe teaches.

@@ -37,6 +37,7 @@ Data\Nodes.lua
 Data\NodeNames.lua
 Data\NodeSkills.lua
 Data\Skinning.lua
+Data\SetBonuses.lua
 Data\SpellParts.lua
 Data\Coefficients.lua
 Tooltips\Item.lua

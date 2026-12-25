@@ -38,10 +38,10 @@ end
 function game.itemInfo(item)
     if isSecret(item) then return end
     if not (item and C_Item and C_Item.GetItemInfo) then return end
-    local ok, name, link, quality, _, _, _, _, _, _, icon, price = pcall(C_Item.GetItemInfo, item)
+    local ok, name, link, quality, _, _, _, _, _, _, icon, price, _, _, _, _, setID = pcall(C_Item.GetItemInfo, item)
     if not ok then return end
     return { name = readable(name), link = readable(link), quality = readable(quality), icon = readable(icon),
-        price = readable(price) }
+        price = readable(price), setID = readable(setID) }
 end
 
 -- The item's id, type and subtype names, equip slot, and class and subclass
