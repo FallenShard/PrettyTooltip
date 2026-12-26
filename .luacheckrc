@@ -73,7 +73,7 @@ read_globals = {
     "SPELL_RECAST_TIME_CHARGES_SEC", "SPELL_RECAST_TIME_CHARGES_MIN", "SPELL_RECAST_TIME_CHARGES_HOURS",
     "SPELL_RECAST_TIME_CHARGES_DAYS", "SPELL_MAX_CHARGES", "SPELL_RECHARGE_TIME", "SPELL_RECHARGE_TIME_SEC",
     "SPELL_RECAST_TIME_MIN", "SPELL_RECAST_TIME_HOURS", "SPELL_RECAST_TIME_DAYS", "SPELL_DURATION_SEC",
-    "SPELL_DURATION_MIN", "SPELL_DURATION_HOURS", "SPELL_DURATION_DAYS", "SPELL_RANGE", "SPELL_RANGE_DUAL", "MELEE_RANGE", "SPELL_PASSIVE",
+    "SPELL_DURATION_MIN", "SPELL_DURATION_HOURS", "SPELL_DURATION_DAYS", "SPELL_RANGE", "MELEE_RANGE", "SPELL_PASSIVE",
     "SPELL_REAGENTS", "SPELL_TOTEMS", "ITEM_COOLDOWN_TIME", "SPELL_EQUIPPED_ITEM", "SPELL_REQUIRED_FORM",
     "TOOLTIP_TALENT_RANK", "TOOLTIP_TALENT_NEXT_RANK", "NEXT_RANK_COLON", "TOOLTIP_TALENT_PREREQ",
     "TOOLTIP_TALENT_TIER_POINTS", "TOOLTIP_UNIT_LEVEL", "TOOLTIP_UNIT_LEVEL_TYPE", "TOOLTIP_UNIT_LEVEL_RACE",
@@ -95,9 +95,9 @@ read_globals = {
     "TooltipDataProcessor", "TooltipComparisonManager", "GameTooltip_ShowCompareItem", "Enum",
     -- Game state
     "C_Item", "C_Spell", "C_Texture", "C_AddOns", "C_AddOnProfiler", "C_QuestLog", "C_UnitAuras", "C_Timer", "C_CurrencyInfo",
-    "C_PaperDollInfo", "C_TransmogCollection", "C_PetJournal", "GetWeaponEnchantInfo", "GetInventoryItemTexture",
+    "C_PaperDollInfo", "GetWeaponEnchantInfo", "GetInventoryItemTexture",
     "GetLocale", "GetBuildInfo", "GetAddOnMetadata", "GetTime", "IsAltKeyDown", "IsControlKeyDown", "IsShiftKeyDown", "InCombatLockdown",
-    "GetSpellInfo", "GetSpellDescription", "GetSpellTexture", "GetSpellBonusDamage", "GetSpellBonusHealing", "UnitStat", "GetMacroInfo", "GetMacroIndexByName",
+    "GetSpellInfo", "GetSpellDescription", "GetSpellTexture", "GetSpellBonusDamage", "GetSpellBonusHealing", "GetMacroInfo", "GetMacroIndexByName",
     "IsPlayerSpell", "C_ClassTalents", "C_Traits",
     "GetNumMacros", "GetMacroSpell", "GetMacroItem", "MAX_ACCOUNT_MACROS", "GetPetActionInfo",
     "NumTaxiNodes", "TaxiNodeName", "TaxiNodeCost", "TaxiNodeGetType", "TaxiNodeOnButtonEnter",
@@ -115,4 +115,15 @@ read_globals = {
     "C_SpecializationInfo", "GetNumSpecializationsForClassID", "GetSpecializationInfoForClassID",
     -- Other addons, used when installed
     "LibStub", "Auctionator", "QuestieLoader", "DialogueUI_DB",
+    -- Midnight Ratings integration and Retail stat constants.
+    "MidnightRatingsDB",
+    "IsAddOnLoaded",
+    "CR_CRIT_MELEE",
+    "CR_HASTE_MELEE",
+    "CR_MASTERY",
+    "CR_VERSATILITY_DAMAGE_DONE",
+    "ITEM_MOD_CRIT_RATING_SHORT",
+    "ITEM_MOD_HASTE_RATING_SHORT",
+    "ITEM_MOD_MASTERY_RATING_SHORT",
+    "ITEM_MOD_VERSATILITY",
 }
