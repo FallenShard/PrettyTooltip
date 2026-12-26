@@ -239,6 +239,8 @@ local function finishComparison(tooltip, panel, deferFit)
         or not showsDataType(tooltip, panel) or showsOriginal(panel) then
         panel.comparisonPending = nil
         panel.comparisonFitPending = nil
+        -- A refill can bring the panel back for a tooltip that then never shows.
+        if util.call(tooltip.IsShown, tooltip) == false then panel:Hide() end
         return
     end
     local key, valid = keyOf(TooltipTypes[panel.dataType], tooltip, panel.data)
@@ -338,9 +340,12 @@ local function scheduleRestore(tooltip)
         panel:Hide()
     end
     if panel.data and panel.data.fromLines then panel.data = nil end
+    -- Hidden this frame: a comparison is cleared again before its refill.
+    local hiddenNow = isComparison(tooltip) and panel.restorePending and panel.hiddenToken == panel.refreshToken
     panel.restorePending = true
     panel.contentPending = nil
     panel.refreshToken = (panel.refreshToken or 0) + 1
+    if hiddenNow then panel.hiddenToken = panel.refreshToken end
     if next(restoring) == nil then C_Timer.After(0, restoreQueued) end
     restoring[tooltip] = panel.refreshToken
 end
@@ -432,9 +437,10 @@ function onTooltipData(dataType, tooltip, data, handedOver)
     local previousKey, previousDataType = panel.key, panel.dataType
     local key, valid = keyOf(TooltipTypes[dataType], tooltip, data)
     if not valid then restoreNative(tooltip); return end
-    -- DialogueUI hides its reward tooltip before each .2 s refill. Hidden earlier
-    -- this frame, the same item keeps its completed panel; drawn now, it would
-    -- miss rows other addons append after this call. Units return their health bar on hide.
+    -- DialogueUI hides its reward tooltip before each .2 s refill, and a bag
+    -- button's refresh hides the comparisons. Hidden earlier this frame, the
+    -- same item keeps its completed panel; drawn now, it would miss rows other
+    -- addons append after this call. Units return their health bar on hide.
     local refill = panel.restorePending and panel.hiddenToken == panel.refreshToken
         and dataType == Enum.TooltipDataType.Item and dataType == previousDataType
         and key ~= nil and key == previousKey and panel.renderedDataType == dataType
@@ -580,6 +586,12 @@ function onTooltipData(dataType, tooltip, data, handedOver)
         if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
         if not panel.nativeAlpha then restoreNative(tooltip); return end
         tooltip:SetAlpha(0)
+        -- The client can fill comparisons past the manager's hooks, leaving
+        -- them to the next frame's check: until then the old panel stands.
+        if refill then
+            native.followParent(tooltip, panel)
+            panel:Show()
+        end
         panel.comparisonFitPending = nil
         panel.comparisonPending = true
         if not panel.comparisonCheckQueued then

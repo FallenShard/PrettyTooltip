@@ -132,7 +132,7 @@ return function(test)
         steady = steady and top == stable and panel:GetTop() == top
     end
     test.check("25 repeated auction fills each need one completed read and render", { reads, renders }, { 26, 26 })
-    test.check("25 refills with comparisons have no partial render overhead", { totalReads, totalRenders }, { 78, 78 })
+    test.check("25 refills never redraw the unchanged comparisons", { totalReads, totalRenders }, { 28, 28 })
     test.check("repeated auction fills never move the top on the following frame", steady, true)
     extraRows = 1
     AuctionHouseUtil.SetAuctionHouseTooltip(row)
