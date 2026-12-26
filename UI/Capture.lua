@@ -169,6 +169,9 @@ local function recordUnit(record, tooltip, data)
         for _, name in ipairs(UNIT_FUNCTIONS) do record(name, _G[name], unit) end
         record("UnitReaction", UnitReaction, unit, "player")
         record("UnitIsUnit", UnitIsUnit, unit, "player")
+        record("UnitCanAttack", UnitCanAttack, "player", unit)
+        record("C_PlayerInfo.GetContentDifficultyCreatureForPlayer",
+            C_PlayerInfo and C_PlayerInfo.GetContentDifficultyCreatureForPlayer, unit)
     end
 end
 
@@ -287,6 +290,7 @@ local function recordPlayer(record)
         end
     end
     for level = 1, 63 do record("GetQuestDifficultyColor", GetQuestDifficultyColor, level) end
+    for difficulty = 0, 4 do record("GetDifficultyColor", GetDifficultyColor, difficulty) end
     for _, addon in ipairs(ADDONS) do record("C_AddOns.GetAddOnInfo", C_AddOns and C_AddOns.GetAddOnInfo, addon) end
 end
 
@@ -365,6 +369,7 @@ local OPTIONAL = {
     "C_Spell.GetSpellName", "C_UnitAuras.GetAuraDataByIndex", "C_UnitAuras.GetAuraDataByAuraInstanceID",
     "C_QuestLog.IsOnQuest", "C_QuestLog.IsQuestFlaggedCompleted", "C_CurrencyInfo.GetCoinTextureString",
     "GetMacroInfo", "GetMacroIndexByName", "GetNumMacros", "GetMacroSpell", "GetMacroItem", "GetPetActionInfo",
+    "UnitCanAttack", "C_PlayerInfo.GetContentDifficultyCreatureForPlayer", "GetDifficultyColor",
 }
 
 local function present()

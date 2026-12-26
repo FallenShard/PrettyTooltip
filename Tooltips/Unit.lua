@@ -121,10 +121,11 @@ local function unitColor(unit, game)
     return reaction and REACTION[reaction]
 end
 
--- Asked while drawing, until Phase 5 moves it into the model.
-local function levelColor(level)
-    if level == -1 then return UNMET_COLOR end
-    return ns.Game.difficultyColor(level)
+-- A quest's color for the level stands in when the unit's own is unknown, as
+-- for the editor's samples.
+local function levelColor(model)
+    if model.level == -1 then return UNMET_COLOR end
+    return model.levelColor or ns.Game.difficultyColor(model.level)
 end
 
 -- Skinning a corpse: the skill a creature's level needs, as Classic sets it,
@@ -207,6 +208,7 @@ local function completeModel(model, unit, game, tooltip, data)
     if unit then
         model.isPlayer = game.unitIsPlayer(unit)
         model.level = game.unitLevel(unit)
+        model.levelColor = game.unitLevelColor(unit)
         if model.isPlayer then
             local name, realm = game.unitNameRealm(unit)
             model.plainName = type(name) == "string" and name ~= "" and name or nil
@@ -415,7 +417,7 @@ local function infoText(model, plated)
     else
         local level = model.level
         local levelText = level == -1 and "??" or tostring(level)
-        local color = levelColor(level)
+        local color = levelColor(model)
         if color then levelText = "|cff" .. hex(color) .. levelText .. "|r" end
         info = trim(util.fill(TOOLTIP_UNIT_LEVEL_RACE, levelText, what))
     end
@@ -594,7 +596,7 @@ local function unitView(panel, model, healthBar)
         iconSize = ICON_SIZE,
         portrait = hasIcon and model.unit or nil,
         badge = plate,
-        badgeColor = model.level and levelColor(model.level),
+        badgeColor = model.level and levelColor(model),
         header = header,
         sections = sections,
     }

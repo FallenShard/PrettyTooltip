@@ -115,7 +115,8 @@ The second column says what can go wrong: **Secret** marks a value the client ca
 | `UnitExists`, `UnitGUID`, `UnitTokenFromGUID`, `UnitName`, `UnitLevel`, `UnitEffectiveLevel`, `UnitClass`, `UnitRace`, `UnitFactionGroup`, `UnitReaction`, `UnitIsUnit`, `UnitIsPlayer`, `UnitIsTapDenied`, `UnitIsPVP`, `UnitIsDeadOrGhost`, `UnitIsAFK`, `UnitIsDND`, `UnitCreatureType`, `UnitClassification`, `GetGuildInfo` | **Secret** for some units, mostly in combat | Unit panels: name, level, class color, badges, reaction, guild (Game). All through `util.call`; a secret result reads as missing. |
 | `UnitHealth`, `UnitHealthMax` | **Secret** in Forever | Not used by the panels. Recorded by `/ptip capture` in debug builds only, results guarded. |
 | `C_UnitAuras.GetAuraDataByIndex`, `C_UnitAuras.GetAuraDataByAuraInstanceID` | **Secret** (fields such as stacks, duration, and expiration) | Aura panels (Game, Aura). Fields read through `readable` and `util.number`. |
-| `GetQuestDifficultyColor` | **Secret** in principle | Level colors on units and quests. |
+| `GetQuestDifficultyColor` | **Secret** in principle | Level colors on quests, and on units whose own color is unknown. |
+| `UnitCanAttack`, `C_PlayerInfo.GetContentDifficultyCreatureForPlayer`, `GetDifficultyColor` | The first two take secret arguments only untainted and document no secret results; the last is Blizzard Lua that only looks a color up | A unit's level color (Game), as the target frame picks it. All through `util.call`; a hidden answer falls back to the quest color. |
 
 ### Spells, items, quests, and other game data
 

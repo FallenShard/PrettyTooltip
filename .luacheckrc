@@ -95,7 +95,7 @@ read_globals = {
     "TooltipDataProcessor", "TooltipComparisonManager", "GameTooltip_ShowCompareItem", "Enum",
     -- Game state
     "C_Item", "C_Spell", "C_Texture", "C_AddOns", "C_AddOnProfiler", "C_QuestLog", "C_UnitAuras", "C_Timer", "C_CurrencyInfo",
-    "C_PaperDollInfo", "C_TransmogCollection", "C_PetJournal", "GetWeaponEnchantInfo", "GetInventoryItemTexture",
+    "C_PaperDollInfo", "C_TransmogCollection", "C_PetJournal", "C_PlayerInfo", "GetWeaponEnchantInfo", "GetInventoryItemTexture",
     "GetLocale", "GetBuildInfo", "GetAddOnMetadata", "GetTime", "IsAltKeyDown", "IsControlKeyDown", "IsShiftKeyDown", "InCombatLockdown",
     "GetSpellInfo", "GetSpellDescription", "GetSpellTexture", "GetSpellBonusDamage", "GetSpellBonusHealing", "UnitStat", "GetMacroInfo", "GetMacroIndexByName",
     "IsPlayerSpell", "C_ClassTalents", "C_Traits",
@@ -104,11 +104,11 @@ read_globals = {
     "TAXINODEYOUAREHERE", "UpdateAddOnMemoryUsage", "GetAddOnMemoryUsage", "GetPhysicalScreenSize", "PixelUtil",
     "NUM_PET_ACTION_SLOTS",
     "GetSkillLineInfo", "GetNumSkillLines", "GetProfessions", "GetProfessionInfo",
-    "GetQuestDifficultyColor", "GetGuildInfo", "GetCoinTextureString", "BreakUpLargeNumbers",
+    "GetQuestDifficultyColor", "GetDifficultyColor", "GetGuildInfo", "GetCoinTextureString", "BreakUpLargeNumbers",
     "UnitName", "UnitExists", "UnitGUID", "UnitTokenFromGUID", "UnitLevel", "UnitEffectiveLevel",
     "UnitClass", "UnitRace", "UnitFactionGroup", "UnitReaction", "UnitIsUnit", "UnitIsPlayer",
     "UnitHealth", "UnitHealthMax", "UnitIsTapDenied", "UnitIsPVP", "UnitIsDeadOrGhost", "UnitIsDND",
-    "UnitIsAFK", "UnitCreatureType", "UnitClassification",
+    "UnitIsAFK", "UnitCanAttack", "UnitCreatureType", "UnitClassification",
     -- The global cooldown on retail, for a spell's rates
     "UnitPowerType", "UnitSpellHaste", "GetSpellPowerCost",
     -- A class's specializations, whose names retail's player tooltips show

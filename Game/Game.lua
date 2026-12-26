@@ -468,6 +468,18 @@ function game.difficultyColor(level)
     return rgb((call(GetQuestDifficultyColor, level)))
 end
 
+-- A unit's level color, as the game's target frame picks it: gold unless the
+-- player can attack it, else by its difficulty, whose ranges differ from a
+-- quest's. nil when the game hides either.
+local PEACEFUL_LEVEL = { 1, .82, 0 }
+function game.unitLevelColor(unit)
+    local attackable = call(UnitCanAttack, "player", unit)
+    if attackable == false then return PEACEFUL_LEVEL end
+    if not (attackable and C_PlayerInfo and GetDifficultyColor) then return end
+    local difficulty = number((call(C_PlayerInfo.GetContentDifficultyCreatureForPlayer, unit)))
+    return difficulty and rgb((call(GetDifficultyColor, difficulty)))
+end
+
 -- Auras -----------------------------------------------------------------------
 
 -- An aura on a unit, by its instance ID or by its index under a filter.

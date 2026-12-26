@@ -447,7 +447,8 @@ return function(fixture, enums, report, strings)
         "C_Spell.GetSpellName", "C_UnitAuras.GetAuraDataByIndex", "C_UnitAuras.GetAuraDataByAuraInstanceID",
         "C_QuestLog.IsOnQuest", "C_QuestLog.IsQuestFlaggedCompleted", "GetMacroInfo", "GetMacroIndexByName",
         "GetNumMacros", "GetMacroSpell", "GetMacroItem", "GetPetActionInfo", "GetBindLocation",
-        "C_PetJournal.GetPetInfoByPetID",
+        "C_PetJournal.GetPetInfoByPetID", "UnitCanAttack", "C_PlayerInfo.GetContentDifficultyCreatureForPlayer",
+        "GetDifficultyColor",
     }
 
     local function install(path, fn)
