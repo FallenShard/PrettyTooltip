@@ -92,6 +92,22 @@ local function isParkedPoint(point)
         and point[4] < PARKED / 2 and point[5] < PARKED / 2
 end
 
+-- The game's opacity for its tooltip, to give back with it; nil when unreadable.
+-- One the game faded reads faded until it is shown again.
+local function takeAlpha(tooltip, panel)
+    if not panel.nativeAlpha then
+        local alpha = util.number((util.call(tooltip.GetAlpha, tooltip)))
+        panel.nativeAlpha = alpha == 0 and 1 or alpha
+    end
+    return panel.nativeAlpha
+end
+
+-- Each Show starts at the game's own opacity again.
+local function noteAlpha(tooltip, panel)
+    local alpha = panel.nativeAlpha and util.number((util.call(tooltip.GetAlpha, tooltip)))
+    if alpha and alpha > 0 then panel.nativeAlpha = alpha end
+end
+
 -- Content and Show callbacks cancel a pending dismissal before reusing a panel.
 local function cancelFade(panel)
     panel.fade = nil
@@ -143,7 +159,13 @@ end
 local function fadeOut(tooltip)
     if not util.canModify(tooltip) then return end
     local panel = panels[tooltip]
-    if not (panel and panel:IsShown() and panel.nativeAlpha and util.call(tooltip.IsShown, tooltip)) then return end
+    if not panel then return end
+    if not (panel:IsShown() and panel.nativeAlpha and util.call(tooltip.IsShown, tooltip)) then
+        -- The game's own tooltip fades but stays shown; the original-tooltip
+        -- key must not draw it again. A parked one is left alone anyway.
+        if not panel.parked then panel.data = nil end
+        return
+    end
     if panel.fade then return end
     local delay, duration = ns.fadeTiming()
     -- Pin before parking: the panel must not follow the invisible native tip.
@@ -263,6 +285,7 @@ function native.isStowed(tooltip)
     return stowed[tooltip] ~= nil
 end
 
+native.takeAlpha, native.noteAlpha = takeAlpha, noteAlpha
 native.cancelFade = cancelFade
 native.updateFade = updateFade
 native.suppressChildMouse = suppressChildMouse

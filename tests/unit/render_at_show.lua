@@ -95,11 +95,8 @@ return function(test)
 
     -- A handover outside the game's fill sees its last, stale processing info.
     local hidden = tooltip:GetScript("OnHide")
-    tooltip:Hide()
-    if hidden then hidden(tooltip) end
-    flush()
-    tooltip:Show()
-    ns.Hooks.handOver(tooltip)
+    ns.Hooks.setSuspended(true)
+    ns.Hooks.setSuspended(false)
     test.check("a handover outside a fill draws at once", { reads, panel:IsShown() }, { 4, true })
     flush()
 

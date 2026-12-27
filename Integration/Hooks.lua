@@ -134,8 +134,7 @@ local function update(tooltip, data, model)
     local ok = true
     if not model then ok, model = pcall(tooltipType.read, tooltip, data, ns.Game) end
     if not ok or not model then restoreNative(tooltip); return end
-    if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
-    if not panel.nativeAlpha then restoreNative(tooltip); return end
+    if not native.takeAlpha(tooltip, panel) then restoreNative(tooltip); return end
     -- Content extension callbacks belong inside descriptor.read/render, under
     -- their existing failure handling. Native alpha, fitting, input, and
     -- comparison lifecycle remain owned by this integration and ns.Native.
@@ -250,9 +249,10 @@ local function finishComparison(tooltip, panel, deferFit)
     else
         -- Deferred work also runs outside the protected reader/renderer;
         -- native font strings can become unreadable while it is queued.
-        if not pcall(update, tooltip, panel.data) then restoreNative(tooltip); return end
+        if not pcall(update, tooltip, panel.data) then restoreNative(tooltip) end
     end
     panel.comparisonPending = nil
+    panel.undrawnKey = not panel:IsShown() and key or nil
     if panel:IsShown() then
         panel.elapsed = 0
         panel.comparisonFitPending = true
@@ -309,10 +309,15 @@ function hooks.unchanged(tooltip)
     return panel ~= nil and panel.data ~= nil and unchanged(tooltip, panel.data, panel)
 end
 
+-- The game keeps answering IsTooltipType and GetTooltipData for content that
+-- was cleared without a Hide, so the panel must forget it.
+local function forgetContent(tooltip, panel)
+    restoreNative(tooltip)
+    panel.data = nil
+end
+
 local restoreLater = probe("timer restore", function(tooltip, panel, token)
-    if panel.refreshToken == token and panel.restorePending then
-        restoreNative(tooltip)
-    end
+    if panel.refreshToken == token and panel.restorePending then forgetContent(tooltip, panel) end
 end)
 
 -- A refresh clears every tooltip it fills; their restores share one timer.
@@ -332,7 +337,12 @@ end
 -- new item post-call replaces it in that frame.
 local function scheduleRestore(tooltip)
     local panel = panels[tooltip]
-    if not panel or panel.nativeOnly then return end
+    if not panel then return end
+    if panel.nativeOnly then
+        -- Suspended, no fill is seen to set it again.
+        if not ns.suspended then panel.data = nil end
+        return
+    end
     -- A clear during a fade is the tooltip's reuse, as by another addon's own
     -- lines (Questie's map icons): the fading panel goes, the game's tooltip returns.
     if panel.fade then
@@ -437,10 +447,10 @@ function onTooltipData(dataType, tooltip, data, handedOver)
     local previousKey, previousDataType = panel.key, panel.dataType
     local key, valid = keyOf(TooltipTypes[dataType], tooltip, data)
     if not valid then restoreNative(tooltip); return end
-    -- DialogueUI hides its reward tooltip before each .2 s refill, and a bag
-    -- button's refresh hides the comparisons. Hidden earlier this frame, the
-    -- same item keeps its completed panel; drawn now, it would miss rows other
-    -- addons append after this call. Units return their health bar on hide.
+    -- DialogueUI hides its reward tooltip, and with it the comparisons, before
+    -- each .2 s refill. Hidden earlier this frame, the same item keeps its
+    -- completed panel; drawn now, it would miss rows other addons append after
+    -- this call. Units return their health bar on hide.
     local refill = panel.restorePending and panel.hiddenToken == panel.refreshToken
         and dataType == Enum.TooltipDataType.Item and dataType == previousDataType
         and key ~= nil and key == previousKey and panel.renderedDataType == dataType
@@ -484,9 +494,12 @@ function onTooltipData(dataType, tooltip, data, handedOver)
         local function onNativeShown(shown)
             if panel.nativeOnly then return end
             if not util.canModify(shown) then return end
+            native.noteAlpha(shown, panel)
             if panel.fade then native.unpark(shown) end
             native.followParent(shown, panel)
-            if panel.restorePending or panel.comparisonPending or panel.contentPending then
+            -- A fill hands its data over before it shows the tooltip: this is plain text.
+            if panel.restorePending then return forgetContent(shown, panel) end
+            if panel.comparisonPending or panel.contentPending then
                 if panel.nativeAlpha then shown:SetAlpha(0) end
                 return
             end
@@ -499,6 +512,7 @@ function onTooltipData(dataType, tooltip, data, handedOver)
         end
         hooksecurefunc(tooltip, "Show", probe("hook Show", function(shown)
             if panel.contentPending == "show" and not panel.nativeOnly and util.canModify(shown) then
+                native.noteAlpha(shown, panel)
                 if not pcall(finishTooltip, shown, panel, panel.data, panel.refreshToken) then
                     restoreNative(shown)
                     return
@@ -583,9 +597,11 @@ function onTooltipData(dataType, tooltip, data, handedOver)
         return
     end
     if batchComparisons and isComparison(tooltip) and dataType == Enum.TooltipDataType.Item then
-        if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
-        if not panel.nativeAlpha then restoreNative(tooltip); return end
-        tooltip:SetAlpha(0)
+        -- One that could not be drawn stays the game's until it can be.
+        if key == nil or key ~= panel.undrawnKey then
+            if not native.takeAlpha(tooltip, panel) then restoreNative(tooltip); return end
+            tooltip:SetAlpha(0)
+        end
         -- The client can fill comparisons past the manager's hooks, leaving
         -- them to the next frame's check: until then the old panel stands.
         if refill then
@@ -606,8 +622,7 @@ function onTooltipData(dataType, tooltip, data, handedOver)
     -- lines. Hide the native item now, but read/render only the completed fill.
     -- The existing fallback also handles a caller bypassing that producer.
     if dataType == Enum.TooltipDataType.Item and hasAuctionCompletion(tooltip) then
-        if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
-        if not panel.nativeAlpha then restoreNative(tooltip); return end
+        if not native.takeAlpha(tooltip, panel) then restoreNative(tooltip); return end
         tooltip:SetAlpha(0)
         panel.contentPending = true
         tally("partial render deferred")
@@ -617,8 +632,7 @@ function onTooltipData(dataType, tooltip, data, handedOver)
         -- Post-calls registered after this one add rows (item counts, quest
         -- notes); drawn now, the item would be read and drawn again next frame.
         if handedOver and dataType == Enum.TooltipDataType.Item and not panel.fade and showFollows(tooltip, data) then
-            if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
-            if not panel.nativeAlpha then restoreNative(tooltip); return end
+            if not native.takeAlpha(tooltip, panel) then restoreNative(tooltip); return end
             tooltip:SetAlpha(0)
             panel.contentPending = "show"
             tally("render at show")
@@ -630,8 +644,7 @@ function onTooltipData(dataType, tooltip, data, handedOver)
             native.followParent(tooltip, panel)
             panel:Show()
         end
-        if not panel.nativeAlpha then panel.nativeAlpha = util.number((util.call(tooltip.GetAlpha, tooltip))) end
-        if not panel.nativeAlpha then restoreNative(tooltip); return end
+        if not native.takeAlpha(tooltip, panel) then restoreNative(tooltip); return end
         tooltip:SetAlpha(0)
         tally("unchanged item handover")
         placement.refresh(tooltip)
@@ -717,6 +730,7 @@ end
 -- Draws a shown tooltip from its current data again.
 function hooks.handOver(tooltip)
     if not (util.canModify(tooltip) and util.call(tooltip.IsShown, tooltip)) then return end
+    if panels[tooltip] and not panels[tooltip].data then return end
     local data = util.call(tooltip.GetTooltipData, tooltip)
     local dataType = type(data) == "table" and util.readable(data.type)
     if dataType ~= nil and TooltipTypes[dataType] and not TooltipTypes[dataType].linesOnly then

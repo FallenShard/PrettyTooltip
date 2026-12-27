@@ -381,9 +381,10 @@ local function planFor(state, main, comparisons, count, width, height, preferred
     return plan
 end
 
-local function apply(state, owner, panel, plan, main, parentScale, comparisons, count)
-    if not anchorMain(state, panel, plan, main, parentScale) then return false end
-    local neighbour, neighbourRight = panel, select(2, ui.clampInsets(panel))
+-- view: the owner's panel, or the owner itself while it shows the game's tooltip.
+local function apply(state, owner, view, plan, main, parentScale, comparisons, count)
+    if view ~= owner and not anchorMain(state, view, plan, main, parentScale) then return false end
+    local neighbour, neighbourRight = view, view ~= owner and select(2, ui.clampInsets(view)) or 0
     for position = 1, count do
         local entry = comparisons[plan.side == "left" and position or count - position + 1]
         local comparison = entry.panel
@@ -398,7 +399,7 @@ local function apply(state, owner, panel, plan, main, parentScale, comparisons, 
             points = {}
             comparison.placementPoints = points
         end
-        setPoint(points, 1, "TOP", panel, "TOP", 0, 0)
+        setPoint(points, 1, "TOP", view, "TOP", 0, 0)
         setPoint(points, 2, plan.side == "left" and "RIGHT" or "LEFT", neighbour,
             plan.side == "left" and "LEFT" or "RIGHT", offset, 0)
         anchor(comparison, points, 2)
@@ -406,7 +407,7 @@ local function apply(state, owner, panel, plan, main, parentScale, comparisons, 
         comparison.side = plan.side == "left" and "RIGHT" or "LEFT"
         neighbour, neighbourRight = comparison, entry.insetRight
     end
-    if syncMouse(owner, panel) then anchorCloseButton(owner, panel) end
+    if view ~= owner and syncMouse(owner, view) then anchorCloseButton(owner, view) end
     return true
 end
 
@@ -415,11 +416,19 @@ function placement.refresh(tooltip)
     local owner = ownerOf(tooltip)
     if not util.canModify(owner) then return false end
     local state, panel = rootState(owner), ui.panels[owner]
-    if state.running or state.collecting or not (panel and panel:IsShown() and placement.owns(owner))
-        or panel.restorePending or panel.contentPending or not util.call(owner.IsShown, owner) then return false end
+    if state.running or state.collecting or not util.call(owner.IsShown, owner)
+        or (panel and (panel.restorePending or panel.contentPending or panel.parked)) then return false end
     local parentScale = scale(UIParent)
     if not parentScale then return false end
-    local main = sourceRect(state, panel, parentScale)
+    local view = panel and panel:IsShown() and placement.owns(owner) and panel or owner
+    local main
+    if view == panel then
+        main = sourceRect(state, panel, parentScale)
+    else
+        local left, top, ownWidth, ownHeight = rect(owner)
+        main = left and { left = left / parentScale, top = top / parentScale,
+            width = ownWidth / parentScale, height = ownHeight / parentScale }
+    end
     local width, height = util.number(UIParent:GetWidth()), util.number(UIParent:GetHeight())
     if not (main and width and height and width > 0 and height > 0) then return false end
     -- The comparisons beside it, in a list kept on the state.
@@ -448,6 +457,7 @@ function placement.refresh(tooltip)
         end
     end
     for index = #comparisons, count + 1, -1 do comparisons[index] = nil end
+    if view == owner and count == 0 then return false end
     table.sort(comparisons, byId)
     local anchorType = util.call(owner.GetAnchorType, owner)
     local preferred = type(anchorType) == "string" and (anchorType:find("LEFT") and "left"
@@ -455,14 +465,14 @@ function placement.refresh(tooltip)
     local plan = planFor(state, main, comparisons, count, width, height, preferred)
     if not plan then return false end
     state.running = true
-    local ok, applied = pcall(apply, state, owner, panel, plan, main, parentScale, comparisons, count)
+    local ok, applied = pcall(apply, state, owner, view, plan, main, parentScale, comparisons, count)
     state.running = false
     if not ok or not applied then ns.Native.restoreNative(owner); return false end
     state.side, state.plan = plan.side, plan
     -- The game's initial fill can show comparisons before ItemRef's OnEnter.
     -- Check the finished Pretty bounds, then commit without comparisons in
     -- this same callback; no OnLeave or later frame is needed to dismiss them.
-    if dismissOutsideComparisons(owner, panel) then return placement.refresh(owner) end
+    if view == panel and dismissOutsideComparisons(owner, panel) then return placement.refresh(owner) end
     return true
 end
 placement.refresh = ui.probe("placement refresh", placement.refresh)

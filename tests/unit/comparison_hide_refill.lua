@@ -1,6 +1,6 @@
--- A bag button's .2 s refresh takes GameTooltip's owner again, which hides it
--- and its comparisons, and the client can refill those past the manager hooks.
--- The frame drawn after each refresh must still show their completed panels.
+-- DialogueUI hides GameTooltip, and with it its comparisons, before each .2 s
+-- refill, and the client can refill those past the manager hooks. The frame
+-- drawn after each refresh must still show their completed panels.
 return function(test)
     local item = { type = 0, id = 1, lines = { { lineIndex = 1, leftText = "Equipped" } } }
     local capture = { data = item, lines = { { left = { text = "Equipped" } } } }

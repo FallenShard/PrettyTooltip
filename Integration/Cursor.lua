@@ -236,7 +236,9 @@ function ns.Cursor.register()
     local inCombat = InCombatLockdown() and true or false
     local stowing, managerHooked = false, false
     -- A tooltip that faded out stays shown; brought back, it would show stale.
-    local fadedWhileStowed = false
+    local faded = false
+    -- Plain text is not drawn; the game would still answer with the data before it.
+    local holdsData = false
     local function stowAll()
         if stowing then return end
         stowing = true
@@ -248,13 +250,15 @@ function ns.Cursor.register()
     -- the game fills it anew.
     local function release(redraw)
         if not native.isStowed(GameTooltip) then return end
-        if fadedWhileStowed and util.call(GameTooltip.IsShown, GameTooltip) then return end
-        fadedWhileStowed = false
+        if faded and util.call(GameTooltip.IsShown, GameTooltip) then return end
+        faded = false
         local tooltips = { GameTooltip }
         for _, comparison in ipairs(native.comparisonsOf(GameTooltip)) do tooltips[#tooltips + 1] = comparison end
         for _, tooltip in ipairs(tooltips) do native.unstow(tooltip) end
         if redraw and ns.Hooks then
-            for _, tooltip in ipairs(tooltips) do ns.Hooks.handOver(tooltip) end
+            for _, tooltip in ipairs(tooltips) do
+                if tooltip ~= GameTooltip or holdsData then ns.Hooks.handOver(tooltip) end
+            end
         end
     end
     local function hideForCombat(redraw)
@@ -285,7 +289,7 @@ function ns.Cursor.register()
     hooksecurefunc(GameTooltip, "SetOwner", probe("cursor SetOwner", function()
         defaultAnchored, onUnitFrame = false, false
         stop()
-        fadedWhileStowed = false
+        faded = false
         hideForCombat()
     end))
     -- A unit hovered in the world is anchored to UIParent; any other owner of a
@@ -310,7 +314,7 @@ function ns.Cursor.register()
     -- our tracker instead would lose the default position on the next hover.
     if GameTooltip.FadeOut then
         hooksecurefunc(GameTooltip, "FadeOut", probe("cursor FadeOut", function(self)
-            if native and native.isStowed(self) then fadedWhileStowed = true end
+            faded = true
             if util.canModify(self) and follower:IsShown() then restoreAnchor(true) end
         end))
     end
@@ -324,10 +328,11 @@ function ns.Cursor.register()
         -- its comparisons finish, a frame or two later.
         restoreAnchor(true)
         stop()
+        holdsData = false
     end))
     GameTooltip:HookScript("OnHide", probe("cursor OnHide", function()
         stop()
-        fadedWhileStowed = false
+        faded = false
         hideForCombat()
     end))
 
@@ -337,6 +342,7 @@ function ns.Cursor.register()
             if dataType then
                 ns.Processor.onData("cursor", dataType, function(tooltip)
                     if tooltip == GameTooltip then
+                        holdsData = true
                         hideForCombat()
                         cursorKey = tooltipType.cursor
                         refresh(true)
