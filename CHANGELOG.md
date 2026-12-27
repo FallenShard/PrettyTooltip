@@ -1,3 +1,21 @@
+# PrettyTooltip 1.5.9
+
+## Tooltips
+
+- Plain text tooltips that follow a unit or item tooltip now show at once, and pressing the **Default Tooltip Modifier** or leaving combat no longer brings the old unit or item back.
+- A tooltip that has faded out no longer reappears, and the next tooltip no longer starts out see-through.
+
+## Items
+
+- Comparison panels for items in the bags no longer flicker while the mouse rests on an item. ([#81](https://github.com/FallenShard/PrettyTooltip/issues/81))
+- Comparisons that can't be drawn as a panel now stay as the game's own tooltip instead of blinking.
+- **Armor Texture** now also shows on armor your character can't wear.
+
+## Units
+
+- The **Target** row now shows a player's last name.
+- Level colors now match the game's target frame. ([#80](https://github.com/FallenShard/PrettyTooltip/issues/80))
+
 # PrettyTooltip 1.5.8
 
 ## Tooltips
