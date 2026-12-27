@@ -59,6 +59,7 @@ return function(test)
     redNs.setOption("armorColors", true)
     test.check("a type shown red has no armor color", unwearable.armorClass, nil)
     test.check("and is drawn red", drawn(redNs, unwearable, "Chest"), "|cffFF5747Plate|r \194\183 Chest")
+    test.check("but still shows its material", unwearable.material, "Plate")
 
     test.check("a cloak's cloth is not colored",
         (item("Back", "Cloth", { "Armor", "Cloth", "INVTYPE_CLOAK", 4, 1 })).armorClass, nil)

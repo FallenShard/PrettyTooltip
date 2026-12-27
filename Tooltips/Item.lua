@@ -250,11 +250,12 @@ end
 
 -- What the panel's background shows (Panel/Layout.lua drawMaterial): the armor
 -- type's material, or velvet for jewellery, relics, and items held in the off
--- hand, which no armor type names.
+-- hand, which no armor type names. Whether the player can wear it has no say.
 local JEWELRY_SLOTS = { INVTYPE_NECK = true, INVTYPE_FINGER = true, INVTYPE_TRINKET = true,
     INVTYPE_HOLDABLE = true, INVTYPE_RELIC = true }
-local function materialOf(model, itemType)
-    if model.armorClass then return model.armorClass end
+local function materialOf(itemType)
+    local armor = armorClass(itemType)
+    if armor then return armor end
     if itemType and JEWELRY_SLOTS[itemType.equipLoc] then return "Jewelry" end
 end
 
@@ -1128,7 +1129,7 @@ local function readModel(tooltip, data, game)
     local itemType = game.itemType(itemInfo)
     local classID = itemType and itemType.classID
     if read.wearable[model] then model.armorClass = armorClass(itemType) end
-    model.material = materialOf(model, itemType)
+    model.material = materialOf(itemType)
     if model.created and read.wearable[model.created] then
         model.created.armorClass = armorClass(game.itemType(model.created.link))
     end
