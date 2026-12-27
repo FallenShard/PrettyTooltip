@@ -417,8 +417,14 @@ end
 function game.unitExists(unit) return call(UnitExists, unit) end
 function game.unitGUID(unit) return call(UnitGUID, unit) end
 function game.unitToken(guid) return UnitTokenFromGUID and call(UnitTokenFromGUID, guid) or nil end
-function game.unitName(unit) return (call(UnitName, unit)) end
--- The name, then the realm of a player from another realm.
+-- A player's whole name: Forever gives the surname apart from the first name.
+function game.unitName(unit)
+    local name, surname = call(UnitName, unit)
+    if type(name) ~= "string" or type(surname) ~= "string" or surname == "" then return name end
+    local separators = Constants and Constants.CharacterNameSeparatorConsts
+    return name .. (separators and separators.CHARACTERNAME_SURNAME_SEPARATOR or " ") .. surname
+end
+-- The name, then on Forever a player's surname, on retail another realm's name.
 function game.unitNameRealm(unit) return call(UnitName, unit) end
 function game.unitIsUnit(unit, other) return call(UnitIsUnit, unit, other) end
 function game.unitIsPlayer(unit) return call(UnitIsPlayer, unit) end

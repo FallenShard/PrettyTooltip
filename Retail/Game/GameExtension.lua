@@ -1,5 +1,5 @@
 -- What the addon asks retail's game in its own way: a spell's mana cost, the
--- global cooldown after haste, and a class's specializations. They replace
+-- global cooldown after haste, a class's specializations, and a unit's name. They replace
 -- Game/Game.lua's answers (ns.replace); this file loads just after it.
 local _, ns = ...
 local util = ns.util
@@ -44,8 +44,12 @@ local function classSpecs(classID)
     return #names > 0 and names or nil
 end
 
+-- Retail's second answer is a realm, not a surname.
+local function unitName(unit) return (call(UnitName, unit)) end
+
 ns.replace(ns.Game, "Game/Game.lua", {
     spellManaCost = spellManaCost,
     globalCooldown = globalCooldown,
     classSpecs = classSpecs,
+    unitName = unitName,
 })

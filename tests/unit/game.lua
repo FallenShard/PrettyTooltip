@@ -3,7 +3,8 @@
 return function(test)
     local secret = { __secret = true }
     local ns = test.load({ "Core/Util.lua", "Locale/Locale.lua", "Locale/English.lua", "Game/Game.lua" }, { calls = {
-        UnitName = { party1 = { n = 2, secret }, player = { n = 2, "Moonseeker" } },
+        UnitName = { party1 = { n = 2, secret }, player = { n = 2, "Moonseeker" },
+            target = { n = 2, "Somebody", "Lollo" }, party2 = { n = 2, "Somebody", secret } },
         UnitLevel = { player = { n = 1, secret } },
         ["C_Item.GetItemInfo"] = { ["19019"] = { n = 11, "Thunderfury", secret, 5, 80, 60, "Weapon", "One-Handed Swords",
             1, "INVTYPE_WEAPONMAINHAND", 135349, 255000 } },
@@ -11,6 +12,8 @@ return function(test)
     local game = ns.Game
     test.check("a hidden name is nil", game.unitName("party1"), nil)
     test.check("a readable name passes", game.unitName("player"), "Moonseeker")
+    test.check("Forever's surname joins the name", game.unitName("target"), "Somebody Lollo")
+    test.check("a name with a hidden surname is nil", game.unitName("party2"), nil)
     test.check("a hidden level is nil", game.playerLevel(), nil)
     test.check("a hidden field leaves the others", game.itemInfo(19019),
         { name = "Thunderfury", quality = 5, icon = 135349, price = 255000 })

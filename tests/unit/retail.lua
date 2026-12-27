@@ -76,6 +76,8 @@ return function(test)
         source(ns.Game.spellManaCost), source(ns.Game.globalCooldown), source(ns.Game.classSpecs),
         source(ns.TooltipData.inactiveColor) }, { "@Retail/Game/GameExtension.lua", "@Retail/Game/GameExtension.lua",
         "@Retail/Game/GameExtension.lua", "@Retail/Game/TooltipDataExtension.lua" })
+    UnitName = function() return "Somebody", "Argent Dawn" end
+    test.check("retail's second answer is a realm, left out of the name", ns.Game.unitName("target"), "Somebody")
     test.check("a client replaces only what a module has",
         pcall(ns.replace, ns.Game, "Game/Game.lua", { spellMana = function() end }), false)
     test.check("retail still rewrites item wording", ns.TooltipData.itemWording({ leftText = "+120 Haste" }) ~= nil,
