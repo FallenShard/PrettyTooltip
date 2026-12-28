@@ -497,9 +497,13 @@ function onTooltipData(dataType, tooltip, data, handedOver)
             native.noteAlpha(shown, panel)
             if panel.fade then native.unpark(shown) end
             native.followParent(shown, panel)
-            -- A fill hands its data over before it shows the tooltip: this is plain text.
-            if panel.restorePending then return forgetContent(shown, panel) end
-            if panel.comparisonPending or panel.contentPending then
+            -- Plain text, or another addon's Show before the refill's data. The next
+            -- frame's restore tells them apart; until then a shown panel stands.
+            if panel.restorePending and not panel:IsShown() then
+                if panel.nativeAlpha then shown:SetAlpha(panel.nativeAlpha) end
+                return
+            end
+            if panel.restorePending or panel.comparisonPending or panel.contentPending then
                 if panel.nativeAlpha then shown:SetAlpha(0) end
                 return
             end

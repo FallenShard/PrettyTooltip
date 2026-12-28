@@ -112,7 +112,8 @@ return function(test)
     sim.data(sim.tooltip, 0, 1)
     sim.frame()
     sim.text()
-    test.check("plain text replaces an item at once", sim.seen(), { false, 1 })
+    sim.frame()
+    test.check("plain text replaces a shown item by the next frame", sim.seen(), { false, 1 })
 
     sim = load()
     sim.key(true)
@@ -130,6 +131,7 @@ return function(test)
     sim.data(sim.tooltip, 0, 1)
     sim.frame()
     sim.text()
+    sim.frame()
     test.check("a faded opacity is not given to the next tooltip", sim.seen(), { false, 1 })
 
     for _, drawnBefore in ipairs({ true, false }) do
