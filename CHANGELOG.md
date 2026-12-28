@@ -1,3 +1,9 @@
+# PrettyTooltip 1.5.10
+
+## Items
+
+- Item tooltips should no longer flicker and resize when other addons add more information, a regression from 1.5.9. Sorry everyone! ([#83](https://github.com/FallenShard/PrettyTooltip/issues/83))
+
 # PrettyTooltip 1.5.9
 
 ## Tooltips
